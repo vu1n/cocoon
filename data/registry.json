@@ -284010,6 +284010,111 @@
     ]
   },
   {
+    "api": "meta-ads-library",
+    "description": "Active public Meta ads worldwide (plus EU/UK/BR and political archives) from one static binary \u2014 zero browser, zero API key required, plus local SQLite competitive intelligence.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/marketing/meta-ads-library/cmd/meta-ads-library-pp-cli",
+    "auth_type": "api_key",
+    "category": "marketing",
+    "search_terms": [
+      "meta-ads-library",
+      "Meta Ads Library",
+      "meta-ads-library-pp-cli",
+      "Active public Meta ads worldwide (plus EU/UK/BR and political archives) from one static binary \u2014 zero browser, zero API key required, plus local SQLite competitive intelligence.",
+      "Winner & longevity leaderboard",
+      "winners",
+      "Rank active ads by proven longevity (days running), collation scale, and platform breadth.",
+      "Advertiser snapshot diff",
+      "diff",
+      "See exactly which ads an advertiser launched, stopped, or scaled between timestamped snapshots.",
+      "Side-by-side competitor benchmark",
+      "compare",
+      "Benchmark multiple advertisers side by side on active volume, median age, format mix, platforms, CTAs, and refresh velocity.",
+      "Landing page & funnel mapper",
+      "funnels",
+      "Group active ads by unwrapped destination domain, URL path, and UTM parameters including carousel cards.",
+      "EU/UK/Political transparency & beneficiary audit",
+      "transparency",
+      "Roll up EU/UK/BR reach, age-gender breakdowns, beneficiary/payer pairs, spend brackets, and violation flags per advertiser or byline.",
+      "Keyword share-of-voice leaderboard",
+      "sov",
+      "Rank which advertisers dominate a category keyword by active ad count, collation-weighted volume, dominant format, and median longevity.",
+      "Creative hook & copy pattern teardown",
+      "hooks",
+      "Extract, deduplicate, and rank opening copy hooks, headlines, and CTAs weighted by collation count and longevity."
+    ],
+    "endpoints": [
+      {
+        "tool": "ads.details",
+        "summary": "Fetch full ad details and EU/UK/BR transparency disclosures for a single ad. Optional: ad_id, page_id.",
+        "params_schema": {
+          "ad_id": "string?",
+          "page_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ads",
+          "details"
+        ]
+      },
+      {
+        "tool": "ads.search",
+        "summary": "Search public Meta ads globally by keyword, page ID, brand name, or Ad Library URL. Optional: query, country (default: US), limit (default: 20).",
+        "params_schema": {
+          "query": "string?",
+          "country": "string?",
+          "limit": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ads",
+          "search"
+        ]
+      },
+      {
+        "tool": "advertisers.search",
+        "summary": "Resolve a brand or advertiser name to its Facebook Page ID, likes, IG handle, and verification. Optional: query, country (default: US).",
+        "params_schema": {
+          "query": "string?",
+          "country": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "advertisers",
+          "search"
+        ]
+      },
+      {
+        "tool": "archive.list",
+        "summary": "Query official Meta Ad Library Graph API v27.0 ads_archive for political/issue ads globally and all EU/UK/BR ads. Required: ad_reached_countries. Optional: search_terms, search_page_ids, ad_type (default: ALL) (plus 15 more). Returns array of ArchivedAd. (requires API key)",
+        "params_schema": {
+          "ad_reached_countries": "string?",
+          "search_terms": "string?",
+          "search_page_ids": "string?",
+          "ad_type": "string?",
+          "ad_active_status": "string?",
+          "search_type": "string?",
+          "media_type": "string?",
+          "publisher_platforms": "string?",
+          "languages": "string?",
+          "ad_delivery_date_min": "string?",
+          "ad_delivery_date_max": "string?",
+          "bylines": "string?",
+          "delivery_by_region": "string?",
+          "estimated_audience_size_min": "int?",
+          "estimated_audience_size_max": "int?",
+          "unmask_removed_content": "bool?",
+          "fields": "string?",
+          "limit": "int?",
+          "after": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "archive"
+        ]
+      }
+    ]
+  },
+  {
     "api": "metacritic",
     "description": "Browse, search, and compare Metascores and user scores for games, movies, and TV shows, plus critic and user reviews, without a Metacritic account.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/metacritic/cmd/metacritic-pp-cli",
