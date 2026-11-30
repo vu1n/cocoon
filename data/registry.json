@@ -87296,6 +87296,22 @@
         ]
       },
       {
+        "tool": "meta-ai.meta_ai",
+        "summary": "Extract structured data from Meta AI (meta.ai, logged out): answer text, cited sources and citation pills. Some \"best X\" product prompts end without an answer; those requests fail, and a retry does not help. Required: country, prompt. Optional: include, state. Returns the answer text, sources and citationPills, plus markdown and html when asked.",
+        "params_schema": {
+          "country": "string?",
+          "include-html": "bool?",
+          "include-markdown": "bool?",
+          "prompt": "string?",
+          "state": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "meta-ai",
+          "meta_ai"
+        ]
+      },
+      {
         "tool": "news.news",
         "summary": "Extract structured news articles from Google News including titles, links, snippets, sources, dates, and thumbnails. Required: query. Optional: country, device (default: desktop), gl (plus 3 more). Returns the new GoogleNewsMonitorResponse.",
         "params_schema": {
