@@ -219891,6 +219891,156 @@
     ]
   },
   {
+    "api": "gemini-notebook",
+    "description": "Manage Gemini Notebook sources and check ingestion from the terminal.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/ai/gemini-notebook/cmd/gemini-notebook-pp-cli",
+    "auth_type": "bearer_token",
+    "category": "ai",
+    "search_terms": [
+      "gemini-notebook",
+      "Gemini Notebook",
+      "gemini-notebook-pp-cli",
+      "Manage Gemini Notebook sources and check ingestion from the terminal.",
+      "Source readiness",
+      "sources readiness",
+      "Check the processing states of every source in a notebook.",
+      "Expected URL reconciliation",
+      "sources reconcile",
+      "Check which expected URLs are missing or duplicated.",
+      "Notebook inventory",
+      "notebooks inventory",
+      "Export metadata for selected notebooks and their sources.",
+      "Inventory comparison",
+      "notebooks inventory-diff",
+      "Check what changed between two saved inventories.",
+      "Upload file inspection",
+      "sources inspect-file",
+      "Validate the MIME type and byte size of a local file before uploading."
+    ],
+    "endpoints": [
+      {
+        "tool": "notebooks.create",
+        "summary": "Creates a new notebook. Optional: displayName. Returns the new Notebook.",
+        "params_schema": {
+          "displayName": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "notebooks"
+        ]
+      },
+      {
+        "tool": "notebooks.get",
+        "summary": "Gets a specific notebook. Required: notebookId. Returns the Notebook.",
+        "params_schema": {
+          "notebookId": "string"
+        },
+        "positionals": [
+          "notebookId"
+        ],
+        "argv_path": [
+          "notebooks",
+          "get"
+        ]
+      },
+      {
+        "tool": "notebooks.list",
+        "summary": "Lists notebooks accessible to the authenticated user. This includes notebooks owned by the user as well as notebooks shared with them. Optional: pageToken, pageSize, filter. Returns array of Notebook.",
+        "params_schema": {
+          "pageToken": "string?",
+          "pageSize": "int?",
+          "filter": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "notebooks",
+          "list"
+        ]
+      },
+      {
+        "tool": "notebooks.patch",
+        "summary": "Updates an existing notebook. Required: notebookId. Optional: updateMask, displayName. Returns the updated Notebook.",
+        "params_schema": {
+          "notebookId": "string",
+          "updateMask": "string?",
+          "displayName": "string?"
+        },
+        "positionals": [
+          "notebookId"
+        ],
+        "argv_path": [
+          "notebooks",
+          "patch"
+        ]
+      },
+      {
+        "tool": "sources.create",
+        "summary": "Creates a new source. Required: notebookId. Optional: displayName, mimeType, textContent (plus 1 more). Returns the new Source.",
+        "params_schema": {
+          "notebookId": "string",
+          "displayName": "string?",
+          "mimeType": "string?",
+          "text-content-content": "string?",
+          "web-content-url": "string?"
+        },
+        "positionals": [
+          "notebookId"
+        ],
+        "argv_path": [
+          "sources"
+        ]
+      },
+      {
+        "tool": "sources.get",
+        "summary": "Gets a specific source. Required: notebookId, sourceId. Returns the Source.",
+        "params_schema": {
+          "notebookId": "string",
+          "sourceId": "string"
+        },
+        "positionals": [
+          "notebookId",
+          "sourceId"
+        ],
+        "argv_path": [
+          "sources",
+          "get"
+        ]
+      },
+      {
+        "tool": "sources.list",
+        "summary": "Lists sources in a notebook. Required: notebookId. Optional: pageToken, pageSize. Returns array of Source.",
+        "params_schema": {
+          "notebookId": "string",
+          "pageToken": "string?",
+          "pageSize": "int?"
+        },
+        "positionals": [
+          "notebookId"
+        ],
+        "argv_path": [
+          "sources",
+          "list"
+        ]
+      },
+      {
+        "tool": "sources.upload",
+        "summary": "Upload a local file to a notebook. Required: notebookId, uploadType (default: media). Optional: source.displayName. Returns the new UploadSourceResponse.",
+        "params_schema": {
+          "notebookId": "string",
+          "uploadType": "string?",
+          "source.displayName": "string?"
+        },
+        "positionals": [
+          "notebookId"
+        ],
+        "argv_path": [
+          "sources",
+          "upload"
+        ]
+      }
+    ]
+  },
+  {
     "api": "gfonts",
     "description": "Search, browse, and download Google Fonts from the terminal. Zero auth required \u2014 uses the same public metadata endpoint that powers fonts.google.com.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/developer-tools/gfonts/cmd/gfonts-pp-cli",
@@ -470925,6 +471075,1639 @@
         "positionals": [],
         "argv_path": [
           "blogs"
+        ]
+      }
+    ]
+  },
+  {
+    "api": "vistasocial",
+    "description": "Vista Social from the terminal through official OAuth, with scoped local history and publishing checks.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/marketing/vistasocial/cmd/vistasocial-pp-cli",
+    "auth_type": "api_key",
+    "category": "marketing",
+    "search_terms": [
+      "vistasocial",
+      "Vista Social",
+      "vistasocial-pp-cli",
+      "Vista Social from the terminal through official OAuth, with scoped local history and publishing checks.",
+      "Publishing coverage matrix",
+      "ops coverage",
+      "Find profile/day publishing shortfalls against an explicit target.",
+      "Exact schedule collisions",
+      "ops collisions",
+      "Find distinct scheduled posts sharing a profile and instant.",
+      "Unanswered age ledger",
+      "ops waiting",
+      "List oldest unanswered inbound items with profile and evidence links.",
+      "Review-to-review change ledger",
+      "ops changes",
+      "Compare two compatible observations without confusing scope departure with deletion.",
+      "Scheduled delivery readiness",
+      "ops readiness",
+      "Find scheduled posts exposed to unhealthy or unknown profile connection status."
+    ],
+    "endpoints": [
+      {
+        "tool": "audit-log.list",
+        "summary": "Shows who did what in your account: team changes, sign-ins, posts, settings and exports, with before and after values. Optional: action, actor_user_gid, category (plus 10 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "action": "string?",
+          "actor_user_gid": "float?",
+          "category": "string?",
+          "cursor": "string?",
+          "from_date": "string?",
+          "include_request": "bool?",
+          "limit": "float?",
+          "ok": "bool?",
+          "profile_group_id": "string?",
+          "q": "string?",
+          "surface": "string?",
+          "timezone": "string?",
+          "to_date": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "audit-log"
+        ]
+      },
+      {
+        "tool": "automations.get",
+        "summary": "Gets a single DM automation's full configuration (triggers, actions, schedule). Required: automation_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "automation_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "automations"
+        ]
+      },
+      {
+        "tool": "automations.results",
+        "summary": "Reads a DM automation's performance: runs, DMs and comments sent, clicks, contacts, and a daily timeline. Required: automation_id. Optional: dateFrom, dateTo, include. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "automation_id": "string?",
+          "dateFrom": "string?",
+          "dateTo": "string?",
+          "include": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "automations",
+          "results"
+        ]
+      },
+      {
+        "tool": "automations.save",
+        "summary": "Creates or updates a DM automation that auto-replies to comments, DMs, story replies, mentions, or reviews. Optional: actions, automation_id, days_of_week (plus 11 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "actions": "array?",
+          "automation_id": "string?",
+          "days_of_week": "array?",
+          "exclusive": "bool?",
+          "hours_from": "int?",
+          "hours_to": "int?",
+          "name": "string?",
+          "once_per_user": "bool?",
+          "profile_id": "int?",
+          "save_type": "string?",
+          "sequence": "int?",
+          "tags": "string_csv_array?",
+          "timezone": "string?",
+          "triggers": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "automations",
+          "save"
+        ]
+      },
+      {
+        "tool": "automations.search",
+        "summary": "Lists DM automations with summary stats (runs, DMs, comments, clicks, contacts). Optional: page, profile_ids, q (plus 5 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "page": "int?",
+          "profile_ids": "array?",
+          "q": "string?",
+          "sort_by": "string?",
+          "sort_order": "string?",
+          "status": "string?",
+          "tags": "string_csv_array?",
+          "trigger_type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "automations",
+          "search"
+        ]
+      },
+      {
+        "tool": "automations.status",
+        "summary": "Activates, pauses, or deletes one or more DM automations. Required: automation_ids, status. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "automation_ids": "string_csv_array?",
+          "status": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "automations",
+          "status"
+        ]
+      },
+      {
+        "tool": "boosts.list",
+        "summary": "Lists paid-promotion (boost) configurations available for a profile. Required: profile_id. Optional: include_configuration. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "include_configuration": "bool?",
+          "profile_id": "float?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "boosts"
+        ]
+      },
+      {
+        "tool": "calendar.notes-delete",
+        "summary": "Deletes a note from your content calendar, or a repeating note and every later one. Required: note_id. Optional: apply_to_following. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "apply_to_following": "bool?",
+          "note_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "calendar",
+          "notes-delete"
+        ]
+      },
+      {
+        "tool": "calendar.notes-save",
+        "summary": "Adds a note or event marker on your content calendar for a specific date, or changes an existing one. Optional: apply_to_following, color, date (plus 5 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "apply_to_following": "bool?",
+          "color": "string?",
+          "date": "string?",
+          "note": "string?",
+          "note_id": "string?",
+          "profile_group_ids": "string_csv_array?",
+          "title": "string?",
+          "visibility": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "calendar",
+          "notes-save"
+        ]
+      },
+      {
+        "tool": "calendars.list",
+        "summary": "Lists external calendars (Google Calendar, ICS feeds) linked to your Vista Social content calendar. Returns the new ToolSuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "calendars"
+        ]
+      },
+      {
+        "tool": "calendars.manage",
+        "summary": "Connects or removes external calendar feeds (Google Calendar, ICS) so their events appear in your content calendar. Required: action, url. Optional: color, show_external_calendars. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "action": "string?",
+          "color": "string?",
+          "show_external_calendars": "bool?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "calendars",
+          "manage"
+        ]
+      },
+      {
+        "tool": "devices.list",
+        "summary": "Lists mobile devices registered to your workspace for publishing with the Vista Social app. Optional: profile_group_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_group_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "devices"
+        ]
+      },
+      {
+        "tool": "ideas.save",
+        "summary": "Saves a new post idea to your idea board or updates an existing one. Optional: create_tags, idea_id, media_url (plus 5 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "create_tags": "bool?",
+          "idea_id": "string?",
+          "media_url": "string_csv_array?",
+          "message": "string?",
+          "profile_group_ids": "string_csv_array?",
+          "tags": "string_csv_array?",
+          "tags_to_remove": "string_csv_array?",
+          "user_ids": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ideas",
+          "save"
+        ]
+      },
+      {
+        "tool": "ideas.search",
+        "summary": "Browses saved post ideas and filters them by tag, folder, or id. Optional: entities, id, idea_path (plus 3 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "entities": "string_csv_array?",
+          "id": "string?",
+          "idea_path": "string_csv_array?",
+          "page": "int?",
+          "path": "string_csv_array?",
+          "tags": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ideas",
+          "search"
+        ]
+      },
+      {
+        "tool": "inbox.actions",
+        "summary": "Tags, stars, completes, reports spam, replies to, or adjusts sentiment on inbox messages, comments, and reviews. Required: action. Optional: conversation_id, create_tags, inbox_id (plus 5 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "action": "string?",
+          "conversation_id": "string?",
+          "create_tags": "bool?",
+          "inbox_id": "string?",
+          "inbox_ids": "string_csv_array?",
+          "message": "string?",
+          "sentiment-name": "string?",
+          "sentiment-reason": "string?",
+          "tags": "string_csv_array?",
+          "tags_to_remove": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "inbox",
+          "actions"
+        ]
+      },
+      {
+        "tool": "inbox.search",
+        "summary": "Browses inbox messages, comments, reviews, or mentions with filters for sender, tag, sentiment, or status. Required: profile_id. Optional: acknowledged, dark, full_text (plus 15 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "acknowledged": "bool?",
+          "dark": "bool?",
+          "full_text": "bool?",
+          "has_replies": "bool?",
+          "include_parent": "bool?",
+          "limit": "int?",
+          "own": "bool?",
+          "profile_id": "array?",
+          "q": "string?",
+          "received_after": "string?",
+          "received_before": "string?",
+          "seen": "bool?",
+          "sentiment": "string_csv_array?",
+          "skip": "int?",
+          "spam": "bool?",
+          "starred": "bool?",
+          "tags": "string_csv_array?",
+          "types": "string_csv_array?",
+          "types_exclude": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "inbox",
+          "search"
+        ]
+      },
+      {
+        "tool": "inbox.stats",
+        "summary": "Counts inbox items (messages, comments, reviews, mentions) grouped by type, profile, or status. Required: profile_id. Optional: acknowledged, dark, group_by (plus 12 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "acknowledged": "bool?",
+          "dark": "bool?",
+          "group_by": "string?",
+          "has_replies": "bool?",
+          "own": "bool?",
+          "profile_id": "array?",
+          "q": "string?",
+          "received_after": "string?",
+          "received_before": "string?",
+          "seen": "bool?",
+          "sentiment": "string_csv_array?",
+          "spam": "bool?",
+          "starred": "bool?",
+          "tags": "string_csv_array?",
+          "types": "string_csv_array?",
+          "types_exclude": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "inbox",
+          "stats"
+        ]
+      },
+      {
+        "tool": "knowledge.delete",
+        "summary": "Deletes an AI Training & Knowledge repo and everything in it. Required: knowledge_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "knowledge_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "knowledge"
+        ]
+      },
+      {
+        "tool": "knowledge.content-delete",
+        "summary": "Deletes one piece of content, guidance, or escalation from an AI Training & Knowledge repo. Required: content_id, knowledge_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "content_id": "string?",
+          "knowledge_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "knowledge",
+          "content-delete"
+        ]
+      },
+      {
+        "tool": "knowledge.content-save",
+        "summary": "Adds or replaces content in an AI Training & Knowledge repo: text, a webpage, a sitemap, documents or Zendesk articles, plus guidance and escalation rules. Required: knowledge_id, name, source. Optional: actions, content_id, content_type (plus 1 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "actions": "array?",
+          "content_id": "string?",
+          "content_type": "string?",
+          "knowledge_id": "string?",
+          "name": "string?",
+          "response_message": "string?",
+          "source": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "knowledge",
+          "content-save"
+        ]
+      },
+      {
+        "tool": "knowledge.list",
+        "summary": "Lists your AI Training & Knowledge repos, and the content, guidance and escalation rules inside one of them. Optional: content_type, knowledge_id, profile_group_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "content_type": "string?",
+          "knowledge_id": "string?",
+          "profile_group_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "knowledge",
+          "list"
+        ]
+      },
+      {
+        "tool": "knowledge.save",
+        "summary": "Creates or updates an AI Training & Knowledge repo: its name, description, and which profile groups can use it. Optional: description, knowledge_id, name (plus 1 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "description": "string?",
+          "knowledge_id": "string?",
+          "name": "string?",
+          "profile_group_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "knowledge",
+          "save"
+        ]
+      },
+      {
+        "tool": "macros.create",
+        "summary": "Creates a new inbox macro (canned reply or workflow action). Required: actions, name, profile_group_ids. Optional: create_tags, description. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "actions": "array?",
+          "create_tags": "bool?",
+          "description": "string?",
+          "name": "string?",
+          "profile_group_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "macros"
+        ]
+      },
+      {
+        "tool": "macros.apply",
+        "summary": "Applies a saved inbox macro to a conversation or inbox item. Required: inbox_id, macro_id. Optional: conversation_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "conversation_id": "string?",
+          "inbox_id": "string?",
+          "macro_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "macros",
+          "apply"
+        ]
+      },
+      {
+        "tool": "macros.list",
+        "summary": "Lists saved inbox macros (canned actions and replies). Required: type. Optional: profile_group_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_group_ids": "string_csv_array?",
+          "type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "macros",
+          "list"
+        ]
+      },
+      {
+        "tool": "me.me",
+        "summary": "Returns the name and email of the user whose API key is in use, so callers can confirm they are connected to the expected Vista Social account before performing actions.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "me",
+          "me"
+        ]
+      },
+      {
+        "tool": "media.create",
+        "summary": "Uploads media (image, video, GIF) into your Vista Social media library, with optional video thumbnail_url or thumb_offset. Required: type. Optional: folder_name, media_url, name (plus 4 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "folder_name": "string?",
+          "media_url": "string_csv_array?",
+          "name": "string?",
+          "parent_gid": "string?",
+          "profile_group_ids": "string_csv_array?",
+          "thumb_offset": "float?",
+          "thumbnail_url": "string?",
+          "type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "media"
+        ]
+      },
+      {
+        "tool": "media.search",
+        "summary": "Searches your media library and stock libraries (Unsplash, Pexels, GIFs) for images or videos to use in posts. Required: path. Optional: created_by_user_ids, extensions, folder_name (plus 14 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "created_by_user_ids": "string_csv_array?",
+          "extensions": "string_csv_array?",
+          "folder_name": "string?",
+          "from": "string?",
+          "include_metadata": "bool?",
+          "include_semantic": "bool?",
+          "limit": "int?",
+          "media_type": "string?",
+          "no_dynamic": "bool?",
+          "page": "int?",
+          "parent_gid": "string?",
+          "path": "string?",
+          "profile_group_ids": "string_csv_array?",
+          "q": "string?",
+          "source": "string?",
+          "starred": "bool?",
+          "tags": "string_csv_array?",
+          "usage": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "media",
+          "search"
+        ]
+      },
+      {
+        "tool": "media.update",
+        "summary": "Updates an existing media library item's title, description, alt text, tags, or video thumbnail. Required: media_id. Optional: alt_text, create_tags, description (plus 5 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "alt_text": "string?",
+          "create_tags": "bool?",
+          "description": "string?",
+          "media_id": "string?",
+          "tags": "string_csv_array?",
+          "tags_to_remove": "string_csv_array?",
+          "thumb_offset": "float?",
+          "thumbnail_url": "string?",
+          "title": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "media",
+          "update"
+        ]
+      },
+      {
+        "tool": "networks.list",
+        "summary": "Lists social networks supported by Vista Social. Returns the new ListNetworksResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "networks"
+        ]
+      },
+      {
+        "tool": "pages.list",
+        "summary": "Lists your Vista Pages (link-in-bio landing pages). Returns the new ToolSuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "pages"
+        ]
+      },
+      {
+        "tool": "pages.import",
+        "summary": "Imports an existing link-in-bio page (Linktree, Buffer Start Page, Bitly, etc.) into Vista Social, or generates a starter page with AI. Required: profile_group_id, type. Optional: instructions, url. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "instructions": "string?",
+          "profile_group_id": "string?",
+          "type": "string?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "pages",
+          "import"
+        ]
+      },
+      {
+        "tool": "posts.delete",
+        "summary": "Delete one or more posts by `publication_id`. Pass a single id or an array of ids. Works for drafts, scheduled posts, and published posts: a published post is also removed from the social network on networks that support deletion, while a draft or scheduled post is cancelled so it never publishes. Deletion is permanent and cannot be undone. The caller must have authored the post or hold manage access to the target profile. Optionally include a `reason` that is stored in the post history and shared in deletion notifications. Required: publication_id. Optional: reason. Returns the new DeletePostResponse.",
+        "params_schema": {
+          "publication_id": "string?",
+          "reason": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts"
+        ]
+      },
+      {
+        "tool": "posts.comments-add",
+        "summary": "Leaves an internal collaboration comment on a post or inbox item. Required: message, post_id. Optional: internal, post_type. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "internal": "bool?",
+          "message": "string?",
+          "post_id": "string?",
+          "post_type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "comments-add"
+        ]
+      },
+      {
+        "tool": "posts.comments-list",
+        "summary": "Lists comments and replies on a published post. Required: post_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "post_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "comments-list"
+        ]
+      },
+      {
+        "tool": "posts.get",
+        "summary": "Retrieves the full details of a specific post by id. Required: post_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "post_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "get"
+        ]
+      },
+      {
+        "tool": "posts.optimal-times",
+        "summary": "Suggests the best times to publish to a profile based on historical audience activity. Optional: combined, profile_id, targets (plus 1 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "combined": "bool?",
+          "profile_id": "array?",
+          "targets": "array?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "optimal-times"
+        ]
+      },
+      {
+        "tool": "posts.review",
+        "summary": "Approves or rejects a post that's waiting in an approval workflow. Required: publication_ids, reject. Optional: reviewer_notes. Returns the new ApproveOrRejectPostResponse.",
+        "params_schema": {
+          "publication_ids": "string_csv_array?",
+          "reject": "bool?",
+          "reviewer_notes": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "review"
+        ]
+      },
+      {
+        "tool": "posts.save",
+        "summary": "Drafts, schedules, or edits a social post across one or more connected profiles. Optional: create_tags, customization, device_gid (plus 18 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "create_tags": "bool?",
+          "customization-age-max": "float?",
+          "customization-age-min": "float?",
+          "customization-alert-type": "string?",
+          "customization-auto-add-music": "bool?",
+          "customization-board-id": "string?",
+          "customization-board-id-name": "string?",
+          "customization-board-name": "string?",
+          "customization-boost-gid": "string?",
+          "customization-branded-content-sponsors": "array?",
+          "customization-call-to-action": "string?",
+          "customization-category-name": "string?",
+          "customization-collaborator-tags": "string_csv_array?",
+          "customization-collaborators": "array?",
+          "customization-color": "string?",
+          "customization-comments": "array?",
+          "customization-comments-enabled": "bool?",
+          "customization-countries": "string_csv_array?",
+          "customization-delete-after": "string?",
+          "customization-description": "string?",
+          "customization-duets-enabled": "bool?",
+          "customization-embeddable": "bool?",
+          "customization-event-end": "string?",
+          "customization-event-start": "string?",
+          "customization-event-title": "string?",
+          "customization-flair-id": "string?",
+          "customization-flair-text": "string?",
+          "customization-for-super-followers-only": "bool?",
+          "customization-gender": "string?",
+          "customization-geo-locations": "array?",
+          "customization-graduation-strategy": "string?",
+          "customization-grid-images-links": "array?",
+          "customization-hide-replies": "bool?",
+          "customization-image-processing": "bool?",
+          "customization-is-ai-generated": "bool?",
+          "customization-is-paid-partnership": "bool?",
+          "customization-is-promotional-content": "bool?",
+          "customization-languages": "string_csv_array?",
+          "customization-like": "bool?",
+          "customization-link": "string?",
+          "customization-locale": "string?",
+          "customization-location-address": "string?",
+          "customization-location-id": "string?",
+          "customization-location-latitude": "string?",
+          "customization-location-longitude": "string?",
+          "customization-location-name": "string?",
+          "customization-made-for-kids": "bool?",
+          "customization-media-audio-artist": "string?",
+          "customization-media-audio-audio-volume": "string?",
+          "customization-media-audio-duration": "string?",
+          "customization-media-audio-id": "string?",
+          "customization-media-audio-media-audio-type": "string?",
+          "customization-media-audio-preview-url": "string?",
+          "customization-media-audio-thumbnail": "string?",
+          "customization-media-audio-title": "string?",
+          "customization-media-audio-video-volume": "string?",
+          "customization-media-audio-type": "string?",
+          "customization-media-type": "string?",
+          "customization-mentions": "array?",
+          "customization-message": "string?",
+          "customization-notify-subscribers": "bool?",
+          "customization-nsfw": "bool?",
+          "customization-offer-coupon": "string?",
+          "customization-offer-terms": "string?",
+          "customization-playlist-name": "string?",
+          "customization-post-type": "string?",
+          "customization-privacy-status": "string?",
+          "customization-privacy-level": "string?",
+          "customization-product-tags": "array?",
+          "customization-publish-as": "string?",
+          "customization-publish-as-image": "bool?",
+          "customization-relationship-status": "string?",
+          "customization-reply-control": "string?",
+          "customization-reply-settings": "string?",
+          "customization-save-to-profile": "bool?",
+          "customization-section-id": "string?",
+          "customization-section-id-name": "string?",
+          "customization-section-name": "string?",
+          "customization-share-to-feed": "bool?",
+          "customization-slug": "string?",
+          "customization-stitches-enabled": "bool?",
+          "customization-subreddit": "string?",
+          "customization-subreddit-name": "string?",
+          "customization-tagged-countries": "string_csv_array?",
+          "customization-tagged-users": "array?",
+          "customization-tags": "string_csv_array?",
+          "customization-title": "string?",
+          "customization-user-tags": "array?",
+          "customization-video-processing": "bool?",
+          "customization-video-title": "string?",
+          "device_gid": "string?",
+          "draft": "bool?",
+          "media_ids": "string_csv_array?",
+          "media_url": "string_csv_array?",
+          "message": "string?",
+          "note_to_reviewer": "string?",
+          "poll-duration-hours": "int?",
+          "poll-options": "string_csv_array?",
+          "poll-question": "string?",
+          "profile_id": "string?",
+          "publication_id": "string?",
+          "publish_at": "string?",
+          "publishing_mode": "string?",
+          "reviewer_user_gid": "int?",
+          "shortening": "bool?",
+          "tags": "string_csv_array?",
+          "tags_to_remove": "string_csv_array?",
+          "thumbnail_media_offset": "float?",
+          "thumbnail_media_url": "string?",
+          "timezone": "string?",
+          "workflow_gid": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "save"
+        ]
+      },
+      {
+        "tool": "posts.search",
+        "summary": "Retrieve posts from your publishing calendar. Select posts either by filters \u2014 one or more `status` values plus `profile_ids`, optionally narrowed by a `dateFrom`/`dateTo` range \u2014 or look up specific posts directly with `publication_ids`. Each row includes the post id, type, status, publish time, text, attached media, labels, author, and (when `include_insights` is true) performance metrics for published posts. Use `limit` to cap results, and `include_media_urls` / `include_full_message` to control payload size. Optional: dateFrom, dateTo, include_full_message (default: false) (plus 11 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "dateFrom": "string?",
+          "dateTo": "string?",
+          "include_full_message": "bool?",
+          "include_insights": "bool?",
+          "include_media_urls": "bool?",
+          "include_profile": "bool?",
+          "limit": "int?",
+          "profile_ids": "array?",
+          "publication_ids": "string_csv_array?",
+          "response_mode": "string?",
+          "status": "string_csv_array?",
+          "tags": "string_csv_array?",
+          "tags_match": "string?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "search"
+        ]
+      },
+      {
+        "tool": "profile-groups.create",
+        "summary": "Creates a new profile group to organize connected profiles. Required: country, name, timezone, type. Optional: blocked_networks, max_profiles, max_users (plus 4 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "blocked_networks": "string_csv_array?",
+          "country": "string?",
+          "max_profiles": "int?",
+          "max_users": "int?",
+          "name": "string?",
+          "picture_url": "string?",
+          "publish_killswitch": "bool?",
+          "publish_now_delay": "int?",
+          "shortener": "bool?",
+          "timezone": "string?",
+          "type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "profile-groups"
+        ]
+      },
+      {
+        "tool": "profile-groups.list",
+        "summary": "Lists or searches profile groups in your workspace. Optional: profile_group_id, profile_group_name. Returns array of ProfileGroupsListItem.",
+        "params_schema": {
+          "profile_group_id": "string?",
+          "profile_group_name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "profile-groups",
+          "list"
+        ]
+      },
+      {
+        "tool": "profile-groups.search",
+        "summary": "Searches profile groups by name. Required: profile_group_name. Returns array of ProfileGroupsSearchItem.",
+        "params_schema": {
+          "profile_group_name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "profile-groups",
+          "search"
+        ]
+      },
+      {
+        "tool": "profile-groups.update",
+        "summary": "Updates a profile group's settings: name, timezone, brand voice (max 2,000 characters), limits (max users/profiles, disabled networks), publishing controls, and AI features. Required: profile_group_id. Optional: ai_caption_generator, ai_conversation_summary, ai_idea_generator (plus 17 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "ai_caption_generator": "bool?",
+          "ai_conversation_summary": "bool?",
+          "ai_idea_generator": "bool?",
+          "ai_image_generation": "bool?",
+          "ai_media_semantic_analysis": "bool?",
+          "ai_report_summary": "bool?",
+          "ai_sentiment_analysis": "bool?",
+          "ai_smart_publishing": "bool?",
+          "ai_video_generation": "bool?",
+          "blocked_networks": "string_csv_array?",
+          "brand_safety_active": "bool?",
+          "brand_safety_policy": "string?",
+          "brand_voice": "string?",
+          "max_profiles": "int?",
+          "max_users": "int?",
+          "name": "string?",
+          "profile_group_id": "string?",
+          "publish_killswitch": "bool?",
+          "publish_now_delay": "int?",
+          "shortener": "bool?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "profile-groups",
+          "update"
+        ]
+      },
+      {
+        "tool": "profiles.search",
+        "summary": "Finds social profiles connected to your workspace by name, network, or profile group. Optional: fields (default: [id name status]), limit, offset (plus 4 more). Returns array of ProfilesSearchItem.",
+        "params_schema": {
+          "fields": "string_csv_array?",
+          "limit": "int?",
+          "offset": "int?",
+          "profile_group_id": "string?",
+          "profile_id": "float?",
+          "profile_name": "string?",
+          "q": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "profiles",
+          "search"
+        ]
+      },
+      {
+        "tool": "projects.list",
+        "summary": "Lists your Vista Work projects (task boards) with each project's statuses and members. Optional: archived, profile_group_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "archived": "bool?",
+          "profile_group_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "projects"
+        ]
+      },
+      {
+        "tool": "projects.duplicate",
+        "summary": "Duplicates a Vista Work project and its tasks in the same profile group. Required: project_id. Optional: mode, name, options. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "mode": "string?",
+          "name": "string?",
+          "options-assignees": "bool?",
+          "options-attachments": "bool?",
+          "options-checklists": "bool?",
+          "options-custom-fields": "bool?",
+          "options-due-dates": "bool?",
+          "options-subtasks": "bool?",
+          "options-tags": "bool?",
+          "project_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "projects",
+          "duplicate"
+        ]
+      },
+      {
+        "tool": "projects.save",
+        "summary": "Creates a Vista Work project (task board) or updates an existing one. Optional: archived, color, description (plus 5 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "archived": "bool?",
+          "color": "string?",
+          "description": "string?",
+          "icon": "string?",
+          "is_default": "bool?",
+          "name": "string?",
+          "profile_group_id": "string?",
+          "project_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "projects",
+          "save"
+        ]
+      },
+      {
+        "tool": "projects.statuses",
+        "summary": "Customizes the status columns on a Vista Work project board. Required: project_id, statuses. Optional: status_migrations. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "project_id": "string?",
+          "status_migrations": "array?",
+          "statuses": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "projects",
+          "statuses"
+        ]
+      },
+      {
+        "tool": "queues.list",
+        "summary": "Lists a profile's publishing queue: the weekly posting days, time slots, queue labels, evergreen slots, and the next available slot times. Required: profile_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_id": "float?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "queues"
+        ]
+      },
+      {
+        "tool": "queues.clear",
+        "summary": "Clears a profile's publishing queue, removing its posting times, queue labels and evergreen slots. One time slot is always kept. Required: profile_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_id": "float?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "queues",
+          "clear"
+        ]
+      },
+      {
+        "tool": "queues.duplicate",
+        "summary": "Copies one profile's publishing queue, including time slots, queue labels and evergreen slots, onto other profiles. Required: source_profile_id, target_profile_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "source_profile_id": "float?",
+          "target_profile_ids": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "queues",
+          "duplicate"
+        ]
+      },
+      {
+        "tool": "queues.save",
+        "summary": "Sets a profile's weekly publishing queue: posting days and times, per-slot queue labels, and evergreen slots. Replaces the whole schedule. Required: profile_id, schedule. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_id": "float?",
+          "schedule": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "queues",
+          "save"
+        ]
+      },
+      {
+        "tool": "reports.inbox-performance",
+        "summary": "Reports on inbox response time, action rate, and community management performance over a period. Required: profile_id. Optional: dateFrom, dateTo, priorFrom (plus 3 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "dateFrom": "string?",
+          "dateTo": "string?",
+          "priorFrom": "string?",
+          "priorTo": "string?",
+          "profile_id": "array?",
+          "template_id": "string?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "reports",
+          "inbox-performance"
+        ]
+      },
+      {
+        "tool": "reports.industry-benchmark",
+        "summary": "Compares your profile's posting cadence, engagement, and growth to industry peers with percentile rankings. Required: profile_id. Optional: dateFrom, dateTo, priorFrom (plus 3 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "dateFrom": "string?",
+          "dateTo": "string?",
+          "priorFrom": "string?",
+          "priorTo": "string?",
+          "profile_id": "array?",
+          "template_id": "string?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "reports",
+          "industry-benchmark"
+        ]
+      },
+      {
+        "tool": "reports.post-performance",
+        "summary": "Ranks published posts by impressions, engagement, or other metrics, or totals them by day, week, month, profile, network, or post type. Required: date_from, date_to. Optional: fields, group_by, include_full_message (default: false) (plus 8 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "date_from": "string?",
+          "date_to": "string?",
+          "fields": "string_csv_array?",
+          "group_by": "string?",
+          "include_full_message": "bool?",
+          "metric": "string?",
+          "metrics": "string_csv_array?",
+          "profile_group_ids": "string_csv_array?",
+          "profile_ids": "array?",
+          "secondary_metric": "string?",
+          "sort_order": "string?",
+          "tags": "string_csv_array?",
+          "top_n": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "reports",
+          "post-performance"
+        ]
+      },
+      {
+        "tool": "reports.profile-metrics",
+        "summary": "Returns daily follower, reach, impression, and engagement metrics for a profile or profile group, including Instagram organic, paid, and combined impression and engagement values when an ad account is connected. Optional: fields, from_date, latest_only (plus 4 more).",
+        "params_schema": {
+          "fields": "string_csv_array?",
+          "from_date": "string?",
+          "latest_only": "bool?",
+          "profile_group_ids": "string_csv_array?",
+          "profile_ids": "array?",
+          "response_mode": "string?",
+          "to_date": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "reports",
+          "profile-metrics"
+        ]
+      },
+      {
+        "tool": "reports.sentiment",
+        "summary": "Reports on positive, neutral, and negative sentiment across inbox interactions. Required: profile_id. Optional: dateFrom, dateTo, priorFrom (plus 3 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "dateFrom": "string?",
+          "dateTo": "string?",
+          "priorFrom": "string?",
+          "priorTo": "string?",
+          "profile_id": "array?",
+          "template_id": "string?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "reports",
+          "sentiment"
+        ]
+      },
+      {
+        "tool": "shared-calendars.delete",
+        "summary": "Revokes a shared calendar link so its public URL stops working. Optional: shared_calendar_id, shared_calendar_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "shared_calendar_id": "string?",
+          "shared_calendar_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shared-calendars"
+        ]
+      },
+      {
+        "tool": "shared-calendars.list",
+        "summary": "Lists the public share links people use to view a filtered slice of your Vista Social publishing calendar. Optional: limit, offset, profile_ids (plus 2 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "limit": "int?",
+          "offset": "int?",
+          "profile_ids": "array?",
+          "search": "string?",
+          "status": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shared-calendars",
+          "list"
+        ]
+      },
+      {
+        "tool": "shared-calendars.save",
+        "summary": "Creates or edits a public share link so clients and reviewers can view a filtered slice of your publishing calendar. Required: from_date, profile_ids, timezone, title. Optional: advocacy_statuses, author_user_ids, auto_delete (plus 19 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "advocacy_statuses": "string_csv_array?",
+          "author_user_ids": "array?",
+          "auto_delete": "bool?",
+          "boost_statuses": "string_csv_array?",
+          "can_comment": "bool?",
+          "can_copy_captions": "bool?",
+          "can_download_media": "bool?",
+          "create_tags": "bool?",
+          "email_body": "string?",
+          "email_subject": "string?",
+          "evergreen_statuses": "string_csv_array?",
+          "expires": "string?",
+          "from_date": "string?",
+          "password": "string?",
+          "post_content_types": "string_csv_array?",
+          "profile_ids": "array?",
+          "queue_tags": "string_csv_array?",
+          "recipient_emails": "string_csv_array?",
+          "shared_calendar_id": "string?",
+          "show_external_posts": "bool?",
+          "show_review_posts": "bool?",
+          "statuses": "string_csv_array?",
+          "tags": "string_csv_array?",
+          "timezone": "string?",
+          "title": "string?",
+          "to_date": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shared-calendars",
+          "save"
+        ]
+      },
+      {
+        "tool": "tags.get",
+        "summary": "Returns one tag in detail: where it sits in the hierarchy, its children, and how often it is used on each surface. Required: tag_id.",
+        "params_schema": {
+          "tag_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags"
+        ]
+      },
+      {
+        "tool": "tags.manage",
+        "summary": "Re-nests a tag, merges duplicate tags into one, or deletes tags. Required: action. Optional: parent_id, source_ids, tag_id (plus 1 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "action": "string?",
+          "parent_id": "string?",
+          "source_ids": "string_csv_array?",
+          "tag_id": "string?",
+          "tag_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags",
+          "manage"
+        ]
+      },
+      {
+        "tool": "tags.save",
+        "summary": "Creates a tag or updates its name, color, description, aliases, visibility, or archived state. Optional: aliases, archived, background_color (plus 9 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "aliases": "string_csv_array?",
+          "archived": "bool?",
+          "background_color": "string?",
+          "description": "string?",
+          "exclusive_children": "bool?",
+          "inherit_color_from_parent": "bool?",
+          "name": "string?",
+          "node_type": "string?",
+          "parent_id": "string?",
+          "profile_group_ids": "string_csv_array?",
+          "tag_id": "string?",
+          "text_color": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags",
+          "save"
+        ]
+      },
+      {
+        "tool": "tags.search",
+        "summary": "Browses your tag vocabulary, including how tags are nested and how often each one is used. Optional: format, include_archived, parent_id (plus 4 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "format": "string?",
+          "include_archived": "bool?",
+          "parent_id": "string?",
+          "profile_group_id": "string?",
+          "q": "string?",
+          "surface": "string?",
+          "view": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags",
+          "search"
+        ]
+      },
+      {
+        "tool": "task-fields.list",
+        "summary": "Lists the custom fields that apply to Vista Work tasks, plus the tags Work uses. Optional: profile_group_ids, project_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_group_ids": "string_csv_array?",
+          "project_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "task-fields"
+        ]
+      },
+      {
+        "tool": "tasks.create",
+        "summary": "Creates a Vista Work task or updates an existing one, including status, assignees, and due date. Optional: assigned_to_group, assignee_user_ids, create_tags (plus 18 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "assigned_to_group": "string?",
+          "assignee_user_ids": "string_csv_array?",
+          "create_tags": "bool?",
+          "custom_fields": "array?",
+          "description": "string?",
+          "due_date": "string?",
+          "due_has_time": "bool?",
+          "links_add": "array?",
+          "links_remove": "string_csv_array?",
+          "order": "float?",
+          "parent_task_id": "string?",
+          "priority": "string?",
+          "profile_group_id": "string?",
+          "project_id": "string?",
+          "routing": "string?",
+          "start_date": "string?",
+          "status_key": "string?",
+          "tags": "string_csv_array?",
+          "task_id": "string?",
+          "title": "string?",
+          "watcher_user_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks"
+        ]
+      },
+      {
+        "tool": "tasks.attachments-add",
+        "summary": "Attaches a file or link to a Vista Work task. Required: task_id. Optional: media_gid, name, url. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "media_gid": "string?",
+          "name": "string?",
+          "task_id": "string?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "attachments-add"
+        ]
+      },
+      {
+        "tool": "tasks.attachments-remove",
+        "summary": "Removes an attachment from a Vista Work task. Required: attachment_id, task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "attachment_id": "string?",
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "attachments-remove"
+        ]
+      },
+      {
+        "tool": "tasks.checklist-add",
+        "summary": "Adds a checklist item on a Vista Work task. Required: task_id, title. Optional: assignee_user_id, due_date. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "assignee_user_id": "string?",
+          "due_date": "string?",
+          "task_id": "string?",
+          "title": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "checklist-add"
+        ]
+      },
+      {
+        "tool": "tasks.checklist-delete",
+        "summary": "Deletes a checklist item from a Vista Work task. Required: checklist_item_id, task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "checklist_item_id": "string?",
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "checklist-delete"
+        ]
+      },
+      {
+        "tool": "tasks.checklist-update",
+        "summary": "Updates or completes a checklist item on a Vista Work task. Required: checklist_item_id, task_id. Optional: assignee_user_id, done, due_date (plus 2 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "assignee_user_id": "string?",
+          "checklist_item_id": "string?",
+          "done": "bool?",
+          "due_date": "string?",
+          "order": "float?",
+          "task_id": "string?",
+          "title": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "checklist-update"
+        ]
+      },
+      {
+        "tool": "tasks.comments-add",
+        "summary": "Adds a comment to a Vista Work task, with optional @mentions. Required: message, task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "message": "string?",
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "comments-add"
+        ]
+      },
+      {
+        "tool": "tasks.comments-delete",
+        "summary": "Deletes a comment from a Vista Work task. Required: comment_id, task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "comment_id": "string?",
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "comments-delete"
+        ]
+      },
+      {
+        "tool": "tasks.comments-update",
+        "summary": "Edits the text of your own comment on a Vista Work task. Required: comment_id, message, task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "comment_id": "string?",
+          "message": "string?",
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "comments-update"
+        ]
+      },
+      {
+        "tool": "tasks.delete",
+        "summary": "Deletes a Vista Work task and its subtasks. Required: task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "delete"
+        ]
+      },
+      {
+        "tool": "tasks.get",
+        "summary": "Gets one Vista Work task in full, including its custom fields, subtasks, comments, and activity. Required: task_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "task_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "get"
+        ]
+      },
+      {
+        "tool": "tasks.my",
+        "summary": "Lists the tasks assigned to you across all Vista Work projects, grouped by due date. Optional: profile_group_ids, timezone. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_group_ids": "string_csv_array?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "my"
+        ]
+      },
+      {
+        "tool": "tasks.search",
+        "summary": "Lists tasks in a Vista Work project, or searches tasks by title across projects. Optional: assignee_user_id, due, limit (plus 8 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "assignee_user_id": "string?",
+          "due": "string?",
+          "limit": "int?",
+          "priority": "string_csv_array?",
+          "profile_group_ids": "string_csv_array?",
+          "project_id": "string?",
+          "q": "string?",
+          "sort": "string?",
+          "status": "string_csv_array?",
+          "tags": "string_csv_array?",
+          "timezone": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tasks",
+          "search"
+        ]
+      },
+      {
+        "tool": "timezones.list",
+        "summary": "Lists the timezones you can use when scheduling posts or setting a session timezone. Returns the new ToolSuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "timezones"
+        ]
+      },
+      {
+        "tool": "trend-listeners.create",
+        "summary": "Creates a persistent trend listener that monitors a topic, brand, or vertical across the trend pipeline and saves matches you can review later. Required: name, sources. Optional: exclude_keywords, keywords, languages (plus 2 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "exclude_keywords": "string_csv_array?",
+          "keywords": "string_csv_array?",
+          "languages": "string_csv_array?",
+          "name": "string?",
+          "notify": "bool?",
+          "regions": "string_csv_array?",
+          "sources": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "trend-listeners"
+        ]
+      },
+      {
+        "tool": "trend-listeners.list",
+        "summary": "Lists all your active and paused trend listeners with their configuration and most recent match counts. Optional: enabled_only. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "enabled_only": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "trend-listeners",
+          "list"
+        ]
+      },
+      {
+        "tool": "trend-listeners.matches",
+        "summary": "Returns the trends a specific listener has caught, with first-seen / last-seen timestamps, match counts, and source attribution. Required: listener_gid. Optional: limit, min_composite_score, since (plus 1 more).",
+        "params_schema": {
+          "limit": "int?",
+          "listener_gid": "string?",
+          "min_composite_score": "float?",
+          "since": "string?",
+          "until": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "trend-listeners",
+          "matches"
+        ]
+      },
+      {
+        "tool": "trend-listeners.update",
+        "summary": "Updates an existing trend listener \u2014 change keywords, regions, sources, pause/resume, or delete. Required: listener_gid. Optional: add_keywords, enabled, notify (plus 1 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "add_keywords": "string_csv_array?",
+          "enabled": "bool?",
+          "listener_gid": "string?",
+          "notify": "bool?",
+          "remove_keywords": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "trend-listeners",
+          "update"
+        ]
+      },
+      {
+        "tool": "trends.search",
+        "summary": "Returns the top trending topics and stories aggregated across X (Twitter) Trends, X News, YouTube most-popular, and Google Trends, deduplicated and ranked. Optional: limit, platforms, region (plus 1 more).",
+        "params_schema": {
+          "limit": "int?",
+          "platforms": "string_csv_array?",
+          "region": "string?",
+          "vertical": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "trends",
+          "search"
+        ]
+      },
+      {
+        "tool": "users.delete",
+        "summary": "Removes a teammate from one or more profile groups, or offboards them entirely. Required: profile_group_ids, user_id. Returns the new DeleteUserResponse.",
+        "params_schema": {
+          "profile_group_ids": "string_csv_array?",
+          "user_id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users"
+        ]
+      },
+      {
+        "tool": "users.get",
+        "summary": "Gets a single team member's profile groups, roles, and permissions. Optional: email, include_picture, user_id. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "email": "string?",
+          "include_picture": "bool?",
+          "user_id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "get"
+        ]
+      },
+      {
+        "tool": "users.groups-list",
+        "summary": "Lists the team groups in your workspace and how many teammates are in each. Optional: include_members, q. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "include_members": "bool?",
+          "q": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "groups-list"
+        ]
+      },
+      {
+        "tool": "users.list",
+        "summary": "Lists teammates in your Vista Social workspace. Optional: include_picture, profile_group_id, q (plus 1 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "include_picture": "bool?",
+          "profile_group_id": "string?",
+          "q": "string?",
+          "status": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "list"
+        ]
+      },
+      {
+        "tool": "users.save",
+        "summary": "Invites a new teammate or updates an existing teammate's profile-group access and permissions. Required: access, email, first_name, last_name. Optional: labels, language, profile_groups (plus 1 more). Returns the new CreateOrUpdateUserResponse.",
+        "params_schema": {
+          "access": "string?",
+          "email": "string?",
+          "first_name": "string?",
+          "labels": "string_csv_array?",
+          "language": "string?",
+          "last_name": "string?",
+          "profile_groups": "array?",
+          "user_id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "save"
+        ]
+      },
+      {
+        "tool": "workflows.delete",
+        "summary": "Deletes an approval workflow. Required: workflow_gid. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "workflow_gid": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "workflows"
+        ]
+      },
+      {
+        "tool": "workflows.list",
+        "summary": "Lists approval workflows available for your profile groups, with each workflow's approval steps and approvers. Required: profile_group_ids. Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "profile_group_ids": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "workflows",
+          "list"
+        ]
+      },
+      {
+        "tool": "workflows.save",
+        "summary": "Creates or updates an approval workflow: its name, profile group, ordered approval steps and approvers, plus its active and default state. Optional: active, is_default, name (plus 3 more). Returns the new ToolSuccessResponse.",
+        "params_schema": {
+          "active": "bool?",
+          "is_default": "bool?",
+          "name": "string?",
+          "profile_group_id": "string?",
+          "steps": "array?",
+          "workflow_gid": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "workflows",
+          "save"
         ]
       }
     ]
