@@ -298118,6 +298118,121 @@
     ]
   },
   {
+    "api": "news-rss",
+    "description": "Keyless mainstream news, multi-outlet corroboration, and full-text OPML RSS search in one fast terminal CLI.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/news-rss/cmd/news-rss-pp-cli",
+    "auth_type": "none",
+    "category": "media-and-entertainment",
+    "search_terms": [
+      "news-rss",
+      "News RSS",
+      "news-rss-pp-cli",
+      "Keyless mainstream news, multi-outlet corroboration, and full-text OPML RSS search in one fast terminal CLI.",
+      "Multi-outlet corroboration scorer",
+      "corroborate",
+      "Count independent non-syndicated outlets covering a topic or claim and emit a deterministic corroboration verdict.",
+      "Multi-query batch research sweep",
+      "sweep",
+      "Run multiple news queries concurrently and return one globally deduplicated, domain-capped research payload.",
+      "Chronological story timeline and velocity",
+      "timeline",
+      "Reconstruct a chronological daily or weekly story arc with volume counts and spike detection.",
+      "Saved beat watchlists with incremental diff",
+      "watch",
+      "Save recurring topic, domain, or pack beats in SQLite and return only newly arrived stories since the previous check.",
+      "Offline full-text newsletter reader and link extractor",
+      "read",
+      "Render stored full-text Substack and engineering RSS bodies cleanly in the terminal and extract cited outbound links.",
+      "Cross-feed and pack-to-mainstream convergence",
+      "overlap",
+      "Find stories echoed across multiple subscribed feeds or crossing from niche packs into mainstream front-page clusters.",
+      "Feed portfolio health, staleness, and noise audit",
+      "audit",
+      "Audit subscribed OPML and pack feeds for sync errors, staleness, firehose volume, and unread noise."
+    ],
+    "endpoints": [
+      {
+        "tool": "aggregators.mediagazer",
+        "summary": "Fetch Mediagazer media industry news river RSS feed. Returns the RawFeedXML.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "aggregators",
+          "mediagazer"
+        ]
+      },
+      {
+        "tool": "aggregators.memeorandum",
+        "summary": "Fetch Memeorandum political and general news river RSS feed. Returns the RawFeedXML.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "aggregators",
+          "memeorandum"
+        ]
+      },
+      {
+        "tool": "bing.search",
+        "summary": "Fetch Bing News RSS search results with article descriptions and direct publisher URLs. Required: query. Optional: format (default: rss). Returns the RawFeedXML.",
+        "params_schema": {
+          "query": "string?",
+          "format": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "bing",
+          "search"
+        ]
+      },
+      {
+        "tool": "google.search",
+        "summary": "Fetch Google News RSS search results for a query (supports when:Nd recency window and site:domain filters). Required: query. Optional: lang (default: en-US), country (default: US), edition (default: US:en). Returns the RawFeedXML.",
+        "params_schema": {
+          "query": "string?",
+          "lang": "string?",
+          "country": "string?",
+          "edition": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "search"
+        ]
+      },
+      {
+        "tool": "google.top",
+        "summary": "Fetch Google News Top Stories RSS feed with multi-outlet story clusters. Optional: lang (default: en-US), country (default: US), edition (default: US:en). Returns the RawFeedXML.",
+        "params_schema": {
+          "lang": "string?",
+          "country": "string?",
+          "edition": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "top"
+        ]
+      },
+      {
+        "tool": "google.topic",
+        "summary": "Fetch Google News RSS headlines for a section topic (WORLD, BUSINESS, TECHNOLOGY, SPORTS, ENTERTAINMENT, SCIENCE). Required: topic. Optional: lang (default: en-US), country (default: US), edition (default: US:en). Returns the RawFeedXML.",
+        "params_schema": {
+          "topic": "string",
+          "lang": "string?",
+          "country": "string?",
+          "edition": "string?"
+        },
+        "positionals": [
+          "topic"
+        ],
+        "argv_path": [
+          "google",
+          "topic"
+        ]
+      }
+    ]
+  },
+  {
     "api": "nhc",
     "description": "Credible, real-time National Hurricane Center data for AI agents: active storms, parsed advisories, and tropical outlooks, text-first with link-outs for everything else.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/other/nhc/cmd/nhc-pp-cli",
