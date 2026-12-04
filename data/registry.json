@@ -258248,6 +258248,36 @@
     ]
   },
   {
+    "api": "ismywebsitepostquantum",
+    "description": "Check post-quantum TLS posture and compare saved reports",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/monitoring/ismywebsitepostquantum/cmd/ismywebsitepostquantum-pp-cli",
+    "auth_type": "none",
+    "category": "monitoring",
+    "search_terms": [
+      "ismywebsitepostquantum",
+      "Is My Website",
+      "ismywebsitepostquantum-pp-cli",
+      "Check post-quantum TLS posture and compare saved reports",
+      "Compare saved reports",
+      "diff",
+      "Compare changes in TLS settings and scores across two saved reports for the same domain."
+    ],
+    "endpoints": [
+      {
+        "tool": "check.get-report",
+        "summary": "Read a recent result by domain. On HTTP 403, run the scan in the upstream web app and retry or use its JSON export. Required: domain. Returns the Report.",
+        "params_schema": {
+          "domain": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "check",
+          "get-report"
+        ]
+      }
+    ]
+  },
+  {
     "api": "jalan",
     "description": "Find Japan stays and understand the exact room and plan.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/travel/jalan/cmd/jalan-pp-cli",
@@ -328022,6 +328052,40 @@
         ]
       }
     ]
+  },
+  {
+    "api": "pinclicks",
+    "description": "PinClicks keyword volume, top pins and annotations from the terminal, plus rank history and cross-keyword annotation analysis the web app can't do.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/marketing/pinclicks/cmd/pinclicks-pp-cli",
+    "auth_type": "cookie",
+    "category": "marketing",
+    "search_terms": [
+      "pinclicks",
+      "pinclicks-pp-cli",
+      "PinClicks keyword volume, top pins and annotations from the terminal, plus rank history and cross-keyword annotation analysis the web app can't do.",
+      "Cross-keyword annotation frequency",
+      "annotations top",
+      "See which Pinterest interest annotations the top pins share across several keywords at once.",
+      "Domain presence in top pins",
+      "pins presence",
+      "Find where your own sites appear in any keyword's top pins without using Rank Tracker slots.",
+      "Rank history and movers",
+      "rankings history",
+      "See how every tracked keyword moved since last week (each run records a snapshot; movement shows once two or more runs exist).",
+      "Annotation gap for an existing pin",
+      "annotations gap",
+      "List the winning annotations one of your pins (a https://www.pinterest.com/pin/ URL or pin id) is missing for a target keyword.",
+      "Keyword opportunity",
+      "keywords opportunity",
+      "Rank candidate keywords by search volume against how strong their current top pins are.",
+      "Account performance history",
+      "accounts history",
+      "See how an account's ranking keywords and top-25 gains and losses changed over time (each run records a snapshot; the first run is the baseline).",
+      "Single-keyword pin brief",
+      "pins brief",
+      "Get a compact profile of what wins for a keyword: annotations, median saves, Pin Score, title lengths, colors, domains and pinners (pin grades are usually not provided by PinClicks and show as unknown)."
+    ],
+    "endpoints": []
   },
   {
     "api": "pinecone",
@@ -448563,6 +448627,487 @@
         "positionals": [],
         "argv_path": [
           "works",
+          "search"
+        ]
+      }
+    ]
+  },
+  {
+    "api": "thesportsdb",
+    "description": "Fixtures, results, tables and team IDs from TheSportsDB, with a local cache that makes the free key go further.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/thesportsdb/cmd/thesportsdb-pp-cli",
+    "auth_type": "none",
+    "category": "media-and-entertainment",
+    "search_terms": [
+      "thesportsdb",
+      "thesportsdb-pp-cli",
+      "Fixtures, results, tables and team IDs from TheSportsDB, with a local cache that makes the free key go further.",
+      "Team ID resolver",
+      "resolve",
+      "Turn team names into TheSportsDB team IDs, one at a time or in bulk, with the reason each one matched; it never guesses on near-misses.",
+      "Fixtures view",
+      "fixtures",
+      "Upcoming and recent games for a team or league in one list, with UTC and local kickoff, status, score and W/D/L. On the free key a team's lists hold home games only.",
+      "Settlement check",
+      "settle",
+      "Check whether finished games have a final score, or were postponed, cancelled or abandoned; checks up to 25 games per run.",
+      "Day slate",
+      "day",
+      "Every game on a date for the leagues you pass with --league (all by default); on the free key each league returns at most 3 games and is flagged truncated.",
+      "Kickoff and status changes",
+      "moved",
+      "Find games whose kickoff time, venue or status changed since the last saved copy.",
+      "Next TV and highlights",
+      "tv-next",
+      "TV channels for a team's next game and highlight links for its last game. On the free key a team's games are home games only."
+    ],
+    "endpoints": [
+      {
+        "tool": "countries.list",
+        "summary": "List all the countries supported on the website. Returns array of CountrySchema.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "countries"
+        ]
+      },
+      {
+        "tool": "events.get",
+        "summary": "Get information about a specific event by its unique identifier. Required: id. Returns array of EventSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events"
+        ]
+      },
+      {
+        "tool": "events.day",
+        "summary": "See the events on a specific day in the future, past or present. Required: date. Optional: sport, league. Returns array of EventSchema.",
+        "params_schema": {
+          "date": "string?",
+          "sport": "string?",
+          "league": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "day"
+        ]
+      },
+      {
+        "tool": "events.highlights",
+        "summary": "YouTube highlight links for events on a date, optionally filtered by league ID or sport. Required: date. Optional: league, sport. Returns array of TvHighlightsSchema.",
+        "params_schema": {
+          "date": "string?",
+          "league": "int?",
+          "sport": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "highlights"
+        ]
+      },
+      {
+        "tool": "events.lineup",
+        "summary": "Get information about the lineup of a specific event by its unique identifier. Required: id. Returns array of LineupSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "lineup"
+        ]
+      },
+      {
+        "tool": "events.results",
+        "summary": "Get results of events based on search criteria. Required: id. Returns array of EventResultSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "results"
+        ]
+      },
+      {
+        "tool": "events.search",
+        "summary": "Search for any sports event by its title with extra filters for season, date or filename. Required: name. Optional: season, date, filename. Returns array of EventSchema.",
+        "params_schema": {
+          "name": "string?",
+          "season": "string?",
+          "date": "string?",
+          "filename": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "search"
+        ]
+      },
+      {
+        "tool": "events.season",
+        "summary": "See all the events for a particular season and filter by league ID. Required: id, season. Returns array of EventSchema.",
+        "params_schema": {
+          "id": "int?",
+          "season": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "season"
+        ]
+      },
+      {
+        "tool": "events.stats",
+        "summary": "Get statistics for a specific event by its unique identifier. Required: id. Returns array of EventStatSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "stats"
+        ]
+      },
+      {
+        "tool": "events.timeline",
+        "summary": "Get information about the timeline of a specific event by its unique identifier. Required: id. Returns array of TimelineSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "timeline"
+        ]
+      },
+      {
+        "tool": "events.tv",
+        "summary": "TV channels showing an event, by event ID. Required: id. Returns array of TvEventSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "tv"
+        ]
+      },
+      {
+        "tool": "events.tv-schedule",
+        "summary": "See all the events for a particular TV station and filter by league ID. A date is required: without filters TheSportsDB returns an empty body.",
+        "params_schema": {
+          "date": "string?",
+          "country": "string?",
+          "sport": "string?",
+          "channel": "string?",
+          "channel_id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "events",
+          "tv-schedule"
+        ]
+      },
+      {
+        "tool": "leagues.get",
+        "summary": "Get information about a specific league by its unique identifier. Required: id. Returns array of LeaguesSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "leagues"
+        ]
+      },
+      {
+        "tool": "leagues.all",
+        "summary": "List all the leagues supported on the website. Returns array of LeagueSchema.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "leagues",
+          "all"
+        ]
+      },
+      {
+        "tool": "leagues.list",
+        "summary": "Search for leagues by country and sport name. Required: sport, country. Returns array of FullCountrySchema.",
+        "params_schema": {
+          "sport": "string?",
+          "country": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "leagues",
+          "list"
+        ]
+      },
+      {
+        "tool": "leagues.next",
+        "summary": "See the next few upcoming events for a league using the League ID. Required: id. Returns array of EventSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "leagues",
+          "next"
+        ]
+      },
+      {
+        "tool": "leagues.past",
+        "summary": "See the last few events for a league using the League ID. Required: id. Returns array of EventSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "leagues",
+          "past"
+        ]
+      },
+      {
+        "tool": "leagues.seasons",
+        "summary": "List all the seasons available for a specific league ID. Required: id. Optional: poster, badge. Returns array of SeasonSchema.",
+        "params_schema": {
+          "id": "string?",
+          "poster": "int?",
+          "badge": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "leagues",
+          "seasons"
+        ]
+      },
+      {
+        "tool": "leagues.table",
+        "summary": "League table for a league ID, optionally for a season (seasons only for featured soccer leagues). Required: league. Optional: season. Returns array of TableSchema.",
+        "params_schema": {
+          "league": "int?",
+          "season": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "leagues",
+          "table"
+        ]
+      },
+      {
+        "tool": "players.get",
+        "summary": "Get information about a specific player by their unique identifier. Required: id. Returns array of PlayersDataItems.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players"
+        ]
+      },
+      {
+        "tool": "players.contracts",
+        "summary": "Contracts of a player, by player ID. Required: id. Returns array of ContractSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "contracts"
+        ]
+      },
+      {
+        "tool": "players.former-teams",
+        "summary": "Teams a player played for before, by player ID. Required: id. Returns array of FormerTeamSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "former-teams"
+        ]
+      },
+      {
+        "tool": "players.honours",
+        "summary": "Honours a player won, by player ID. Required: id. Returns array of HonourSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "honours"
+        ]
+      },
+      {
+        "tool": "players.milestones",
+        "summary": "Milestones of a player, by player ID. Required: id. Returns array of MilestoneSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "milestones"
+        ]
+      },
+      {
+        "tool": "players.results",
+        "summary": "All results for a player by player ID. Required: id. Returns the PlayersResultsResponse.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "results"
+        ]
+      },
+      {
+        "tool": "players.search",
+        "summary": "Search for any sports person by their main or alternate name. Required: name. Returns array of PlayerSchema.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "search"
+        ]
+      },
+      {
+        "tool": "players.stats",
+        "summary": "Statistics for a player by player ID. Required: id. Returns the PlayersStatsResponse.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "players",
+          "stats"
+        ]
+      },
+      {
+        "tool": "sports.list",
+        "summary": "List all the sport categories supported on the website. Returns array of SportSchema.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "sports"
+        ]
+      },
+      {
+        "tool": "teams.get",
+        "summary": "Get information about a specific team by its unique identifier. Required: id. Returns array of TeamInfo.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams"
+        ]
+      },
+      {
+        "tool": "teams.equipment",
+        "summary": "Current and past kits of a team, by team ID. Required: id. Returns array of EquipmentSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams",
+          "equipment"
+        ]
+      },
+      {
+        "tool": "teams.last",
+        "summary": "Last events for a team, by team ID. The free key lists home games only. Required: id. Returns array of EventSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams",
+          "last"
+        ]
+      },
+      {
+        "tool": "teams.list",
+        "summary": "List all the teams in a specific league by the leagues name, country and sport or ID. Optional: league, country, sport. Returns array of TeamInfo.",
+        "params_schema": {
+          "league": "string?",
+          "country": "string?",
+          "sport": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams",
+          "list"
+        ]
+      },
+      {
+        "tool": "teams.next",
+        "summary": "Next events for a team, by team ID. The free key lists home games only. Required: id. Returns array of EventSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams",
+          "next"
+        ]
+      },
+      {
+        "tool": "teams.players",
+        "summary": "List all the Players who play for a team by the teams ID. Required: id. Returns array of PlayersDataItems.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams",
+          "players"
+        ]
+      },
+      {
+        "tool": "teams.search",
+        "summary": "Search for any sports team by its main or alternate name. Required: name. Returns array of TeamInfo.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "teams",
+          "search"
+        ]
+      },
+      {
+        "tool": "venues.get",
+        "summary": "Details of a venue, by venue ID. Required: id. Returns array of VenueSchema.",
+        "params_schema": {
+          "id": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "venues"
+        ]
+      },
+      {
+        "tool": "venues.search",
+        "summary": "Search any venue by its name or alternate name. Required: name. Returns array of VenueSchema.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "venues",
           "search"
         ]
       }
