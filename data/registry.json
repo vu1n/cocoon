@@ -87094,7 +87094,7 @@
       "cloro",
       "cloro-pp-cli",
       "ChatGPT, Google AI Mode and Gemini answers with their cited sources, Google results with the AI Overview, and a citation check across engines.",
-      "cloro API key, sent as a bearer token. Create one at https://dashboard.cloro.dev/api-keys?utm_source=printing-press-library&utm_medium=byok (the free plan has 500 credits a month).",
+      "cloro API key, sent as a bearer token. Create one at https://dashboard.cloro.dev/api-keys?utm_source=printing-press-library&utm_medium=byok (the free plan has up to 3,000 free credits a month).",
       "Cross-engine citation check",
       "cited",
       "See whether ChatGPT, Google AI Mode, Gemini and the Google AI Overview cite a domain for a prompt, with the source positions, in one command."
@@ -189291,6 +189291,51 @@
     "endpoints": []
   },
   {
+    "api": "elcorteingles-supermercado",
+    "description": "Tell any agent 'add this to the shopping list' and it lands on your El Corte Ingl\u00e9s supermarket cart or list - resolved to the right product, previewed first.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/commerce/elcorteingles-supermercado/cmd/elcorteingles-supermercado-pp-cli",
+    "auth_type": "cookie",
+    "category": "commerce",
+    "search_terms": [
+      "elcorteingles-supermercado",
+      "El Corte Ingl\u00e9s Supermercado",
+      "elcorteingles-supermercado-pp-cli",
+      "Tell any agent 'add this to the shopping list' and it lands on your El Corte Ingl\u00e9s supermarket cart or list - resolved to the right product, previewed first.",
+      "Deterministic product resolver",
+      "products match",
+      "Turn free text like '2 kg laranjas' into ranked concrete products with reasons and a valid quantity, without touching the cart.",
+      "Text to shopping list",
+      "lists add-text",
+      "Say 'add azeite and leite to the shopping list' and each line lands on your ECI list, with a matched/ambiguous/unmatched report.",
+      "The usual",
+      "usual",
+      "See and re-add the products you add most often through this CLI, ranked by frequency and recency.",
+      "Cart preflight",
+      "cart check",
+      "One readiness report before checkout: stock at your store, promotions, the free-shipping gap and the earliest delivery slot.",
+      "Swap a cart line",
+      "cart swap",
+      "Replace an out-of-stock line with the closest in-stock alternative, or with --cheaper a lower price-per-unit one (own brand first).",
+      "My deals",
+      "deals",
+      "Your usual products (from this CLI's add history) that are on promotion now, against the lowest price seen before."
+    ],
+    "endpoints": [
+      {
+        "tool": "products.suggest",
+        "summary": "Typeahead related search terms for a partial query. Required: query. Returns array.",
+        "params_schema": {
+          "query": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "products",
+          "suggest"
+        ]
+      }
+    ]
+  },
+  {
     "api": "elevenlabs",
     "description": "Create and manage ElevenLabs audio workflows: text-to-speech, voice conversion, transcription, dubbing, music, voices, and agents.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/ai/elevenlabs/cmd/elevenlabs-pp-cli",
@@ -242597,6 +242642,132 @@
         "argv_path": [
           "taskers",
           "suggestions"
+        ]
+      }
+    ]
+  },
+  {
+    "api": "huntapi",
+    "description": "From a media URL to a local file or clean metadata in one command, with free pre-flight checks, credit-aware batches and a local job history.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/huntapi/cmd/huntapi-pp-cli",
+    "auth_type": "api_key",
+    "category": "media-and-entertainment",
+    "search_terms": [
+      "huntapi",
+      "huntapi-pp-cli",
+      "From a media URL to a local file or clean metadata in one command, with free pre-flight checks, credit-aware batches and a local job history.",
+      "One-shot download",
+      "download",
+      "Turn a media URL into a saved video or audio file in one command: submit, wait with progress, save.",
+      "Free pre-flight",
+      "preflight",
+      "Check a list of URLs for free and drop unavailable, too long, too large or already-downloaded items before spending credits.",
+      "Local job history",
+      "history",
+      "List the download jobs this CLI submitted or polled, with status, title and hosted file URL, even after a webhook was lost.",
+      "Reconcile jobs",
+      "reconcile",
+      "Refresh every unfinished job at once, save finished files and optionally retry failures under a credit cap.",
+      "Spend and runway",
+      "spend",
+      "See credits spent per day, week, endpoint or platform, your burn rate and how many days the balance lasts until renewal.",
+      "Download manifest",
+      "manifest",
+      "Export one row per completed download with its source URL, title, channel, duration, hosted file URL, and local path and sha256 once saved."
+    ],
+    "endpoints": [
+      {
+        "tool": "audio.download",
+        "summary": "Download audio from a URL via HuntAPI and receive a job id. **Credit cost:** 1 credit per call **Async:** This endpoint runs asynchronously. Use the jobs endpoint to poll for results. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false) (plus 6 more). Returns the new AudioDownloadResponse.",
+        "params_schema": {
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?",
+          "audio_format": "string?",
+          "audio_quality": "string?",
+          "download_type": "string?",
+          "max_duration": "float?",
+          "query": "string?",
+          "webhook_authorization": "string?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "audio",
+          "download"
+        ]
+      },
+      {
+        "tool": "huntapi-jobs.id",
+        "summary": "Poll status, progress (0\u2013100), and result of an async HuntAPI job. Required: id. Returns the HuntapiJobsIdResponse.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "huntapi-jobs",
+          "id"
+        ]
+      },
+      {
+        "tool": "media.metadata",
+        "summary": "Free: get a media URL's file size and full metadata without downloading the file. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false). Returns the MediaMetadataResponse.",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "media",
+          "metadata"
+        ]
+      },
+      {
+        "tool": "stats.stats",
+        "summary": "Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it. Optional: engine, path. Returns the StatsStatsResponse.",
+        "params_schema": {
+          "engine": "string?",
+          "path": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "stats",
+          "stats"
+        ]
+      },
+      {
+        "tool": "usage.usage",
+        "summary": "Retrieve real-time usage statistics and credit balance for your Huntapi account. Returns the UsageUsageResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "usage",
+          "usage"
+        ]
+      },
+      {
+        "tool": "video.download",
+        "summary": "**Credit cost:** 1 credit per call **Async:** This endpoint runs asynchronously. Use the jobs endpoint to poll for results. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false) (plus 6 more). Returns the new VideoDownloadResponse.",
+        "params_schema": {
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?",
+          "download_type": "string?",
+          "max_duration": "float?",
+          "query": "string?",
+          "video_format": "string?",
+          "video_quality": "string?",
+          "webhook_authorization": "string?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "video",
+          "download"
         ]
       }
     ]
@@ -357159,6 +357330,1114 @@
         "argv_path": [
           "foods",
           "search"
+        ]
+      }
+    ]
+  },
+  {
+    "api": "reddit",
+    "description": "Every Reddit user and subreddit-moderator action from the command line, with a local mirror, offline search, and multi-account OAuth.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/social-and-messaging/reddit/cmd/reddit-pp-cli",
+    "auth_type": "oauth2_refresh",
+    "category": "social-and-messaging",
+    "search_terms": [
+      "reddit",
+      "reddit-pp-cli",
+      "Every Reddit user and subreddit-moderator action from the command line, with a local mirror, offline search, and multi-account OAuth.",
+      "User rap sheet",
+      "rapsheet",
+      "See a user's full moderation history across every subreddit you moderate before deciding to ban.",
+      "Mod-team audit",
+      "mod-audit",
+      "Aggregate each moderator's removes, approves, and bans over a window to review workload and consistency.",
+      "Queue aging / SLA",
+      "queue-age",
+      "Show how long each unactioned modqueue item has been waiting so nothing rots.",
+      "Expiring bans watch",
+      "bans expiring",
+      "List temporary bans nearing expiry across the subreddits you moderate.",
+      "Offline keyword watch",
+      "watch",
+      "Regex/keyword scan over synced new posts and comments to catch policy terms across subs.",
+      "Subreddit health digest",
+      "sub-digest",
+      "Posts per day, top authors, removal rate, and modqueue depth for a subreddit from the local mirror.",
+      "Personal footprint delta",
+      "since",
+      "Time-windowed diff of your own posts, comments, and karma from local snapshots.",
+      "Unified cross-sub triage",
+      "triage",
+      "Merge the modqueue across every subreddit you moderate into one aged, sortable view."
+    ],
+    "endpoints": [
+      {
+        "tool": "access.ban",
+        "summary": "Ban a user from a subreddit. Required: subreddit, name, type. Optional: reason, message, note (plus 1 more). Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?",
+          "reason": "string?",
+          "message": "string?",
+          "note": "string?",
+          "duration": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "ban"
+        ]
+      },
+      {
+        "tool": "access.contributor_add",
+        "summary": "Add an approved contributor. Required: subreddit, name, type. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "contributor_add"
+        ]
+      },
+      {
+        "tool": "access.contributor_remove",
+        "summary": "Remove an approved contributor. Required: subreddit, name, type. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "contributor_remove"
+        ]
+      },
+      {
+        "tool": "access.moderator_invite",
+        "summary": "Invite a user to moderate. Required: subreddit, name, type. Optional: permissions. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?",
+          "permissions": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "moderator_invite"
+        ]
+      },
+      {
+        "tool": "access.moderator_remove",
+        "summary": "Remove a moderator. Required: subreddit, name, type. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "moderator_remove"
+        ]
+      },
+      {
+        "tool": "access.mute",
+        "summary": "Mute a user in modmail. Required: subreddit, name, type. Optional: note. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?",
+          "note": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "mute"
+        ]
+      },
+      {
+        "tool": "access.unban",
+        "summary": "Unban a user. Required: subreddit, name, type. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "unban"
+        ]
+      },
+      {
+        "tool": "access.unmute",
+        "summary": "Unmute a user. Required: subreddit, name, type. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "type": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "access",
+          "unmute"
+        ]
+      },
+      {
+        "tool": "comment.create",
+        "summary": "Post a comment reply to a thing (post or comment fullname). Required: parent, text. Returns the new Thing.",
+        "params_schema": {
+          "parent": "string?",
+          "text": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "comment"
+        ]
+      },
+      {
+        "tool": "delete.remove",
+        "summary": "Delete a thing you authored. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "delete",
+          "remove"
+        ]
+      },
+      {
+        "tool": "edit.update",
+        "summary": "Edit the body of your own self-post or comment. Required: id, text. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?",
+          "text": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "edit"
+        ]
+      },
+      {
+        "tool": "find.in_subreddit",
+        "summary": "Search posts within one subreddit. Required: subreddit, query. Optional: restrict, sort, limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "query": "string?",
+          "restrict": "boolean?",
+          "sort": "string?",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "find",
+          "in_subreddit"
+        ]
+      },
+      {
+        "tool": "find.posts",
+        "summary": "Search posts site-wide. Required: query. Optional: sort, time, limit (plus 1 more). Returns the Listing.",
+        "params_schema": {
+          "query": "string?",
+          "sort": "string?",
+          "time": "string?",
+          "limit": "integer?",
+          "after": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "find",
+          "posts"
+        ]
+      },
+      {
+        "tool": "find.subreddits",
+        "summary": "Search for subreddits by name/topic. Required: query. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "query": "string?",
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "find",
+          "subreddits"
+        ]
+      },
+      {
+        "tool": "find.users",
+        "summary": "Search for users. Required: query. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "query": "string?",
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "find",
+          "users"
+        ]
+      },
+      {
+        "tool": "flair.assign",
+        "summary": "Assign flair to a user or post. Required: subreddit. Optional: name, link, text (plus 1 more). Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "name": "string?",
+          "link": "string?",
+          "text": "string?",
+          "css-class": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "flair",
+          "assign"
+        ]
+      },
+      {
+        "tool": "flair.clear",
+        "summary": "Clear all flair templates of a type. Required: subreddit, flair-type. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "flair-type": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "flair",
+          "clear"
+        ]
+      },
+      {
+        "tool": "flair.template_create",
+        "summary": "Create or update a flair template. Required: subreddit, text. Optional: flair-type, css-class, text-editable. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "text": "string?",
+          "flair-type": "string?",
+          "css-class": "string?",
+          "text-editable": "boolean?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "flair",
+          "template_create"
+        ]
+      },
+      {
+        "tool": "flair.templates",
+        "summary": "List available flair templates. Required: subreddit. Returns the Thing.",
+        "params_schema": {
+          "subreddit": "string"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "flair",
+          "templates"
+        ]
+      },
+      {
+        "tool": "front.best",
+        "summary": "Best posts from the user's subscriptions. Optional: limit, after. Returns the Listing.",
+        "params_schema": {
+          "limit": "integer?",
+          "after": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "front",
+          "best"
+        ]
+      },
+      {
+        "tool": "hide.add",
+        "summary": "Hide a post. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "hide",
+          "add"
+        ]
+      },
+      {
+        "tool": "hide.remove",
+        "summary": "Unhide a post. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "hide",
+          "remove"
+        ]
+      },
+      {
+        "tool": "inbox.list",
+        "summary": "All inbox messages. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "inbox"
+        ]
+      },
+      {
+        "tool": "inbox.sent",
+        "summary": "Sent messages. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "inbox",
+          "sent"
+        ]
+      },
+      {
+        "tool": "inbox.unread",
+        "summary": "Unread inbox messages. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "inbox",
+          "unread"
+        ]
+      },
+      {
+        "tool": "me.get",
+        "summary": "Who am I: the current authenticated user. Returns the Account.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "me"
+        ]
+      },
+      {
+        "tool": "me.karma",
+        "summary": "Per-subreddit karma breakdown for the current user. Returns the Thing.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "me",
+          "karma"
+        ]
+      },
+      {
+        "tool": "me.prefs",
+        "summary": "Account preferences. Returns the Thing.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "me",
+          "prefs"
+        ]
+      },
+      {
+        "tool": "me.saved_downvoted",
+        "summary": "Posts the user downvoted. Required: username. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "me",
+          "saved_downvoted"
+        ]
+      },
+      {
+        "tool": "me.saved_hidden",
+        "summary": "Posts the user hid. Required: username. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "me",
+          "saved_hidden"
+        ]
+      },
+      {
+        "tool": "me.saved_saved",
+        "summary": "Posts and comments the user saved. Required: username. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "me",
+          "saved_saved"
+        ]
+      },
+      {
+        "tool": "me.saved_upvoted",
+        "summary": "Posts the user upvoted. Required: username. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "me",
+          "saved_upvoted"
+        ]
+      },
+      {
+        "tool": "message.mark_read",
+        "summary": "Mark an inbox message as read. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "message",
+          "mark_read"
+        ]
+      },
+      {
+        "tool": "message.send",
+        "summary": "Send a private message to a user. Required: to, subject, text. Returns the new Thing.",
+        "params_schema": {
+          "to": "string?",
+          "subject": "string?",
+          "text": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "message",
+          "send"
+        ]
+      },
+      {
+        "tool": "mine.moderator",
+        "summary": "Subreddits the user moderates. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "mine",
+          "moderator"
+        ]
+      },
+      {
+        "tool": "mine.subscriber",
+        "summary": "Subreddits the user is subscribed to. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "mine",
+          "subscriber"
+        ]
+      },
+      {
+        "tool": "moderate.approve",
+        "summary": "Approve a post or comment. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "approve"
+        ]
+      },
+      {
+        "tool": "moderate.distinguish",
+        "summary": "Distinguish or sticky a moderator comment. Required: id, how. Optional: sticky. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?",
+          "how": "string?",
+          "sticky": "boolean?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "distinguish"
+        ]
+      },
+      {
+        "tool": "moderate.lock",
+        "summary": "Lock a post or comment. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "lock"
+        ]
+      },
+      {
+        "tool": "moderate.marknsfw",
+        "summary": "Mark a post NSFW. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "marknsfw"
+        ]
+      },
+      {
+        "tool": "moderate.remove",
+        "summary": "Remove a post or comment (optionally as spam). Required: id. Optional: spam. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?",
+          "spam": "boolean?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "remove"
+        ]
+      },
+      {
+        "tool": "moderate.sticky",
+        "summary": "Sticky or unsticky a post in its subreddit. Required: id, state. Optional: num. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?",
+          "state": "boolean?",
+          "num": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "sticky"
+        ]
+      },
+      {
+        "tool": "moderate.unlock",
+        "summary": "Unlock a post or comment. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "unlock"
+        ]
+      },
+      {
+        "tool": "moderate.unmarknsfw",
+        "summary": "Unmark a post NSFW. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "moderate",
+          "unmarknsfw"
+        ]
+      },
+      {
+        "tool": "modlog.list",
+        "summary": "Moderation actions taken in a subreddit. Required: subreddit. Optional: mod, type, limit (plus 1 more). Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "mod": "string?",
+          "type": "string?",
+          "limit": "integer?",
+          "after": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "modlog"
+        ]
+      },
+      {
+        "tool": "modmail.get",
+        "summary": "Read one modmail conversation. Required: conversation_id. Returns the Thing.",
+        "params_schema": {
+          "conversation_id": "string"
+        },
+        "positionals": [
+          "conversation_id"
+        ],
+        "argv_path": [
+          "modmail"
+        ]
+      },
+      {
+        "tool": "modmail.archive",
+        "summary": "Archive a modmail conversation. Required: conversation_id. Returns the new Thing.",
+        "params_schema": {
+          "conversation_id": "string"
+        },
+        "positionals": [
+          "conversation_id"
+        ],
+        "argv_path": [
+          "modmail",
+          "archive"
+        ]
+      },
+      {
+        "tool": "modmail.list",
+        "summary": "List modmail conversations. Optional: entity, state, limit. Returns the Thing.",
+        "params_schema": {
+          "entity": "string?",
+          "state": "string?",
+          "limit": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "modmail",
+          "list"
+        ]
+      },
+      {
+        "tool": "modmail.reply",
+        "summary": "Reply to a modmail conversation. Required: conversation_id, body. Optional: internal, hide-author. Returns the new Thing.",
+        "params_schema": {
+          "conversation_id": "string",
+          "body": "string?",
+          "internal": "boolean?",
+          "hide-author": "boolean?"
+        },
+        "positionals": [
+          "conversation_id"
+        ],
+        "argv_path": [
+          "modmail",
+          "reply"
+        ]
+      },
+      {
+        "tool": "modqueue.list",
+        "summary": "Items awaiting moderator action. Required: subreddit. Optional: limit, after. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?",
+          "after": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "modqueue"
+        ]
+      },
+      {
+        "tool": "modqueue.edited",
+        "summary": "Items edited after posting. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "modqueue",
+          "edited"
+        ]
+      },
+      {
+        "tool": "modqueue.reports",
+        "summary": "Reported items. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "modqueue",
+          "reports"
+        ]
+      },
+      {
+        "tool": "modqueue.spam",
+        "summary": "Items marked as spam. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "modqueue",
+          "spam"
+        ]
+      },
+      {
+        "tool": "modqueue.unmoderated",
+        "summary": "Items no moderator has reviewed. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "modqueue",
+          "unmoderated"
+        ]
+      },
+      {
+        "tool": "post.comments",
+        "summary": "A post with its full comment tree. Required: subreddit, article. Optional: sort, depth, limit. Returns array of Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "article": "string",
+          "sort": "string?",
+          "depth": "integer?",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit",
+          "article"
+        ],
+        "argv_path": [
+          "post",
+          "comments"
+        ]
+      },
+      {
+        "tool": "roster.banned",
+        "summary": "Banned users. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "roster",
+          "banned"
+        ]
+      },
+      {
+        "tool": "roster.contributors",
+        "summary": "Approved contributors. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "roster",
+          "contributors"
+        ]
+      },
+      {
+        "tool": "roster.moderators",
+        "summary": "Subreddit moderators. Required: subreddit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "roster",
+          "moderators"
+        ]
+      },
+      {
+        "tool": "roster.muted",
+        "summary": "Muted users. Required: subreddit. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "roster",
+          "muted"
+        ]
+      },
+      {
+        "tool": "save.add",
+        "summary": "Save a post or comment. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "save",
+          "add"
+        ]
+      },
+      {
+        "tool": "save.remove",
+        "summary": "Unsave a post or comment. Required: id. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "save",
+          "remove"
+        ]
+      },
+      {
+        "tool": "siteadmin.edit",
+        "summary": "Update subreddit settings. Required: subreddit-fullname. Optional: title, public-description, description (plus 1 more). Returns the new Thing.",
+        "params_schema": {
+          "subreddit-fullname": "string?",
+          "title": "string?",
+          "public-description": "string?",
+          "description": "string?",
+          "submit-text": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "siteadmin",
+          "edit"
+        ]
+      },
+      {
+        "tool": "submit.create",
+        "summary": "Submit a self (text) or link post to a subreddit. Required: subreddit, title, kind. Optional: text, url, nsfw (plus 1 more). Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string?",
+          "title": "string?",
+          "kind": "string?",
+          "text": "string?",
+          "url": "string?",
+          "nsfw": "boolean?",
+          "send-replies": "boolean?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "submit"
+        ]
+      },
+      {
+        "tool": "subreddit.about",
+        "summary": "Subreddit metadata (subscribers, description, type). Required: subreddit. Returns the Thing.",
+        "params_schema": {
+          "subreddit": "string"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "subreddit",
+          "about"
+        ]
+      },
+      {
+        "tool": "subreddit.listing",
+        "summary": "Posts in a subreddit by sort (hot, new, top, rising, controversial). Required: subreddit, sort. Optional: time, limit, after. Returns the Listing.",
+        "params_schema": {
+          "subreddit": "string",
+          "sort": "string",
+          "time": "string?",
+          "limit": "integer?",
+          "after": "string?"
+        },
+        "positionals": [
+          "subreddit",
+          "sort"
+        ],
+        "argv_path": [
+          "subreddit",
+          "listing"
+        ]
+      },
+      {
+        "tool": "subreddit.rules",
+        "summary": "Subreddit rules (used for moderation context). Required: subreddit. Returns the Thing.",
+        "params_schema": {
+          "subreddit": "string"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "subreddit",
+          "rules"
+        ]
+      },
+      {
+        "tool": "subreddit.settings",
+        "summary": "Current subreddit settings (modconfig). Required: subreddit. Returns the Thing.",
+        "params_schema": {
+          "subreddit": "string"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "subreddit",
+          "settings"
+        ]
+      },
+      {
+        "tool": "subscribe.set",
+        "summary": "Subscribe (sub) or unsubscribe (unsub) from subreddits. Required: subreddit, action. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string?",
+          "action": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "subscribe"
+        ]
+      },
+      {
+        "tool": "user.about",
+        "summary": "A user's public profile. Required: username. Returns the Thing.",
+        "params_schema": {
+          "username": "string"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "user",
+          "about"
+        ]
+      },
+      {
+        "tool": "user.comments",
+        "summary": "Comments posted by a user. Required: username. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "user",
+          "comments"
+        ]
+      },
+      {
+        "tool": "user.overview",
+        "summary": "Combined posts and comments for a user. Required: username. Optional: limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "user",
+          "overview"
+        ]
+      },
+      {
+        "tool": "user.submitted",
+        "summary": "Posts submitted by a user. Required: username. Optional: sort, limit. Returns the Listing.",
+        "params_schema": {
+          "username": "string",
+          "sort": "string?",
+          "limit": "integer?"
+        },
+        "positionals": [
+          "username"
+        ],
+        "argv_path": [
+          "user",
+          "submitted"
+        ]
+      },
+      {
+        "tool": "vote.cast",
+        "summary": "Upvote (1), downvote (-1), or clear (0) a thing. Required: id, direction. Returns the new Thing.",
+        "params_schema": {
+          "id": "string?",
+          "direction": "integer?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "vote",
+          "cast"
+        ]
+      },
+      {
+        "tool": "wiki.get",
+        "summary": "Read a wiki page. Required: subreddit, page. Returns the Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "page": "string"
+        },
+        "positionals": [
+          "subreddit",
+          "page"
+        ],
+        "argv_path": [
+          "wiki"
+        ]
+      },
+      {
+        "tool": "wiki.edit",
+        "summary": "Create or edit a wiki page. Required: subreddit, page, content. Optional: reason. Returns the new Thing.",
+        "params_schema": {
+          "subreddit": "string",
+          "page": "string?",
+          "content": "string?",
+          "reason": "string?"
+        },
+        "positionals": [
+          "subreddit"
+        ],
+        "argv_path": [
+          "wiki",
+          "edit"
         ]
       }
     ]
