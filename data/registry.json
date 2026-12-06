@@ -328225,6 +328225,812 @@
     ]
   },
   {
+    "api": "piloterr",
+    "description": "Piloterr's web scraping API from the terminal, plus crawl escalation, one-command domain enrichment, credit estimates and a local cache that stops you paying twice.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/developer-tools/piloterr/cmd/piloterr-pp-cli",
+    "auth_type": "api_key",
+    "category": "developer-tools",
+    "search_terms": [
+      "piloterr",
+      "piloterr-pp-cli",
+      "Piloterr's web scraping API from the terminal, plus crawl escalation, one-command domain enrichment, credit estimates and a local cache that stops you paying twice.",
+      "Escalating fetch",
+      "fetch",
+      "Get any page's HTML in one command: crawler first, headless rendering when the page comes back empty or thin, and WebUnlocker when it is blocked (WebUnlocker works only on domains Piloterr has whitelisted).",
+      "Domain enrichment",
+      "enrich",
+      "Turn a company domain into one merged profile: company database, LinkedIn, Crunchbase, Trustpilot, tech stack and whois.",
+      "Credit estimate",
+      "cost",
+      "See how many credits a command or a batch will cost before running it, and whether your balance covers it.",
+      "SERP rank tracking",
+      "serp track",
+      "Record Google rankings for a query and location and see what moved, appeared or dropped since the last check.",
+      "SERP to pages pipeline",
+      "serp pages",
+      "Search Google and fetch the top results' pages in one call, each through the escalation ladder.",
+      "Product price tracking",
+      "price track",
+      "Watch Amazon, Walmart or eBay products and see price, seller and stock changes since the last run.",
+      "Request history and replay",
+      "history",
+      "List what this CLI already fetched and what it cost, and replay any stored JSON answer offline."
+    ],
+    "endpoints": [
+      {
+        "tool": "amazon.product",
+        "summary": "Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. **Credit cost:** 1 credit per call. Required: query. Optional: domain (default: com), is_async (default: false), soft_fail (default: false). Returns the AmazonProductResponse.",
+        "params_schema": {
+          "query": "string?",
+          "domain": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "amazon",
+          "product"
+        ]
+      },
+      {
+        "tool": "amazon.product-offer",
+        "summary": "Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. **Credit cost:** 1 credit per call. Required: query. Optional: domain (default: com), page (default: 1), is_async (default: false) (plus 1 more). Returns array of AmazonProductOfferItem.",
+        "params_schema": {
+          "query": "string?",
+          "domain": "string?",
+          "page": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "amazon",
+          "product-offer"
+        ]
+      },
+      {
+        "tool": "amazon.search",
+        "summary": "Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. **Credit cost:** 1 credit per call. Required: query. Optional: domain (default: com), page (default: 1), is_async (default: false) (plus 1 more). Returns array of AmazonSearchItem.",
+        "params_schema": {
+          "query": "string?",
+          "domain": "string?",
+          "page": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "amazon",
+          "search"
+        ]
+      },
+      {
+        "tool": "bing.search",
+        "summary": "Scrape real-time Bing search results with full control over location, language, and pagination. **Credit cost:** 1 credit per call. Required: query. Optional: page, num, location (plus 6 more). Returns the BingSearchResponse.",
+        "params_schema": {
+          "query": "string?",
+          "page": "float?",
+          "num": "float?",
+          "location": "string?",
+          "lat": "float?",
+          "lon": "float?",
+          "mkt": "string?",
+          "cc": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "bing",
+          "search"
+        ]
+      },
+      {
+        "tool": "company.company",
+        "summary": "Retrieve comprehensive company data including financials, technologies, social profiles, and location by domain name. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the CompanyCompanyResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "company",
+          "company"
+        ]
+      },
+      {
+        "tool": "crunchbase.company-info",
+        "summary": "Convert URLs into detailed Crunchbase profiles for immediate company insights. **Credit cost:** 2 credits per call. Optional: domain, is_async (default: false), soft_fail (default: false). Returns the CrunchbaseCompanyInfoResponse.",
+        "params_schema": {
+          "domain": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "crunchbase",
+          "company-info"
+        ]
+      },
+      {
+        "tool": "crunchbase.funding-rounds",
+        "summary": "Monitor funding history and financial milestones of companies with Crunchbase data. **Credit cost:** 2 credits per call. Optional: days_since_announcement (default: 1), investment_type, investor_identifiers (plus 3 more). Returns array of CrunchbaseFundingRoundsItem.",
+        "params_schema": {
+          "days_since_announcement": "float?",
+          "investment_type": "string?",
+          "investor_identifiers": "string?",
+          "funded_organization_identifier": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "crunchbase",
+          "funding-rounds"
+        ]
+      },
+      {
+        "tool": "crunchbase.people-info",
+        "summary": "Retrieve detailed Crunchbase profiles for individuals including career history, investments, and board positions. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the CrunchbasePeopleInfoResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "crunchbase",
+          "people-info"
+        ]
+      },
+      {
+        "tool": "domain.whois",
+        "summary": "Retrieve WHOIS registration data for any domain, including registration dates, registrar details, name servers, and contact information. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the DomainWhoisResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "domain",
+          "whois"
+        ]
+      },
+      {
+        "tool": "duckduckgo.search",
+        "summary": "Query DuckDuckGo via API and retrieve structured organic results with region and language. **Credit cost:** 1 credit per call. Required: query. Optional: page (default: 1), gl, hl (plus 2 more). Returns the DuckduckgoSearchResponse.",
+        "params_schema": {
+          "query": "string?",
+          "page": "float?",
+          "gl": "string?",
+          "hl": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "duckduckgo",
+          "search"
+        ]
+      },
+      {
+        "tool": "ebay.product",
+        "summary": "eBay Product API: one listing on a supported eBay site, by URL or item id (3 credits). **Credit cost:** 3 credits per call. Required: query. Optional: return_page_source, is_async (default: false), soft_fail (default: false). Returns the EbayProductResponse.",
+        "params_schema": {
+          "query": "string?",
+          "return_page_source": "bool?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ebay",
+          "product"
+        ]
+      },
+      {
+        "tool": "ebay.search",
+        "summary": "eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (3 credits). **Credit cost:** 3 credits per call. Required: query. Optional: page, return_page_source, is_async (default: false) (plus 1 more).",
+        "params_schema": {
+          "query": "string?",
+          "page": "float?",
+          "return_page_source": "bool?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ebay",
+          "search"
+        ]
+      },
+      {
+        "tool": "glassdoor.company-info",
+        "summary": "Get one Glassdoor company profile by URL or employer id (2 credits). **Credit cost:** 2 credits per call. Required: query. Optional: domain (default: fr), is_async (default: false), soft_fail (default: false). Returns the GlassdoorCompanyInfoResponse.",
+        "params_schema": {
+          "query": "string?",
+          "domain": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "glassdoor",
+          "company-info"
+        ]
+      },
+      {
+        "tool": "google.images",
+        "summary": "Google Images Scraper API \u2013 bringing the power of visual search to your fingertips. **Credit cost:** 1 credit per call. Required: query. Optional: google_domain (default: google.com), gl (default: us), hl (default: en) (plus 6 more). Returns the GoogleImagesResponse.",
+        "params_schema": {
+          "query": "string?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "page": "float?",
+          "safe": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "images"
+        ]
+      },
+      {
+        "tool": "google.jobs",
+        "summary": "Extract job listings from Google Careers for enhanced recruitment and market analysis. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of GoogleJobsItem.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "jobs"
+        ]
+      },
+      {
+        "tool": "google.maps",
+        "summary": "Extract comprehensive company data from Google Maps for enhanced business insights. **Credit cost:** 3 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the GoogleMapsResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "maps"
+        ]
+      },
+      {
+        "tool": "google.news",
+        "summary": "Extract real-time news articles from Google News with advanced filtering by topic, location, language, and pagination. **Status:** Maintenance **Credit cost:** 1 credit per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 8 more). Returns the GoogleNewsResponse.",
+        "params_schema": {
+          "query": "string?",
+          "location": "string?",
+          "uule": "string?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "page": "float?",
+          "num": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "news"
+        ]
+      },
+      {
+        "tool": "google.search",
+        "summary": "Scrape real-time Google search results with organic listings, knowledge graph, related searches, and advanced filters. **Credit cost:** 1 credit per call. Required: query. Optional: tbs, location, uule (plus 10 more). Returns the GoogleSearchResponse.",
+        "params_schema": {
+          "query": "string?",
+          "tbs": "string?",
+          "location": "string?",
+          "uule": "string?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "page": "float?",
+          "num": "float?",
+          "safe": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "search"
+        ]
+      },
+      {
+        "tool": "google.search-ai",
+        "summary": "Scrape real-time Google AI Mode answers: text_blocks, references, and shopping_results. **Credit cost:** 3 credits per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 6 more). Returns the GoogleSearchAiResponse.",
+        "params_schema": {
+          "query": "string?",
+          "location": "string?",
+          "uule": "string?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "search-ai"
+        ]
+      },
+      {
+        "tool": "google.search-autocomplete",
+        "summary": "Retrieve real-time Google Search autocomplete suggestions for any query, with support for language and country localization. **Credit cost:** 1 credit per call. Required: query. Optional: cp (default: 0), google_domain (default: google.com), gl (default: us) (plus 5 more). Returns the GoogleSearchAutocompleteResponse.",
+        "params_schema": {
+          "query": "string?",
+          "cp": "float?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "search-autocomplete"
+        ]
+      },
+      {
+        "tool": "google.shopping",
+        "summary": "Search Google Shopping and retrieve structured product listings with prices, ratings, merchants, and product IDs. **Credit cost:** 1 credit per call. Required: query. Optional: page (default: 1), location, uule (plus 8 more). Returns the GoogleShoppingResponse.",
+        "params_schema": {
+          "query": "string?",
+          "page": "float?",
+          "location": "string?",
+          "uule": "string?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "safe": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "shopping"
+        ]
+      },
+      {
+        "tool": "google.videos",
+        "summary": "Scrape video results from Google Videos search including YouTube, Reddit, and other video platforms, with location and language support. **Credit cost:** 1 credit per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 9 more). Returns the GoogleVideosResponse.",
+        "params_schema": {
+          "query": "string?",
+          "location": "string?",
+          "uule": "string?",
+          "google_domain": "string?",
+          "gl": "string?",
+          "hl": "string?",
+          "cr": "string?",
+          "lr": "string?",
+          "page": "float?",
+          "num": "float?",
+          "safe": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "google",
+          "videos"
+        ]
+      },
+      {
+        "tool": "linkedin.company-info",
+        "summary": "LinkedIn Company Info API. Fetch firmographics by LinkedIn slug, URL, company ID, or reverse domain lookup (`guideflow.com`). Industry, headcount, HQ, posts, and more. **Credit cost:** 1 credit per call. Optional: domain, is_async (default: false), soft_fail (default: false). Returns the LinkedinCompanyInfoResponse.",
+        "params_schema": {
+          "domain": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "linkedin",
+          "company-info"
+        ]
+      },
+      {
+        "tool": "linkedin.job-info",
+        "summary": "Dive into LinkedIn job data and trends for in-depth labor market insights. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinJobInfoResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "linkedin",
+          "job-info"
+        ]
+      },
+      {
+        "tool": "linkedin.job-search",
+        "summary": "Experience advanced job data extraction from LinkedIn, enhancing your recruitment strategy. **Credit cost:** 1 credit per call. Optional: keyword, experience_level, job_type (plus 8 more). Returns array of LinkedinJobSearchItem.",
+        "params_schema": {
+          "keyword": "string?",
+          "experience_level": "string?",
+          "job_type": "string?",
+          "when": "string?",
+          "flexibility": "string?",
+          "distance": "float?",
+          "geo_id": "string?",
+          "company_id": "string?",
+          "page": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "linkedin",
+          "job-search"
+        ]
+      },
+      {
+        "tool": "linkedin.post-info",
+        "summary": "Simplify LinkedIn post retrieval with our efficient API for enhanced content analysis. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinPostInfoResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "linkedin",
+          "post-info"
+        ]
+      },
+      {
+        "tool": "linkedin.profile-info",
+        "summary": "Streamline recruitment and business development by extracting valuable LinkedIn profile insights. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinProfileInfoResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "linkedin",
+          "profile-info"
+        ]
+      },
+      {
+        "tool": "piloterr-jobs.id",
+        "summary": "Poll the status, progress (0\u2013100) and result of a job started with `is_async=true`. Polling is free. Poll until `status` is terminal: `CompletedJob`, `Error`, `NotFound` or `BadRequest`. Required: id. Returns the PiloterrJobsIdResponse.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "piloterr-jobs",
+          "id"
+        ]
+      },
+      {
+        "tool": "realtor.property",
+        "summary": "Extract full property details from a Realtor.com listing URL, including price, specs, photos, agents, features, and location data. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the RealtorPropertyResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "realtor",
+          "property"
+        ]
+      },
+      {
+        "tool": "redfin.property",
+        "summary": "Read one for-sale Redfin home. Pass the url from search, which already includes the market id. The response is a flat listing, the same fields as one search result. **Credit cost:** 1 credit per call. Required: query. Optional: region_id, region_type, return_page_source (default: false) (plus 2 more). Returns the RedfinPropertyResponse.",
+        "params_schema": {
+          "query": "string?",
+          "region_id": "float?",
+          "region_type": "float?",
+          "return_page_source": "bool?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "redfin",
+          "property"
+        ]
+      },
+      {
+        "tool": "stats.stats",
+        "summary": "Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it. Optional: engine, path. Returns the StatsStatsResponse.",
+        "params_schema": {
+          "engine": "string?",
+          "path": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "stats",
+          "stats"
+        ]
+      },
+      {
+        "tool": "trustpilot.company-info",
+        "summary": "Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the TrustpilotCompanyInfoResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "trustpilot",
+          "company-info"
+        ]
+      },
+      {
+        "tool": "usage.usage",
+        "summary": "Retrieve real-time usage statistics and credit balance for your Piloterr account. Returns the UsageUsageResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "usage",
+          "usage"
+        ]
+      },
+      {
+        "tool": "walmart.product",
+        "summary": "Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the WalmartProductResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "walmart",
+          "product"
+        ]
+      },
+      {
+        "tool": "walmart.search",
+        "summary": "Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of WalmartSearchItem.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "walmart",
+          "search"
+        ]
+      },
+      {
+        "tool": "website.antibot",
+        "summary": "Detect which anti-bot protection protects a website before you scrape. Get the vendor, confidence level, and matching clues from a single URL check. **Credit cost:** 1 credit per call. Required: query. Optional: timeout, is_async (default: false), soft_fail (default: false). Returns the WebsiteAntibotResponse.",
+        "params_schema": {
+          "query": "string?",
+          "timeout": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "antibot"
+        ]
+      },
+      {
+        "tool": "website.crawler",
+        "summary": "Fetch public pages with fast HTTP crawling (no JavaScript). Best first choice for static or server-rendered HTML; use Rendering or WebUnlocker when JS or anti-bot blocks you. **Credit cost:** 1 credit per call. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), is_async (default: false) (plus 1 more).",
+        "params_schema": {
+          "query": "string?",
+          "allow_redirects": "bool?",
+          "return_page_source": "bool?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "crawler"
+        ]
+      },
+      {
+        "tool": "website.email-phone-extractor",
+        "summary": "Extract emails and phone numbers from websites for comprehensive contact details, including social media profiles across 12+ platforms. **Credit cost:** 1 credit per call. Required: query. Optional: country_code, is_async (default: false), soft_fail (default: false). Returns the WebsiteEmailPhoneExtractorResponse.",
+        "params_schema": {
+          "query": "string?",
+          "country_code": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "email-phone-extractor"
+        ]
+      },
+      {
+        "tool": "website.rendering",
+        "summary": "Render JavaScript-heavy pages in a headless browser and return post-render HTML. Use when Crawler returns empty DOM; escalate to WebUnlocker if bot protection blocks the session. **Credit cost:** 2 credits per call. Required: query. Optional: wait_in_seconds (default: 0), wait_for, block_ads (default: false) (plus 3 more).",
+        "params_schema": {
+          "query": "string?",
+          "wait_in_seconds": "float?",
+          "wait_for": "string?",
+          "block_ads": "bool?",
+          "timeout": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "rendering"
+        ]
+      },
+      {
+        "tool": "website.screenshot",
+        "summary": "Browser-like Screenshot API that captures webpages as PNG/JPEG/WebP or PDF for previews, QA, reporting, monitoring, and archiving no headless setup. **Credit cost:** 2 credits per call. Required: url. Optional: format (default: png), device, full_page (default: false) (plus 27 more).",
+        "params_schema": {
+          "url": "string?",
+          "format": "string?",
+          "device": "string?",
+          "full_page": "bool?",
+          "full_page_scroll": "bool?",
+          "full_page_scroll_duration": "float?",
+          "viewport_width": "float?",
+          "viewport_height": "float?",
+          "scale_factor": "float?",
+          "image_quality": "string?",
+          "selector": "string?",
+          "cache": "bool?",
+          "cache_ttl": "float?",
+          "remove_selectors": "string?",
+          "remove_cookie_banners": "bool?",
+          "remove_ads": "bool?",
+          "block_resources": "string?",
+          "block_urls": "string?",
+          "delay": "float?",
+          "wait_until": "array?",
+          "wait_for_selector": "string?",
+          "proxy": "string?",
+          "s3_secret_key": "string?",
+          "s3_access_key_id": "string?",
+          "s3_bucket": "string?",
+          "s3_object_key": "string?",
+          "s3_region": "string?",
+          "storage_endpoint": "string?",
+          "s3_url": "bool?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "screenshot"
+        ]
+      },
+      {
+        "tool": "website.technology",
+        "summary": "Identify the technologies behind any website CMS, frameworks, analytics, CDN, hosting, and more, for competitive market analysis and technological insight. **Credit cost:** 1 credit per call. Required: query. Optional: mode (default: expert), is_async (default: false), soft_fail (default: false). Returns the WebsiteTechnologyResponse.",
+        "params_schema": {
+          "query": "string?",
+          "mode": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "technology"
+        ]
+      },
+      {
+        "tool": "website.webunlocker",
+        "summary": "Bypass advanced anti-bot systems (Cloudflare, DataDome, Akamai, PerimeterX) on whitelisted domains. Combines browser rendering and unlock tooling; use after Crawler and Rendering fail. **Credit cost:** 3 credits per call. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), is_async (default: false) (plus 1 more).",
+        "params_schema": {
+          "query": "string?",
+          "allow_redirects": "bool?",
+          "return_page_source": "bool?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "webunlocker"
+        ]
+      },
+      {
+        "tool": "yelp.business",
+        "summary": "Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the YelpBusinessResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "yelp",
+          "business"
+        ]
+      },
+      {
+        "tool": "yelp.reviews",
+        "summary": "Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. **Credit cost:** 2 credits per call. Required: query. Optional: page (default: 1), is_async (default: false), soft_fail (default: false). Returns the YelpReviewsResponse.",
+        "params_schema": {
+          "query": "string?",
+          "page": "float?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "yelp",
+          "reviews"
+        ]
+      },
+      {
+        "tool": "zillow.property",
+        "summary": "Extract full property details from a Zillow homedetails URL, including specs, photos, schools, tax history, and agent attribution. **Credit cost:** 3 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the ZillowPropertyResponse.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "zillow",
+          "property"
+        ]
+      },
+      {
+        "tool": "zillow.search",
+        "summary": "Search Zillow listings from a search or map URL and retrieve prices, beds, baths, coordinates, and listing status. **Credit cost:** 3 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of ZillowSearchItem.",
+        "params_schema": {
+          "query": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "zillow",
+          "search"
+        ]
+      }
+    ]
+  },
+  {
     "api": "pinclicks",
     "description": "PinClicks keyword volume, top pins and annotations from the terminal, plus rank history and cross-keyword annotation analysis the web app can't do.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/marketing/pinclicks/cmd/pinclicks-pp-cli",
