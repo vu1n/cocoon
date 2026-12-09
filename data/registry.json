@@ -73164,6 +73164,55 @@
     ]
   },
   {
+    "api": "capcut",
+    "description": "Consulta CapCut y prepara una edici\u00f3n desde la terminal.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/capcut/cmd/capcut-pp-cli",
+    "auth_type": "oauth2",
+    "category": "media-and-entertainment",
+    "search_terms": [
+      "capcut",
+      "capcut-pp-cli",
+      "Consulta CapCut y prepara una edici\u00f3n desde la terminal.",
+      "Selecci\u00f3n de referencias",
+      "shortlist compose",
+      "Re\u00fane plantillas y materiales en una selecci\u00f3n deduplicada.",
+      "Inventario de clips",
+      "footage manifest",
+      "Valida nombres, extensiones y tama\u00f1os de los archivos en orden.",
+      "Revisi\u00f3n de borradores",
+      "drafts review",
+      "Comprueba la posici\u00f3n y duraci\u00f3n de los segmentos de audio y video seleccionados en dos archivos STDraft.",
+      "Comparaci\u00f3n de cotizaciones",
+      "credits compare",
+      "Compara costos observados con un presupuesto.",
+      "Validaci\u00f3n de solicitudes",
+      "workflow preflight",
+      "Valida argumentos con una copia local del cat\u00e1logo de esquemas de CapCut."
+    ],
+    "endpoints": [
+      {
+        "tool": "oauth.resource",
+        "summary": "Show the CapCut OAuth resource and scopes.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "oauth",
+          "resource"
+        ]
+      },
+      {
+        "tool": "oauth.server",
+        "summary": "Show the CapCut OAuth server metadata.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "oauth",
+          "server"
+        ]
+      }
+    ]
+  },
+  {
     "api": "care",
     "description": "care.com CLI: search caregivers, review applicants/messages, analyze and reach out - over your own authenticated session",
     "install_module": "github.com/mvanhorn/printing-press-library/library/other/care/cmd/care-pp-cli",
@@ -493683,6 +493732,419 @@
         "argv_path": [
           "user",
           "list_reports"
+        ]
+      }
+    ]
+  },
+  {
+    "api": "yir",
+    "description": "One Yir key for image, video, audio and 3D generation: quote before you pay, cap every job, and get the files on disk in one command.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/ai/yir/cmd/yir-pp-cli",
+    "auth_type": "bearer_token",
+    "category": "ai",
+    "search_terms": [
+      "yir",
+      "yir-pp-cli",
+      "One Yir key for image, video, audio and 3D generation: quote before you pay, cap every job, and get the files on disk in one command.",
+      "Gateway API key (starts with yir_sk_). Create one in the Yir Console under API Keys.",
+      "Model shop",
+      "shop",
+      "Price one prompt across up to 20 candidate models in a single live batch quote, cheapest first, with the official reference price where the catalog has one.",
+      "One-shot run",
+      "run",
+      "Quote, submit with a spending cap taken from the quote, wait for the job and save the result files, in one command.",
+      "Local job ledger",
+      "ledger",
+      "List the jobs this CLI created, waited on or downloaded, with model, status, serving channel, quoted amount and charged amount."
+    ],
+    "endpoints": [
+      {
+        "tool": "3d.generate",
+        "summary": "Generates one 3D model as a glb file from text, one image or several views. Texture, PBR maps, face count and topology follow parameters within the model contract; the result file reports the measured face count. Required: Idempotency-Key, input, model. Optional: Yir-Referral, billing_mode, end_user (plus 4 more). Returns the new Job.",
+        "params_schema": {
+          "Idempotency-Key": "string?",
+          "Yir-Referral": "string?",
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-face-limit": "int?",
+          "parameters-n": "int?",
+          "parameters-pbr": "bool?",
+          "parameters-texture": "string?",
+          "parameters-topology": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "3d",
+          "generate"
+        ]
+      },
+      {
+        "tool": "3d.quote",
+        "summary": "Estimates the price and checks available supply for a 3D request. Creates no job and charges nothing. Required: input, model. Optional: billing_mode, end_user, max_cost (plus 3 more). Returns the new Quote.",
+        "params_schema": {
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-face-limit": "int?",
+          "parameters-n": "int?",
+          "parameters-pbr": "bool?",
+          "parameters-texture": "string?",
+          "parameters-topology": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "3d",
+          "quote"
+        ]
+      },
+      {
+        "tool": "audio.generate",
+        "summary": "Generates one song, instrumental track, sound effect or text-to-speech narration as an audio file. POST /v1/music/generations is the legacy name of this endpoint. For text-to-speech models (operation generate_speech) input.prompt is the text to read aloud in parameters.voice. The model decides the length, reported on the result file as duration_ms; prompts do not guarantee a duration or tempo. Required: Idempotency-Key, input, model. Optional: Yir-Referral, billing_mode, end_user (plus 4 more). Returns the new Job.",
+        "params_schema": {
+          "Idempotency-Key": "string?",
+          "Yir-Referral": "string?",
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-duration": "int?",
+          "parameters-instrumental": "bool?",
+          "parameters-lyrics-optimizer": "bool?",
+          "parameters-n": "int?",
+          "parameters-voice": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "audio",
+          "generate"
+        ]
+      },
+      {
+        "tool": "audio.quote",
+        "summary": "Estimates the price and checks available supply for a music, sound-effect or text-to-speech request. Text-to-speech is quoted per character of input.prompt. Creates no job and charges nothing. Required: input, model. Optional: billing_mode, end_user, max_cost (plus 3 more). Returns the new Quote.",
+        "params_schema": {
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-duration": "int?",
+          "parameters-instrumental": "bool?",
+          "parameters-lyrics-optimizer": "bool?",
+          "parameters-n": "int?",
+          "parameters-voice": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "audio",
+          "quote"
+        ]
+      },
+      {
+        "tool": "balance.get",
+        "summary": "Returns the API Key owner's wallet snapshot. Amounts are USD decimal strings; available and total balances may be negative after actual-cost settlement. This is not a quote or a spending authorization.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "balance"
+        ]
+      },
+      {
+        "tool": "files.create",
+        "summary": "Create upload plans. Required: files. Optional: Idempotency-Key, upload_mode (default: auto). Returns array of File.",
+        "params_schema": {
+          "Idempotency-Key": "string?",
+          "files": "array?",
+          "upload_mode": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "files"
+        ]
+      },
+      {
+        "tool": "files.complete",
+        "summary": "Complete a file upload. Required: id. Returns the new File.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "files",
+          "complete"
+        ]
+      },
+      {
+        "tool": "files.content",
+        "summary": "Download file content. Required: id.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "files",
+          "content"
+        ]
+      },
+      {
+        "tool": "files.get",
+        "summary": "Get a file. Required: id. Returns the File.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "files",
+          "get"
+        ]
+      },
+      {
+        "tool": "images.generate",
+        "summary": "Submit an image job. Required: Idempotency-Key, input, model, parameters. Optional: Yir-Referral, billing_mode, end_user (plus 3 more). Returns the new Job.",
+        "params_schema": {
+          "Idempotency-Key": "string?",
+          "Yir-Referral": "string?",
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-aspect-ratio": "string?",
+          "parameters-max-images": "int?",
+          "parameters-n": "int?",
+          "parameters-quality": "string?",
+          "parameters-resolution": "string?",
+          "parameters-size": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "images",
+          "generate"
+        ]
+      },
+      {
+        "tool": "images.quote",
+        "summary": "Estimates the price and checks available supply for an image generation request. Creates no job and charges nothing. Required: input, model, parameters. Optional: billing_mode, end_user, max_cost (plus 2 more). Returns the new Quote.",
+        "params_schema": {
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-aspect-ratio": "string?",
+          "parameters-max-images": "int?",
+          "parameters-n": "int?",
+          "parameters-quality": "string?",
+          "parameters-resolution": "string?",
+          "parameters-size": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "images",
+          "quote"
+        ]
+      },
+      {
+        "tool": "job.get",
+        "summary": "A job snapshot stays readable for 90 days from creation, the same window as request log retention. After that window the endpoint answers 404 exactly as it does for an unknown job id, and the response never discloses which of the two cases applies. Required: id. Returns the Job.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "job"
+        ]
+      },
+      {
+        "tool": "job.cancel",
+        "summary": "Before any provider submission, the job becomes cancelled and nothing is charged. After a submission, Yir starts no further fallback attempts while the current attempt keeps running; every attempt the upstream billed is still charged. A job waiting to confirm an unknown attempt outcome becomes cancelled immediately; only attempts with a confirmed upstream charge are billed. Required: id. Returns the new Job.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "job",
+          "cancel"
+        ]
+      },
+      {
+        "tool": "job.status",
+        "summary": "Returns a minimal status projection without loading attempts, billing ledgers, or result assets. Follows the same 90-day retention window as job snapshots. With wait, the request long-polls: a terminal job returns immediately; otherwise the response is held until the status or cancellation state changes or the wait elapses, then returns the current summary. Required: id. Optional: wait (default: 0).",
+        "params_schema": {
+          "id": "string",
+          "wait": "int?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "job",
+          "status"
+        ]
+      },
+      {
+        "tool": "models.get",
+        "summary": "Without query parameters returns model detail with live prices and availability and is never cached. view=contract returns the public parameter contract without querying price or supply. It carries the same content version, ETag and Cache-Control as the model list and answers If-None-Match with 304. Use the canonical creator/model ID. Previous canonical IDs remain valid resource paths and are echoed in the response. Short aliases may be used in generation and quote requests. Required: creator, model. Optional: view, If-None-Match.",
+        "params_schema": {
+          "creator": "string",
+          "model": "string",
+          "view": "string?",
+          "If-None-Match": "string?"
+        },
+        "positionals": [
+          "creator",
+          "model"
+        ],
+        "argv_path": [
+          "models"
+        ]
+      },
+      {
+        "tool": "models.list",
+        "summary": "Lists the public parameter contracts of supported models. By default returns model identities and localized labels. include=parameters expands operations, input constraints and parameter rules. The version identifies the complete contract and is the same for compact and expanded responses. Support does not imply current supply availability or an executable quote. No prices or channel details are returned. Caching: the response carries ETag (the quoted catalog version) and Cache-Control: private, max-age=300. Send If-None-Match with the ETag you hold to receive 304 Not Modified while the catalog is unchanged. Refetch the catalog when a request fails with YIR_INVALID_REQUEST details naming a parameter or value your copy accepts. Optional: include, view, If-None-Match.",
+        "params_schema": {
+          "include": "string?",
+          "view": "string?",
+          "If-None-Match": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "models",
+          "list"
+        ]
+      },
+      {
+        "tool": "quotes.batch",
+        "summary": "Quotes up to 20 image, video or audio requests against the same pricing snapshot. Each request is evaluated with the same rules as the corresponding single-request quote. An invalid request returns an error in its own result entry; pricing-data and infrastructure failures fail the entire call. This endpoint does not enumerate model specifications or infer equivalent quality across models. Required: requests.",
+        "params_schema": {
+          "requests": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "quotes",
+          "batch"
+        ]
+      },
+      {
+        "tool": "videos.generate",
+        "summary": "Submit a video job. Required: Idempotency-Key, input, model, parameters. Optional: Yir-Referral, billing_mode, end_user (plus 3 more). Returns the new Job.",
+        "params_schema": {
+          "Idempotency-Key": "string?",
+          "Yir-Referral": "string?",
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-aspect-ratio": "string?",
+          "parameters-duration": "string?",
+          "parameters-dynamic-range": "string?",
+          "parameters-fps": "int?",
+          "parameters-generate-audio": "bool?",
+          "parameters-n": "int?",
+          "parameters-resolution": "string?",
+          "parameters-size": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "videos",
+          "generate"
+        ]
+      },
+      {
+        "tool": "videos.quote",
+        "summary": "Estimates the price and checks available supply for a video generation request. Creates no job and charges nothing. Required: input, model, parameters. Optional: billing_mode, end_user, max_cost (plus 2 more). Returns the new Quote.",
+        "params_schema": {
+          "billing_mode": "string?",
+          "end_user": "string?",
+          "input": "string?",
+          "max_cost": "string?",
+          "model": "string?",
+          "parameters-aspect-ratio": "string?",
+          "parameters-duration": "string?",
+          "parameters-dynamic-range": "string?",
+          "parameters-fps": "int?",
+          "parameters-generate-audio": "bool?",
+          "parameters-n": "int?",
+          "parameters-resolution": "string?",
+          "parameters-size": "string?",
+          "routing-accelerate": "bool?",
+          "routing-fallback": "bool?",
+          "routing-fidelity": "string?",
+          "routing-only": "string_csv_array?",
+          "routing-preference": "string?",
+          "routing-variants": "object?",
+          "webhook_url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "videos",
+          "quote"
         ]
       }
     ]
