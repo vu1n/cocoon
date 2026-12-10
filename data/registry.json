@@ -468403,6 +468403,200 @@
     ]
   },
   {
+    "api": "veille",
+    "description": "Email, domain, phone, IP, VAT and IBAN checks from the terminal, plus sign-up verdicts, list cleaning, supplier KYB and drift re-checks that never pay twice for the same answer.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/developer-tools/veille/cmd/veille-pp-cli",
+    "auth_type": "api_key",
+    "category": "developer-tools",
+    "search_terms": [
+      "veille",
+      "veille-pp-cli",
+      "Email, domain, phone, IP, VAT and IBAN checks from the terminal, plus sign-up verdicts, list cleaning, supplier KYB and drift re-checks that never pay twice for the same answer.",
+      "Sign-up verdict",
+      "signup",
+      "One allow, review or block verdict for a sign-up from its email, IP and optional phone, with the reasons that drove it.",
+      "Verdict-split list clean",
+      "clean",
+      "Split an email list into valid, risky, invalid, disposable and unknown files, de-duplicated by normalized email, with a credit cap.",
+      "Supplier KYB cross-check",
+      "kyb",
+      "Check the VAT number and IBAN of every supplier in a file and flag country mismatches, non-SEPA IBANs and names that differ from the VIES record.",
+      "Drift re-check",
+      "recheck",
+      "Re-verify stored values of one kind and report what changed: a VAT number that went invalid, a renamed company, a domain that turned disposable, a risk score that jumped.",
+      "Credit spend and run-out",
+      "spend",
+      "Credits spent by this CLI per endpoint or day, credits saved by reuse, and the date the balance runs out at the current pace.",
+      "Batch preflight",
+      "preflight",
+      "Price a planned list after de-duplication and reuse of stored answers, then check it against remaining credits, key quotas and, when the plan includes stats, engine health, before spending anything.",
+      "ASN abuse rollup",
+      "asn",
+      "Roll up checked IPs by network (ASN) with VPN, proxy, Tor, datacenter and abuser counts and threat scores, or print a blocklist."
+    ],
+    "endpoints": [
+      {
+        "tool": "intelligence.domain",
+        "summary": "Check any domain instantly. Detects disposable email providers, public webmail, relay services, and education domains. Returns DNS health with MX provider detection, domain history, and optional SSL/TLS certificate transparency. **Credit cost:** 2 credits per call. Required: query. Optional: certificate_transparency (default: false), fields, is_async (default: false) (plus 1 more).",
+        "params_schema": {
+          "query": "string?",
+          "certificate_transparency": "bool?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "intelligence",
+          "domain"
+        ]
+      },
+      {
+        "tool": "intelligence.email",
+        "summary": "Validate any email address in a single call. Detects disposable and temporary inboxes, identifies role accounts, public webmail, relay services, and returns a 0-100 risk score. For deep deliverability verification (SMTP check, catch-all detection), use the Email Qualification endpoint. **Credit cost:** 3 credits per call. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false).",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "intelligence",
+          "email"
+        ]
+      },
+      {
+        "tool": "intelligence.emailq",
+        "summary": "Deep email deliverability verification. Performs full Email Validation plus SMTP inbox check, catch-all detection, and returns a qualification verdict (valid, invalid, risky, disposable, unknown). **Credit cost:** 5 credits per call. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false).",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "intelligence",
+          "emailq"
+        ]
+      },
+      {
+        "tool": "intelligence.ip",
+        "summary": "Assess the reputation of any IP address. Detects VPNs, proxies, Tor exit nodes, datacenter hosting, abusive traffic, and bots. Returns geolocation, network owner, and a 0-100 threat score. **Credit cost:** 2 credits per call. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false).",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "intelligence",
+          "ip"
+        ]
+      },
+      {
+        "tool": "intelligence.phone",
+        "summary": "Validate any phone number in E.164 format. Detects disposable and virtual numbers, identifies carrier and line type (mobile/fixed/VoIP), returns country and timezone, and computes a 0-100 risk score. **Status:** Experimental **Credit cost:** 1 credit per call. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false).",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "intelligence",
+          "phone"
+        ]
+      },
+      {
+        "tool": "stats.stats",
+        "summary": "Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it. Optional: engine, path. Returns the StatsStatsResponse.",
+        "params_schema": {
+          "engine": "string?",
+          "path": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "stats",
+          "stats"
+        ]
+      },
+      {
+        "tool": "usage.usage",
+        "summary": "Retrieve real-time usage statistics and credit balance for your Veille account. Returns the UsageUsageResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "usage",
+          "usage"
+        ]
+      },
+      {
+        "tool": "vat.iban",
+        "summary": "Validate any IBAN and retrieve associated bank details. Returns the BIC/SWIFT code, bank name, country, BBAN structural breakdown, and SEPA zone membership. **Credit cost:** 1 credit per call. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false).",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "vat",
+          "iban"
+        ]
+      },
+      {
+        "tool": "vat.rates",
+        "summary": "Get current ECB exchange rates for any supported base currency. Optionally filter to specific target currencies. Updated daily from the European Central Bank. **Credit cost:** 1 credit per call. Optional: base (default: EUR), symbols, fields (plus 2 more). Returns the VatRatesResponse.",
+        "params_schema": {
+          "base": "string?",
+          "symbols": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "vat",
+          "rates"
+        ]
+      },
+      {
+        "tool": "vat.vat",
+        "summary": "Validate a European VAT number against the VIES database. Returns company name, registered address, and validity status for any EU member state. **Credit cost:** 1 credit per call. Required: query. Optional: fields, is_async (default: false), soft_fail (default: false).",
+        "params_schema": {
+          "query": "string?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "vat",
+          "vat"
+        ]
+      },
+      {
+        "tool": "veille-jobs.id",
+        "summary": "Poll the status, progress (0\u2013100) and result of a job started with `is_async=true`. Polling is free. Poll until `status` is terminal: `CompletedJob`, `Error`, `NotFound` or `BadRequest`. Required: id. Returns the VeilleJobsIdResponse.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "veille-jobs",
+          "id"
+        ]
+      }
+    ]
+  },
+  {
     "api": "vercel-admin",
     "description": "Agent-ready Vercel admin CLI for deployments, projects, domains, environment variables, teams, logs, and operator briefs.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/cloud/vercel-admin/cmd/vercel-admin-pp-cli",
