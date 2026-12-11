@@ -32539,6 +32539,193 @@
     ]
   },
   {
+    "api": "asin",
+    "description": "Amazon price tracking from the terminal: good-price verdicts from free history, bulk watchlists with a credit preview, and drops ranked across everything you track.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/commerce/asin/cmd/asin-pp-cli",
+    "auth_type": "bearer_token",
+    "category": "commerce",
+    "search_terms": [
+      "asin",
+      "asin-pp-cli",
+      "Amazon price tracking from the terminal: good-price verdicts from free history, bulk watchlists with a credit preview, and drops ranked across everything you track.",
+      "Good-price verdict",
+      "verdict",
+      "See where today's price sits against its 30, 90 and 365-day low, high and average, with a buy, wait or fair call.",
+      "Watchlist drop hunt",
+      "drops",
+      "Rank every tracked product by how far it dropped, how close it is to its lowest price, and whether it is below target or back in stock.",
+      "Bulk watch add",
+      "watch add",
+      "Add a list of ASINs or Amazon links in one go, skipping ones already tracked, with the credit cost shown first.",
+      "Bulk watch set",
+      "watch set",
+      "Pause, resume, retarget or change the check interval of many tracked products at once, with the monthly credit change shown first.",
+      "Credit budget",
+      "budget",
+      "Know what the watchlist costs per month, how long the credits last, and what an interval change would save.",
+      "Offer diff",
+      "offers diff",
+      "See which sellers appeared or left, whether Amazon itself sells, and how the lowest new and used prices moved since the last look."
+    ],
+    "endpoints": [
+      {
+        "tool": "account.get",
+        "summary": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on the free plan, the API and MCP requests left this month. Not counted as a request. The free plan includes 200 API and MCP requests a month (UTC) and reads the last 30 days of price history; a plan or a credit pack lifts both limits. The Chrome extension's requests and GET /account (get_account), which says how many are left, aren't counted. Returns the Account.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "account"
+        ]
+      },
+      {
+        "tool": "amazon.search",
+        "summary": "Amazon search results (up to 60, sponsored included), to find the ASIN of a product. Free, limited to 30 searches per hour. Required: query. Optional: marketplace (default: com). Returns array of SearchResult.",
+        "params_schema": {
+          "query": "string?",
+          "marketplace": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "amazon",
+          "search"
+        ]
+      },
+      {
+        "tool": "history.get-asin",
+        "summary": "Every price Asin read for an ASIN on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points is thinned evenly, keeping its first and last point. No credit is used and nothing is read from Amazon, so an ASIN nobody tracked yet has an empty history; limited to 600 reads per hour. The free plan reads the last 30 days: history_limited says when the period asked for was cut. Required: asin. Optional: marketplace (default: com), days (default: 90). Returns the AsinHistory.",
+        "params_schema": {
+          "asin": "string?",
+          "marketplace": "string?",
+          "days": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "history",
+          "get-asin"
+        ]
+      },
+      {
+        "tool": "offers.get",
+        "summary": "Who sells the product and at what price, as last read, cheapest first, with Amazon's own price and the cheapest new and used offers (used is only known for Amazon's own outlet). Free: this never reads Amazon or spends a credit. When nobody read this product's offers yet, the list is empty and fetched_at is null: POST /offers reads them. Required: asin. Optional: marketplace (default: com). Returns the Offers.",
+        "params_schema": {
+          "asin": "string?",
+          "marketplace": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "offers"
+        ]
+      },
+      {
+        "tool": "offers.fetch",
+        "summary": "Reads the offers on Amazon for 1 credit, refunded if it doesn't answer. A read made in the last 3 hours, by anyone, is returned instead, for free (charged: false). The answer is the same as GET /offers. Required: asin. Optional: marketplace (default: com), refresh (default: false). Returns the new Offers.",
+        "params_schema": {
+          "asin": "string?",
+          "marketplace": "string?",
+          "refresh": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "offers",
+          "fetch"
+        ]
+      },
+      {
+        "tool": "products.delete",
+        "summary": "Removes the product and its price history. Required: id. Returns the ProductsDeleteResponse. Destructive.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "products"
+        ]
+      },
+      {
+        "tool": "products.get",
+        "summary": "The product's latest state and every price read of the period, oldest first. The history covers every read of this ASIN on this marketplace, including those made before you added it, so a product added today can come with months of prices; created_at says when you added it. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points is thinned evenly, keeping its first and last point. The free plan reads the last 30 days: history_limited says when the period asked for was cut. Required: id. Optional: days (default: 90). Returns the ProductWithHistory.",
+        "params_schema": {
+          "id": "string",
+          "days": "int?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "products",
+          "get"
+        ]
+      },
+      {
+        "tool": "products.list",
+        "summary": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with asin (and marketplace) to know if a product is tracked, or with filter to get the same lists as the app's tabs. Optional: asin, marketplace, filter (default: all) (plus 2 more). Returns array of Product.",
+        "params_schema": {
+          "asin": "string?",
+          "marketplace": "string?",
+          "filter": "string?",
+          "page": "int?",
+          "limit": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "products",
+          "list"
+        ]
+      },
+      {
+        "tool": "products.track",
+        "summary": "Adds an ASIN, an Amazon link or a short link (amzn.to, a.co\u2026) to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seconds). Each price check of a tracked product costs 1 credit; a product checked daily uses about 30 credits a month. Each alert email costs 20 credits on the free plan, 10 with credit packs, 10 on Starter, 3 on Pro, 1 on Business, 10 on a lifetime tier; without enough credits, the alert isn't sent. Without credits the product is added and its first check waits. What Amazon answers shows on the product (last_error), never as an error here. Adding a product you already track returns it unchanged, with status 200. Required: product. Optional: interval_minutes (default: 1440), marketplace (default: com), target_price (plus 1 more).",
+        "params_schema": {
+          "interval_minutes": "int?",
+          "marketplace": "string?",
+          "product": "string?",
+          "target_price": "float?",
+          "wait": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "products",
+          "track"
+        ]
+      },
+      {
+        "tool": "products.update",
+        "summary": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target price) email for the first 5 products added among the active ones with an alert set; the others stay tracked, without emails (alerts_paused: true), until one of those has its alert turned off or is paused. A plan or a credit pack alerts on every product. alert_on_drop and target_price can be set on any product either way. Required: id. Optional: alert_on_drop, interval_minutes, paused (plus 1 more). Returns the updated Product.",
+        "params_schema": {
+          "id": "string",
+          "alert_on_drop": "bool?",
+          "interval_minutes": "int?",
+          "paused": "bool?",
+          "target_price": "float?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "products",
+          "update"
+        ]
+      },
+      {
+        "tool": "products.check_product",
+        "summary": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=true the answer waits for it. Read last_error if it didn't go through. Required: id. Optional: wait (default: false). Returns the new Product.",
+        "params_schema": {
+          "id": "string",
+          "wait": "bool?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "products",
+          "check_product"
+        ]
+      }
+    ]
+  },
+  {
     "api": "asoview",
     "description": "Discover and compare Japan leisure tickets with explicit price units, terms and public dated availability.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/travel/asoview/cmd/asoview-pp-cli",
