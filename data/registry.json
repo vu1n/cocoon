@@ -73400,6 +73400,188 @@
     ]
   },
   {
+    "api": "capturekit",
+    "description": "Screenshots, PDFs, page content and AI page analysis for any URL, plus visual diffs, Markdown corpora and a local history that stops you paying twice for the same capture.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/developer-tools/capturekit/cmd/capturekit-pp-cli",
+    "auth_type": "api_key",
+    "category": "developer-tools",
+    "search_terms": [
+      "capturekit",
+      "capturekit-pp-cli",
+      "Screenshots, PDFs, page content and AI page analysis for any URL, plus visual diffs, Markdown corpora and a local history that stops you paying twice for the same capture.",
+      "Visual change detection",
+      "diff",
+      "Re-capture a page and see whether it looks different from its last screenshot, with a pixel-difference ratio and an optional highlight image (pixels for PNG and JPEG, a hash check for WebP and PDF; the first run stores the baseline).",
+      "Credit-reusing single shot",
+      "shot",
+      "Save a screenshot or PDF of one URL to a well-named file, reusing an identical recent capture instead of paying again.",
+      "Markdown corpus writer",
+      "markdown",
+      "Turn URLs into Markdown files with provenance front matter; unchanged pages leave their files untouched, though each URL still costs one credit.",
+      "Page content drift",
+      "page-diff",
+      "See which title, description, favicon, og:image and links changed on a page since the last fetch.",
+      "Device and viewport matrix",
+      "matrix",
+      "Screenshot one URL across several device presets and viewports at once into a dated folder with a manifest.",
+      "Lead rows from analyses",
+      "leads",
+      "Export emails and phone numbers found by earlier AI page analyses as one deduplicated row per contact, ready for a CRM. Reads the local store only; run analyze or batch analyze first.",
+      "Local capture timeline",
+      "history",
+      "List every capture, content or analyze fetch and detected change recorded for a URL or host.",
+      "Credit spend and runway",
+      "spend",
+      "See credits this CLI spent by endpoint, day or domain and whether the account balance lasts until renewal."
+    ],
+    "endpoints": [
+      {
+        "tool": "analyze.get",
+        "summary": "AI analysis of a page: summary, value proposition, target audience, key features, categories, use cases, emails and phone numbers (1 credit). Required: url. Optional: custom_response, custom_prompt, proxy (plus 5 more). Returns the AnalyzeGetResponse.",
+        "params_schema": {
+          "url": "string?",
+          "custom_response": "string?",
+          "custom_prompt": "string?",
+          "proxy": "string?",
+          "cache": "bool?",
+          "cache_ttl": "int?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "analyze"
+        ]
+      },
+      {
+        "tool": "capture.get",
+        "summary": "Capture a web page as PNG, JPEG, WebP or PDF (1 credit). The file is binary: send it to a file with --deliver file:<path> or redirect stdout, or use shot for automatic naming and reuse. Required: url. Optional: format (default: png), device, full_page (default: false) (plus 28 more).",
+        "params_schema": {
+          "url": "string?",
+          "format": "string?",
+          "device": "string?",
+          "full_page": "bool?",
+          "full_page_scroll": "bool?",
+          "full_page_scroll_duration": "int?",
+          "viewport_width": "int?",
+          "viewport_height": "int?",
+          "scale_factor": "float?",
+          "image_quality": "int?",
+          "selector": "string?",
+          "cache": "bool?",
+          "cache_ttl": "int?",
+          "remove_selectors": "string?",
+          "remove_cookie_banners": "bool?",
+          "remove_ads": "bool?",
+          "block_resources": "string?",
+          "block_urls": "string?",
+          "delay": "float?",
+          "wait_until": "array?",
+          "wait_for_selector": "string?",
+          "proxy": "string?",
+          "s3_secret_key": "string?",
+          "s3_access_key_id": "string?",
+          "s3_bucket": "string?",
+          "s3_object_key": "string?",
+          "s3_region": "string?",
+          "storage_endpoint": "string?",
+          "s3_url": "bool?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "capture"
+        ]
+      },
+      {
+        "tool": "capturekit-jobs.id",
+        "summary": "Status, progress (0-100) and result of a job started with --is-async. Free. Terminal statuses: CompletedJob, Error, NotFound, BadRequest. Required: id. Returns the CapturekitJobsIdResponse.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "capturekit-jobs",
+          "id"
+        ]
+      },
+      {
+        "tool": "content.get",
+        "summary": "Extract a page's metadata (title, description, favicon, og:image), internal, external and social links, and optionally HTML, Markdown or the sitemap (1 credit). Required: url. Optional: include_html (default: false), include_markdown (default: false), include_sitemap (default: false) (plus 15 more). Returns the ContentGetResponse.",
+        "params_schema": {
+          "url": "string?",
+          "include_html": "bool?",
+          "include_markdown": "bool?",
+          "include_sitemap": "bool?",
+          "use_defuddle": "bool?",
+          "remove_selectors": "string?",
+          "remove_cookie_banners": "bool?",
+          "remove_ads": "bool?",
+          "block_resources": "string?",
+          "block_urls": "string?",
+          "delay": "float?",
+          "wait_until": "array?",
+          "wait_for_selector": "string?",
+          "proxy": "string?",
+          "cache": "bool?",
+          "cache_ttl": "int?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "content"
+        ]
+      },
+      {
+        "tool": "stats.stats",
+        "summary": "Success rate and average response time over the last hour for an engine or endpoint (not scoped to your account). Free; enabled per account, HTTP 403 means ask support to activate it. Optional: engine, path. Returns the StatsStatsResponse.",
+        "params_schema": {
+          "engine": "string?",
+          "path": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "stats",
+          "stats"
+        ]
+      },
+      {
+        "tool": "usage.usage",
+        "summary": "Credits remaining, subscription, packs, key quotas, rate limits and renewal date. Free. Returns the UsageUsageResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "usage",
+          "usage"
+        ]
+      },
+      {
+        "tool": "website.get-crawler",
+        "summary": "Fetch a page with a plain HTTP request, no browser rendering (1 credit). Fast for HTML, metadata and link extraction. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), fields (plus 2 more).",
+        "params_schema": {
+          "query": "string?",
+          "allow_redirects": "bool?",
+          "return_page_source": "bool?",
+          "fields": "string?",
+          "is_async": "bool?",
+          "soft_fail": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "website",
+          "get-crawler"
+        ]
+      }
+    ]
+  },
+  {
     "api": "care",
     "description": "care.com CLI: search caregivers, review applicants/messages, analyze and reach out - over your own authenticated session",
     "install_module": "github.com/mvanhorn/printing-press-library/library/other/care/cmd/care-pp-cli",
