@@ -87680,7 +87680,7 @@
       },
       {
         "tool": "google.google",
-        "summary": "Extract structured data from Google Search including organic results, People Also Ask, related searches, and optional AI Overview. Optional: country, device (default: desktop), gl (plus 7 more). Returns the new GoogleMonitorResponse.",
+        "summary": "Extract structured data from Google Search including organic results, People Also Ask, related searches, and optional AI Overview. Optional: country, device (default: desktop), gl (plus 8 more). Returns the new GoogleMonitorResponse.",
         "params_schema": {
           "country": "string?",
           "device": "string?",
@@ -87689,6 +87689,7 @@
           "include-aioverview": "bool?",
           "include-html": "bool?",
           "include-paa-aioverview": "bool?",
+          "infiniteScroll": "bool?",
           "location": "string?",
           "pages": "int?",
           "query": "string?",
