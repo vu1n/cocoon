@@ -207772,96 +207772,36 @@
     "api": "flow",
     "description": "Everything Flow's community CLIs and MCP servers do, plus the two things none of them do: real Google Drive ingestion and an honest audio-drama pipeline that closes the loop Flow itself cannot.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/flow/cmd/flow-pp-cli",
-    "auth_type": "session_handshake",
+    "auth_type": "cookie",
     "category": "media-and-entertainment",
     "search_terms": [
       "flow",
       "Google Flow",
       "flow-pp-cli",
-      "Everything Flow's community CLIs and MCP servers do, plus the two things none of them do: real Google Drive ingestion and an honest audio-drama pipeline that closes the loop Flow itself cannot.",
-      "Beat-to-prompt drafter",
-      "script draft-prompts",
-      "Turn a Scribe recap-script JSON into a ready-to-approve queue of per-segment Flow prompts, each matched to the right seed image automatically.",
-      "Episode import",
-      "Pull a whole episode's assets from two separate Google Drive folders -- Scribe's session output and the images folder -- into a Flow project and draft the prompt queue, in one command.",
-      "Audio mux-back",
-      "mux",
-      "Lay your real audio-drama mp3 back over the rendered Flow clips, in the right order and at the right offsets, with one local command.",
-      "Queue credit-affordability check",
+      "Your Flow projects, media and credits from the terminal, with no browser: plus charge audits, batch cost checks and lockout pacing Flow itself never shows.",
+      "Failed-generation charge audit",
+      "reconcile",
+      "See which failed or stuck generations may have cost you credits, with a charged yes/no/maybe verdict backed by recorded balance snapshots (maybe when there are none).",
+      "In-flight batch watch",
+      "watch",
+      "Wait on every running generation at once and see which finish, fail, or stay in flight longer than --stale (flagged as stuck).",
+      "Queue cost and validity check",
       "queue estimate",
-      "See whether a prepared batch of generations fits your remaining Flow credits before you spend a single one.",
-      "Drive import scene auto-tagging",
-      "drive import",
-      "Pull seed images straight out of a local Google Drive folder into a Flow project, with character tags inferred automatically from filenames (requires --project for character names).",
-      "Batch aggregate status watch",
-      "video watch",
-      "Check on an entire submitted batch of generations with one command instead of clicking through each one.",
-      "Scene/character/asset gap check",
-      "scenes gaps",
-      "Find characters missing a reference image and see a media-status breakdown for a project, before you submit a batch."
+      "Price a prepared batch (queue file) against your live balance and catch retired models, plan gaps and bad durations before spending; prices assume the top tier unless --tier is set.",
+      "Hand-off result matcher",
+      "queue collect",
+      "After submitting a queue in the browser, attach each produced clip to its queue item and list items that never produced anything.",
+      "What the balance buys",
+      "credits runway",
+      "See how many seconds or clips your balance buys on each model you can use and how much is at risk at the next refresh; prices assume the top tier unless --tier is set.",
+      "Lockout-risk pacing check",
+      "pace",
+      "Estimate how close you are to Flow's 'unusual activity' lockout and the earliest safe next submit, from the submits this CLI has recorded.",
+      "Spend rollup",
+      "spend",
+      "Estimated credits by project, model or week from synced media, priced at current catalog prices, with failed attempts and re-rolls broken out."
     ],
-    "endpoints": [
-      {
-        "tool": "credits.get",
-        "summary": "Check remaining Flow/Veo credit balance. Required: api-key. Returns the CreditBalance.",
-        "params_schema": {
-          "api-key": "string?"
-        },
-        "positionals": [],
-        "argv_path": [
-          "credits"
-        ]
-      },
-      {
-        "tool": "flow.workflows_get",
-        "summary": "Fetch a generation workflow's current state. Required: workflowId. Returns the FlowWorkflow.",
-        "params_schema": {
-          "workflowId": "string"
-        },
-        "positionals": [
-          "workflowId"
-        ],
-        "argv_path": [
-          "flow",
-          "workflows_get"
-        ]
-      },
-      {
-        "tool": "project.contents",
-        "summary": "Fetch a project's full contents: media assets, character/scene entities, and generation workflows -- everything the web UI's Images/Characters/Scenes tabs filter client-side from this one call. Required: input. Returns the ProjectContents.",
-        "params_schema": {
-          "input": "string?"
-        },
-        "positionals": [],
-        "argv_path": [
-          "project",
-          "contents"
-        ]
-      },
-      {
-        "tool": "projects.list",
-        "summary": "List the authenticated user's Flow projects. Required: input. Returns array of Project.",
-        "params_schema": {
-          "input": "string?"
-        },
-        "positionals": [],
-        "argv_path": [
-          "projects"
-        ]
-      },
-      {
-        "tool": "video.status",
-        "summary": "Poll status for one or more in-flight/queued video generations. Required: names. Returns array of VideoGenerationStatus.",
-        "params_schema": {
-          "names": "array?"
-        },
-        "positionals": [],
-        "argv_path": [
-          "video",
-          "status"
-        ]
-      }
-    ]
+    "endpoints": []
   },
   {
     "api": "food52",
@@ -328678,7 +328618,7 @@
     "endpoints": [
       {
         "tool": "amazon.product",
-        "summary": "Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. **Credit cost:** 1 credit per call. Required: query. Optional: domain (default: com), is_async (default: false), soft_fail (default: false). Returns the AmazonProductResponse.",
+        "summary": "Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. **Credit cost:** 100 credits per call. Required: query. Optional: domain (default: com), is_async (default: false), soft_fail (default: false). Returns the AmazonProductResponse.",
         "params_schema": {
           "query": "string?",
           "domain": "string?",
@@ -328693,7 +328633,7 @@
       },
       {
         "tool": "amazon.product-offer",
-        "summary": "Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. **Credit cost:** 1 credit per call. Required: query. Optional: domain (default: com), page (default: 1), is_async (default: false) (plus 1 more). Returns array of AmazonProductOfferItem.",
+        "summary": "Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. **Credit cost:** 100 credits per call. Required: query. Optional: domain (default: com), page (default: 1), is_async (default: false) (plus 1 more). Returns array of AmazonProductOfferItem.",
         "params_schema": {
           "query": "string?",
           "domain": "string?",
@@ -328709,7 +328649,7 @@
       },
       {
         "tool": "amazon.search",
-        "summary": "Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. **Credit cost:** 1 credit per call. Required: query. Optional: domain (default: com), page (default: 1), is_async (default: false) (plus 1 more). Returns array of AmazonSearchItem.",
+        "summary": "Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. **Credit cost:** 100 credits per call. Required: query. Optional: domain (default: com), page (default: 1), is_async (default: false) (plus 1 more). Returns array of AmazonSearchItem.",
         "params_schema": {
           "query": "string?",
           "domain": "string?",
@@ -328725,7 +328665,7 @@
       },
       {
         "tool": "bing.search",
-        "summary": "Scrape real-time Bing search results with full control over location, language, and pagination. **Credit cost:** 1 credit per call. Required: query. Optional: page, num, location (plus 6 more). Returns the BingSearchResponse.",
+        "summary": "Scrape real-time Bing search results with full control over location, language, and pagination. **Credit cost:** 100 credits per call. Required: query. Optional: page, num, location (plus 6 more). Returns the BingSearchResponse.",
         "params_schema": {
           "query": "string?",
           "page": "float?",
@@ -328746,7 +328686,7 @@
       },
       {
         "tool": "company.company",
-        "summary": "Retrieve comprehensive company data including financials, technologies, social profiles, and location by domain name. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the CompanyCompanyResponse.",
+        "summary": "Retrieve comprehensive company data including financials, technologies, social profiles, and location by domain name. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the CompanyCompanyResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -328760,7 +328700,7 @@
       },
       {
         "tool": "crunchbase.company-info",
-        "summary": "Convert URLs into detailed Crunchbase profiles for immediate company insights. **Credit cost:** 2 credits per call. Optional: domain, is_async (default: false), soft_fail (default: false). Returns the CrunchbaseCompanyInfoResponse.",
+        "summary": "Convert URLs into detailed Crunchbase profiles for immediate company insights. **Credit cost:** 200 credits per call. Optional: domain, is_async (default: false), soft_fail (default: false). Returns the CrunchbaseCompanyInfoResponse.",
         "params_schema": {
           "domain": "string?",
           "is_async": "bool?",
@@ -328774,7 +328714,7 @@
       },
       {
         "tool": "crunchbase.funding-rounds",
-        "summary": "Monitor funding history and financial milestones of companies with Crunchbase data. **Credit cost:** 2 credits per call. Optional: days_since_announcement (default: 1), investment_type, investor_identifiers (plus 3 more). Returns array of CrunchbaseFundingRoundsItem.",
+        "summary": "Monitor funding history and financial milestones of companies with Crunchbase data. **Credit cost:** 200 credits per call. Optional: days_since_announcement (default: 1), investment_type, investor_identifiers (plus 3 more). Returns array of CrunchbaseFundingRoundsItem.",
         "params_schema": {
           "days_since_announcement": "float?",
           "investment_type": "string?",
@@ -328791,7 +328731,7 @@
       },
       {
         "tool": "crunchbase.people-info",
-        "summary": "Retrieve detailed Crunchbase profiles for individuals including career history, investments, and board positions. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the CrunchbasePeopleInfoResponse.",
+        "summary": "Retrieve detailed Crunchbase profiles for individuals including career history, investments, and board positions. **Credit cost:** 200 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the CrunchbasePeopleInfoResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -328805,7 +328745,7 @@
       },
       {
         "tool": "domain.whois",
-        "summary": "Retrieve WHOIS registration data for any domain, including registration dates, registrar details, name servers, and contact information. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the DomainWhoisResponse.",
+        "summary": "Retrieve WHOIS registration data for any domain, including registration dates, registrar details, name servers, and contact information. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the DomainWhoisResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -328819,7 +328759,7 @@
       },
       {
         "tool": "duckduckgo.search",
-        "summary": "Query DuckDuckGo via API and retrieve structured organic results with region and language. **Credit cost:** 1 credit per call. Required: query. Optional: page (default: 1), gl, hl (plus 2 more). Returns the DuckduckgoSearchResponse.",
+        "summary": "Query DuckDuckGo via API and retrieve structured organic results with region and language. **Credit cost:** 100 credits per call. Required: query. Optional: page (default: 1), gl, hl (plus 2 more). Returns the DuckduckgoSearchResponse.",
         "params_schema": {
           "query": "string?",
           "page": "float?",
@@ -328836,7 +328776,7 @@
       },
       {
         "tool": "ebay.product",
-        "summary": "eBay Product API: one listing on a supported eBay site, by URL or item id (3 credits). **Credit cost:** 3 credits per call. Required: query. Optional: return_page_source, is_async (default: false), soft_fail (default: false). Returns the EbayProductResponse.",
+        "summary": "eBay Product API: one listing on a supported eBay site, by URL or item id (300 credits). **Credit cost:** 300 credits per call. Required: query. Optional: return_page_source, is_async (default: false), soft_fail (default: false). Returns the EbayProductResponse.",
         "params_schema": {
           "query": "string?",
           "return_page_source": "bool?",
@@ -328851,7 +328791,7 @@
       },
       {
         "tool": "ebay.search",
-        "summary": "eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (3 credits). **Credit cost:** 3 credits per call. Required: query. Optional: page, return_page_source, is_async (default: false) (plus 1 more).",
+        "summary": "eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (300 credits). **Credit cost:** 300 credits per call. Required: query. Optional: page, return_page_source, is_async (default: false) (plus 1 more).",
         "params_schema": {
           "query": "string?",
           "page": "float?",
@@ -328867,7 +328807,7 @@
       },
       {
         "tool": "glassdoor.company-info",
-        "summary": "Get one Glassdoor company profile by URL or employer id (2 credits). **Credit cost:** 2 credits per call. Required: query. Optional: domain (default: fr), is_async (default: false), soft_fail (default: false). Returns the GlassdoorCompanyInfoResponse.",
+        "summary": "Get one Glassdoor company profile by URL or employer id (200 credits). **Credit cost:** 200 credits per call. Required: query. Optional: domain (default: fr), is_async (default: false), soft_fail (default: false). Returns the GlassdoorCompanyInfoResponse.",
         "params_schema": {
           "query": "string?",
           "domain": "string?",
@@ -328882,7 +328822,7 @@
       },
       {
         "tool": "google.images",
-        "summary": "Google Images Scraper API \u2013 bringing the power of visual search to your fingertips. **Credit cost:** 1 credit per call. Required: query. Optional: google_domain (default: google.com), gl (default: us), hl (default: en) (plus 6 more). Returns the GoogleImagesResponse.",
+        "summary": "Google Images Scraper API \u2013 bringing the power of visual search to your fingertips. **Credit cost:** 100 credits per call. Required: query. Optional: google_domain (default: google.com), gl (default: us), hl (default: en) (plus 6 more). Returns the GoogleImagesResponse.",
         "params_schema": {
           "query": "string?",
           "google_domain": "string?",
@@ -328903,7 +328843,7 @@
       },
       {
         "tool": "google.jobs",
-        "summary": "Extract job listings from Google Careers for enhanced recruitment and market analysis. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of GoogleJobsItem.",
+        "summary": "Extract job listings from Google Careers for enhanced recruitment and market analysis. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of GoogleJobsItem.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -328917,7 +328857,7 @@
       },
       {
         "tool": "google.maps",
-        "summary": "Extract comprehensive company data from Google Maps for enhanced business insights. **Credit cost:** 3 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the GoogleMapsResponse.",
+        "summary": "Extract comprehensive company data from Google Maps for enhanced business insights. **Credit cost:** 300 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the GoogleMapsResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -328931,7 +328871,7 @@
       },
       {
         "tool": "google.news",
-        "summary": "Extract real-time news articles from Google News with advanced filtering by topic, location, language, and pagination. **Status:** Maintenance **Credit cost:** 1 credit per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 8 more). Returns the GoogleNewsResponse.",
+        "summary": "Extract real-time news articles from Google News with advanced filtering by topic, location, language, and pagination. **Status:** Maintenance **Credit cost:** 100 credits per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 8 more). Returns the GoogleNewsResponse.",
         "params_schema": {
           "query": "string?",
           "location": "string?",
@@ -328954,7 +328894,7 @@
       },
       {
         "tool": "google.search",
-        "summary": "Scrape real-time Google search results with organic listings, knowledge graph, related searches, and advanced filters. **Credit cost:** 1 credit per call. Required: query. Optional: tbs, location, uule (plus 10 more). Returns the GoogleSearchResponse.",
+        "summary": "Scrape real-time Google search results with organic listings, knowledge graph, related searches, and advanced filters. **Credit cost:** 100 credits per call. Required: query. Optional: tbs, location, uule (plus 10 more). Returns the GoogleSearchResponse.",
         "params_schema": {
           "query": "string?",
           "tbs": "string?",
@@ -328979,7 +328919,7 @@
       },
       {
         "tool": "google.search-ai",
-        "summary": "Scrape real-time Google AI Mode answers: text_blocks, references, and shopping_results. **Credit cost:** 3 credits per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 6 more). Returns the GoogleSearchAiResponse.",
+        "summary": "Scrape real-time Google AI Mode answers: text_blocks, references, and shopping_results. **Credit cost:** 300 credits per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 6 more). Returns the GoogleSearchAiResponse.",
         "params_schema": {
           "query": "string?",
           "location": "string?",
@@ -329000,7 +328940,7 @@
       },
       {
         "tool": "google.search-autocomplete",
-        "summary": "Retrieve real-time Google Search autocomplete suggestions for any query, with support for language and country localization. **Credit cost:** 1 credit per call. Required: query. Optional: cp (default: 0), google_domain (default: google.com), gl (default: us) (plus 5 more). Returns the GoogleSearchAutocompleteResponse.",
+        "summary": "Retrieve real-time Google Search autocomplete suggestions for any query, with support for language and country localization. **Credit cost:** 100 credits per call. Required: query. Optional: cp (default: 0), google_domain (default: google.com), gl (default: us) (plus 5 more). Returns the GoogleSearchAutocompleteResponse.",
         "params_schema": {
           "query": "string?",
           "cp": "float?",
@@ -329020,7 +328960,7 @@
       },
       {
         "tool": "google.shopping",
-        "summary": "Search Google Shopping and retrieve structured product listings with prices, ratings, merchants, and product IDs. **Credit cost:** 1 credit per call. Required: query. Optional: page (default: 1), location, uule (plus 8 more). Returns the GoogleShoppingResponse.",
+        "summary": "Search Google Shopping and retrieve structured product listings with prices, ratings, merchants, and product IDs. **Credit cost:** 100 credits per call. Required: query. Optional: page (default: 1), location, uule (plus 8 more). Returns the GoogleShoppingResponse.",
         "params_schema": {
           "query": "string?",
           "page": "float?",
@@ -329043,7 +328983,7 @@
       },
       {
         "tool": "google.videos",
-        "summary": "Scrape video results from Google Videos search including YouTube, Reddit, and other video platforms, with location and language support. **Credit cost:** 1 credit per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 9 more). Returns the GoogleVideosResponse.",
+        "summary": "Scrape video results from Google Videos search including YouTube, Reddit, and other video platforms, with location and language support. **Credit cost:** 100 credits per call. Required: query. Optional: location, uule, google_domain (default: google.com) (plus 9 more). Returns the GoogleVideosResponse.",
         "params_schema": {
           "query": "string?",
           "location": "string?",
@@ -329067,7 +329007,7 @@
       },
       {
         "tool": "linkedin.company-info",
-        "summary": "LinkedIn Company Info API. Fetch firmographics by LinkedIn slug, URL, company ID, or reverse domain lookup (`guideflow.com`). Industry, headcount, HQ, posts, and more. **Credit cost:** 1 credit per call. Optional: domain, is_async (default: false), soft_fail (default: false). Returns the LinkedinCompanyInfoResponse.",
+        "summary": "LinkedIn Company Info API. Fetch firmographics by LinkedIn slug, URL, company ID, or reverse domain lookup (`guideflow.com`). Industry, headcount, HQ, posts, and more. **Credit cost:** 100 credits per call. Optional: domain, is_async (default: false), soft_fail (default: false). Returns the LinkedinCompanyInfoResponse.",
         "params_schema": {
           "domain": "string?",
           "is_async": "bool?",
@@ -329081,7 +329021,7 @@
       },
       {
         "tool": "linkedin.job-info",
-        "summary": "Dive into LinkedIn job data and trends for in-depth labor market insights. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinJobInfoResponse.",
+        "summary": "Dive into LinkedIn job data and trends for in-depth labor market insights. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinJobInfoResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329095,7 +329035,7 @@
       },
       {
         "tool": "linkedin.job-search",
-        "summary": "Experience advanced job data extraction from LinkedIn, enhancing your recruitment strategy. **Credit cost:** 1 credit per call. Optional: keyword, experience_level, job_type (plus 8 more). Returns array of LinkedinJobSearchItem.",
+        "summary": "Experience advanced job data extraction from LinkedIn, enhancing your recruitment strategy. **Credit cost:** 100 credits per call. Optional: keyword, experience_level, job_type (plus 8 more). Returns array of LinkedinJobSearchItem.",
         "params_schema": {
           "keyword": "string?",
           "experience_level": "string?",
@@ -329117,7 +329057,7 @@
       },
       {
         "tool": "linkedin.post-info",
-        "summary": "Simplify LinkedIn post retrieval with our efficient API for enhanced content analysis. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinPostInfoResponse.",
+        "summary": "Simplify LinkedIn post retrieval with our efficient API for enhanced content analysis. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinPostInfoResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329131,7 +329071,7 @@
       },
       {
         "tool": "linkedin.profile-info",
-        "summary": "Streamline recruitment and business development by extracting valuable LinkedIn profile insights. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinProfileInfoResponse.",
+        "summary": "Streamline recruitment and business development by extracting valuable LinkedIn profile insights. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the LinkedinProfileInfoResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329159,7 +329099,7 @@
       },
       {
         "tool": "realtor.property",
-        "summary": "Extract full property details from a Realtor.com listing URL, including price, specs, photos, agents, features, and location data. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the RealtorPropertyResponse.",
+        "summary": "Extract full property details from a Realtor.com listing URL, including price, specs, photos, agents, features, and location data. **Credit cost:** 200 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the RealtorPropertyResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329173,7 +329113,7 @@
       },
       {
         "tool": "redfin.property",
-        "summary": "Read one for-sale Redfin home. Pass the url from search, which already includes the market id. The response is a flat listing, the same fields as one search result. **Credit cost:** 1 credit per call. Required: query. Optional: region_id, region_type, return_page_source (default: false) (plus 2 more). Returns the RedfinPropertyResponse.",
+        "summary": "Read one for-sale Redfin home. Pass the url from search, which already includes the market id. The response is a flat listing, the same fields as one search result. **Credit cost:** 100 credits per call. Required: query. Optional: region_id, region_type, return_page_source (default: false) (plus 2 more). Returns the RedfinPropertyResponse.",
         "params_schema": {
           "query": "string?",
           "region_id": "float?",
@@ -329203,7 +329143,7 @@
       },
       {
         "tool": "trustpilot.company-info",
-        "summary": "Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. **Credit cost:** 1 credit per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the TrustpilotCompanyInfoResponse.",
+        "summary": "Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the TrustpilotCompanyInfoResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329227,7 +329167,7 @@
       },
       {
         "tool": "walmart.product",
-        "summary": "Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the WalmartProductResponse.",
+        "summary": "Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering. **Credit cost:** 200 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the WalmartProductResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329241,7 +329181,7 @@
       },
       {
         "tool": "walmart.search",
-        "summary": "Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of WalmartSearchItem.",
+        "summary": "Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering. **Credit cost:** 100 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of WalmartSearchItem.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329255,7 +329195,7 @@
       },
       {
         "tool": "website.antibot",
-        "summary": "Detect which anti-bot protection protects a website before you scrape. Get the vendor, confidence level, and matching clues from a single URL check. **Credit cost:** 1 credit per call. Required: query. Optional: timeout, is_async (default: false), soft_fail (default: false). Returns the WebsiteAntibotResponse.",
+        "summary": "Detect which anti-bot protection protects a website before you scrape. Get the vendor, confidence level, and matching clues from a single URL check. **Credit cost:** 100 credits per call. Required: query. Optional: timeout, is_async (default: false), soft_fail (default: false). Returns the WebsiteAntibotResponse.",
         "params_schema": {
           "query": "string?",
           "timeout": "float?",
@@ -329270,7 +329210,7 @@
       },
       {
         "tool": "website.crawler",
-        "summary": "Fetch public pages with fast HTTP crawling (no JavaScript). Best first choice for static or server-rendered HTML; use Rendering or WebUnlocker when JS or anti-bot blocks you. **Credit cost:** 1 credit per call. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), is_async (default: false) (plus 1 more).",
+        "summary": "Fetch public pages with fast HTTP crawling (no JavaScript). Best first choice for static or server-rendered HTML; use Rendering or WebUnlocker when JS or anti-bot blocks you. **Credit cost:** 100 credits per call. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), is_async (default: false) (plus 1 more).",
         "params_schema": {
           "query": "string?",
           "allow_redirects": "bool?",
@@ -329286,7 +329226,7 @@
       },
       {
         "tool": "website.email-phone-extractor",
-        "summary": "Extract emails and phone numbers from websites for comprehensive contact details, including social media profiles across 12+ platforms. **Credit cost:** 1 credit per call. Required: query. Optional: country_code, is_async (default: false), soft_fail (default: false). Returns the WebsiteEmailPhoneExtractorResponse.",
+        "summary": "Extract emails and phone numbers from websites for comprehensive contact details, including social media profiles across 12+ platforms. **Credit cost:** 100 credits per call. Required: query. Optional: country_code, is_async (default: false), soft_fail (default: false). Returns the WebsiteEmailPhoneExtractorResponse.",
         "params_schema": {
           "query": "string?",
           "country_code": "string?",
@@ -329301,7 +329241,7 @@
       },
       {
         "tool": "website.rendering",
-        "summary": "Render JavaScript-heavy pages in a headless browser and return post-render HTML. Use when Crawler returns empty DOM; escalate to WebUnlocker if bot protection blocks the session. **Credit cost:** 2 credits per call. Required: query. Optional: wait_in_seconds (default: 0), wait_for, block_ads (default: false) (plus 3 more).",
+        "summary": "Render JavaScript-heavy pages in a headless browser and return post-render HTML. Use when Crawler returns empty DOM; escalate to WebUnlocker if bot protection blocks the session. **Credit cost:** 200 credits per call. Required: query. Optional: wait_in_seconds (default: 0), wait_for, block_ads (default: false) (plus 3 more).",
         "params_schema": {
           "query": "string?",
           "wait_in_seconds": "float?",
@@ -329319,7 +329259,7 @@
       },
       {
         "tool": "website.screenshot",
-        "summary": "Browser-like Screenshot API that captures webpages as PNG/JPEG/WebP or PDF for previews, QA, reporting, monitoring, and archiving no headless setup. **Credit cost:** 2 credits per call. Required: url. Optional: format (default: png), device, full_page (default: false) (plus 27 more).",
+        "summary": "Browser-like Screenshot API that captures webpages as PNG/JPEG/WebP or PDF for previews, QA, reporting, monitoring, and archiving no headless setup. **Credit cost:** 200 credits per call. Required: url. Optional: format (default: png), device, full_page (default: false) (plus 27 more).",
         "params_schema": {
           "url": "string?",
           "format": "string?",
@@ -329361,7 +329301,7 @@
       },
       {
         "tool": "website.technology",
-        "summary": "Identify the technologies behind any website CMS, frameworks, analytics, CDN, hosting, and more, for competitive market analysis and technological insight. **Credit cost:** 1 credit per call. Required: query. Optional: mode (default: expert), is_async (default: false), soft_fail (default: false). Returns the WebsiteTechnologyResponse.",
+        "summary": "Identify the technologies behind any website CMS, frameworks, analytics, CDN, hosting, and more, for competitive market analysis and technological insight. **Credit cost:** 100 credits per call. Required: query. Optional: mode (default: expert), is_async (default: false), soft_fail (default: false). Returns the WebsiteTechnologyResponse.",
         "params_schema": {
           "query": "string?",
           "mode": "string?",
@@ -329376,7 +329316,7 @@
       },
       {
         "tool": "website.webunlocker",
-        "summary": "Bypass advanced anti-bot systems (Cloudflare, DataDome, Akamai, PerimeterX) on whitelisted domains. Combines browser rendering and unlock tooling; use after Crawler and Rendering fail. **Credit cost:** 3 credits per call. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), is_async (default: false) (plus 1 more).",
+        "summary": "Bypass advanced anti-bot systems (Cloudflare, DataDome, Akamai, PerimeterX) on whitelisted domains. Combines browser rendering and unlock tooling; use after Crawler and Rendering fail. **Credit cost:** 300 credits per call. Required: query. Optional: allow_redirects (default: true), return_page_source (default: false), is_async (default: false) (plus 1 more).",
         "params_schema": {
           "query": "string?",
           "allow_redirects": "bool?",
@@ -329392,7 +329332,7 @@
       },
       {
         "tool": "yelp.business",
-        "summary": "Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. **Credit cost:** 2 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the YelpBusinessResponse.",
+        "summary": "Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. **Credit cost:** 200 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the YelpBusinessResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329406,7 +329346,7 @@
       },
       {
         "tool": "yelp.reviews",
-        "summary": "Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. **Credit cost:** 2 credits per call. Required: query. Optional: page (default: 1), is_async (default: false), soft_fail (default: false). Returns the YelpReviewsResponse.",
+        "summary": "Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. **Credit cost:** 200 credits per call. Required: query. Optional: page (default: 1), is_async (default: false), soft_fail (default: false). Returns the YelpReviewsResponse.",
         "params_schema": {
           "query": "string?",
           "page": "float?",
@@ -329421,7 +329361,7 @@
       },
       {
         "tool": "zillow.property",
-        "summary": "Extract full property details from a Zillow homedetails URL, including specs, photos, schools, tax history, and agent attribution. **Credit cost:** 3 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the ZillowPropertyResponse.",
+        "summary": "Extract full property details from a Zillow homedetails URL, including specs, photos, schools, tax history, and agent attribution. **Credit cost:** 300 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns the ZillowPropertyResponse.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -329435,7 +329375,7 @@
       },
       {
         "tool": "zillow.search",
-        "summary": "Search Zillow listings from a search or map URL and retrieve prices, beds, baths, coordinates, and listing status. **Credit cost:** 3 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of ZillowSearchItem.",
+        "summary": "Search Zillow listings from a search or map URL and retrieve prices, beds, baths, coordinates, and listing status. **Credit cost:** 300 credits per call. Required: query. Optional: is_async (default: false), soft_fail (default: false). Returns array of ZillowSearchItem.",
         "params_schema": {
           "query": "string?",
           "is_async": "bool?",
@@ -442145,6 +442085,57 @@
         ]
       },
       {
+        "tool": "account.get-video-defaults",
+        "summary": "What your new videos start with: the share page settings (captions, view count, comments, reactions, transcript, document generation, downloads, copy link button, playback speed) and what runs on each new recording (auto titles, descriptions and chapters, auto zooms and automated editing). These are Settings \u2192 Preferences \u2192 Sharing and Recording, stored for you rather than the workspace. The share page settings apply to videos created afterwards, and the recording settings to every recording that finishes afterwards, including a clip recorded onto an existing video through a recording link. Returns the VideoDefaults.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "account",
+          "get-video-defaults"
+        ]
+      },
+      {
+        "tool": "account.request-workspace-membership",
+        "summary": "For a workspace viewer: ask the workspace owners to make you a member, so you can create and edit videos. Viewers can only read and export; their other writes answer 403. The owners get an email and approve the request in Settings > Members. Asking again while a request is pending doesn't email them again. Members and owners get 400. Returns the new MembershipRequest.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "account",
+          "request-workspace-membership"
+        ]
+      },
+      {
+        "tool": "account.update-video-defaults",
+        "summary": "Changes what your new videos start with. Send only the settings to change; `automatedEditing` and its `agent` are merged field by field. Existing videos keep their share page settings: change those with PATCH /v1/videos/{id}. Recording settings apply to every recording that finishes afterwards, including a clip recorded onto an existing video. The automated editing agent runs unattended on every new recording and uses AI credits. Returns every default after the change. Optional: autoApplyZooms, autoGenerateChapters, autoGenerateDescriptions (plus 13 more).",
+        "params_schema": {
+          "autoApplyZooms": "bool?",
+          "autoGenerateChapters": "bool?",
+          "autoGenerateDescriptions": "bool?",
+          "autoGenerateTitles": "bool?",
+          "automated-editing-agent-enabled": "bool?",
+          "automated-editing-agent-prompt": "string?",
+          "automated-editing-agent-skills": "array?",
+          "automated-editing-remove-fillers": "bool?",
+          "automated-editing-remove-silences": "string?",
+          "autoplayEnabled": "bool?",
+          "captionsDefaultEnabled": "bool?",
+          "commentsEnabled": "bool?",
+          "copyLinkEnabled": "bool?",
+          "defaultPlaybackRate": "string?",
+          "documentGenerationEnabled": "bool?",
+          "downloadsEnabled": "bool?",
+          "rawDownloadsEnabled": "bool?",
+          "reactionsEnabled": "bool?",
+          "transcriptsEnabled": "bool?",
+          "viewCountEnabled": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "account",
+          "update-video-defaults"
+        ]
+      },
+      {
         "tool": "agent-chats.list",
         "summary": "The editor agent chats in a video, most recently active first, each with its `status` and `lastReply`. Poll it to follow a chat you started: `idle` means its turn ended. Required: videoId. Returns array of AgentChat.",
         "params_schema": {
@@ -442157,8 +442148,11 @@
       },
       {
         "tool": "agent-chats.start",
-        "summary": "Start a chat with Tella's editor agent in a video you can edit, as if you had typed `prompt` in its agent chat; without `videoId` it first makes a new, empty video. The agent works in the background and spends the workspace's AI Credits. Follow it with `GET /v1/agent-chats?videoId=`. Required: prompt. Optional: name, videoId. Returns the new StartAgentChatResponse.",
+        "summary": "Start a chat with Tella's editor agent in a video you can edit, as if you had typed `prompt` in its agent chat; without `videoId` it first makes a new, empty video. The agent works in the background and spends the workspace's AI Credits. Follow it with `GET /v1/agent-chats?videoId=`. Required: prompt. Optional: chatId, effort, model (plus 2 more). Returns the new StartAgentChatResponse.",
         "params_schema": {
+          "chatId": "string?",
+          "effort": "string?",
+          "model": "string?",
           "name": "string?",
           "prompt": "string?",
           "videoId": "string?"
@@ -442211,12 +442205,14 @@
       },
       {
         "tool": "library.create-generation",
-        "summary": "Starts generating an image, a short video clip or a sound effect from a text prompt with the same AI generators the editor's media panels use. Generation is asynchronous: the response is a `generation` whose `id` is the private library item the result is saved as. Poll `GET /v1/library/generations/{id}` every few seconds (images usually take 30-90 seconds, sound effects 10-30, video several minutes) until `status` is `completed`, then pass `item.sourceId` anywhere a source is accepted \u2014 `POST /v1/videos/{id}/clips/{clipId}/overlays` for an image or video overlay, `POST /v1/videos/{id}/clips/{clipId}/layouts` with `media` for b-roll, `POST /v1/videos/{id}/clips/{clipId}/sound-effects` for a sound effect. The finished item also appears in `GET /v1/library?scope=private`. Each generation counts against the caller's weekly AI generation allowance, which depends on the plan; exceeding it answers 403 with the reset time. A video is also charged in the workspace's AI Credits and is refused with a 403 while the balance is empty. Required: prompt, type. Optional: durationSeconds, model, referenceSourceId. Returns the new CreateGenerationResponse.",
+        "summary": "Starts generating an image, a short video clip or a sound effect from a text prompt with the same AI generators the editor's media panels use. Generation is asynchronous: the response is a `generation` whose `id` is the private library item the result is saved as. Poll `GET /v1/library/generations/{id}` every few seconds (images usually take 30-90 seconds, sound effects 10-30, video several minutes) until `status` is `completed`, then pass `item.sourceId` anywhere a source is accepted \u2014 `POST /v1/videos/{id}/clips/{clipId}/overlays` for an image or video overlay, `POST /v1/videos/{id}/clips/{clipId}/layouts` with `media` for b-roll, `POST /v1/videos/{id}/clips/{clipId}/sound-effects` for a sound effect. The finished item also appears in `GET /v1/library?scope=private`. Each generation counts against the caller's weekly AI generation allowance, which depends on the plan; exceeding it answers 403 with the reset time. A video is also charged in the workspace's AI Credits and is refused with a 403 while the balance is empty. Required: prompt, type. Optional: aspectRatio, durationSeconds, model (plus 2 more). Returns the new CreateGenerationResponse.",
         "params_schema": {
+          "aspectRatio": "string?",
           "durationSeconds": "int?",
           "model": "string?",
           "prompt": "string?",
           "referenceSourceId": "string?",
+          "referenceSourceIds": "string_csv_array?",
           "type": "string?"
         },
         "positionals": [],
@@ -442227,10 +442223,12 @@
       },
       {
         "tool": "library.create-item",
-        "summary": "Saves an uploaded source to the library so it can be listed and reused later, both here and in the editor's media panels. Create the source via `POST /v1/sources` and upload the bytes first, then pass its `sourceId`. Without this a source is only reachable through the clips that already reference it. To bring in an image you saved in a connected Pinterest, Are.na or mymind account instead, pass `from` with the service and `sourceId` set to the item's `id` from `GET /v1/library?scope=<service>`; Tella copies the image into your `private` library (default), the `workspace` library, or with `scope: 'video'` the library of the video named by `videoId`. Only images can be brought in: Pinterest image pins, Are.na image blocks, and mymind images or the screenshot mymind took of a saved page. Required: sourceId. Optional: from, name, scope (plus 2 more). Returns the new CreateLibraryItemResponse.",
+        "summary": "Saves an uploaded source to the library so it can be listed and reused later, both here and in the editor's media panels. Create the source via `POST /v1/sources` and upload the bytes first, then pass its `sourceId`. Without this a source is only reachable through the clips that already reference it. To bring in an image you saved in a connected Pinterest, Are.na or mymind account instead, pass `from` with the service and `sourceId` set to the item's `id` from `GET /v1/library?scope=<service>`; Tella copies the image into your `private` library (default), the `workspace` library, or with `scope: 'video'` the library of the video named by `videoId`. Only images can be brought in: Pinterest image pins, Are.na image blocks, and mymind images or the screenshot mymind took of a saved page. Optional: from, itemId, name (plus 5 more). Returns the new CreateLibraryItemResponse.",
         "params_schema": {
           "from": "string?",
+          "itemId": "string?",
           "name": "string?",
+          "presetId": "string?",
           "scope": "string?",
           "sourceId": "string?",
           "type": "string?",
@@ -442244,10 +442242,11 @@
       },
       {
         "tool": "library.delete-item",
-        "summary": "Removes an item from the library. This removes the library entry only \u2014 clips already using the underlying source keep working. Required: id, scope. Returns the SuccessResponse. Destructive.",
+        "summary": "Removes an item from the library, or with `scope=video` and `videoId` from that video's media only, where it stays in its library. This removes the entry only \u2014 clips already using the underlying source keep working. Required: id, scope. Optional: videoId. Returns the SuccessResponse. Destructive.",
         "params_schema": {
           "id": "string",
-          "scope": "string?"
+          "scope": "string?",
+          "videoId": "string?"
         },
         "positionals": [
           "id"
@@ -442288,10 +442287,11 @@
       },
       {
         "tool": "library.list-items",
-        "summary": "Returns a page of reusable media saved to the library \u2014 images, videos, screenshots, sound effects, music and LUTs \u2014 for one scope. Items added through the API include a `sourceId` you can pass anywhere a source is accepted, including images. Editor-added images, screenshots, music and LUTs expose a hosted `url` instead. URL captures from `POST /v1/library/screenshots` are placeable `image` or `video` items. Media still being generated in the editor is omitted. `scope=default` returns Tella's curated sound effect and background music catalogs instead of stored media: those items carry a `presetId` to place them with (`sound-effect` items via `POST /v1/videos/{id}/clips/{clipId}/sound-effects`, `music` items via `PUT /v1/videos/{id}/background-music`), a `category`, and a publicly fetchable `url` for previewing, and arrive as a single page; filter with `type=sound-effect` or `type=music`, or omit `type` for both. Tella's default backgrounds are not part of this catalog \u2014 they are placed as a background rather than as a source, and are listed by `GET /v1/backgrounds`. `scope=pinterest`, `scope=arena` and `scope=mymind` list the images you saved in that service once you connect it under Settings \u2192 Connections: your newest saves, or matches for `query`, as one page. Their `id` is the service's own ID; bring one into Tella with `POST /v1/library` and `from` before placing it. A service you haven't connected returns 503 `unavailable`. Required: scope. Optional: type, query, collection (plus 2 more).",
+        "summary": "Returns a page of reusable media saved to the library \u2014 images, videos, screenshots, sound effects, music and LUTs \u2014 for one scope. Items added through the API include a `sourceId` you can pass anywhere a source is accepted, including images. Editor-added images, screenshots, music and LUTs expose a hosted `url` instead. URL captures from `POST /v1/library/screenshots` are placeable `image` or `video` items. Media still being generated in the editor is omitted. `scope=default` returns Tella's curated sound effect and background music catalogs instead of stored media: those items carry a `presetId` to place them with (`sound-effect` items via `POST /v1/videos/{id}/clips/{clipId}/sound-effects`, `music` items via `PUT /v1/videos/{id}/background-music`), a `category`, and a publicly fetchable `url` for previewing, and arrive as a single page; filter with `type=sound-effect` or `type=music`, or omit `type` for both. Tella's default backgrounds are not part of this catalog \u2014 they are placed as a background rather than as a source, and are listed by `GET /v1/backgrounds`. `scope=pinterest`, `scope=arena` and `scope=mymind` list the images you saved in that service once you connect it under Settings \u2192 Connections: your newest saves, or matches for `query`, as one page. Their `id` is the service's own ID; bring one into Tella with `POST /v1/library` and `from` before placing it. A service you haven't connected returns 503 `unavailable`. Required: scope. Optional: type, videoId, query (plus 3 more).",
         "params_schema": {
           "scope": "string?",
           "type": "string?",
+          "videoId": "string?",
           "query": "string?",
           "collection": "string?",
           "cursor": "string?",
@@ -442316,6 +442316,20 @@
         "argv_path": [
           "library",
           "start-import"
+        ]
+      },
+      {
+        "tool": "library.decompose-image",
+        "summary": "Splits one image into a clean plate and transparent layers with Seedream (up to 16, or 29 on `seedream-5.5`), so each element (a card, a button, a person, a headline) can move on its own. The plate is the image with those elements removed and the space behind them filled in. Completes in this request, usually in under a minute and up to a few: allow up to 300 seconds. Each image is saved to the private library and returned with a `sourceId` to place anywhere a source is accepted. Charged in the workspace's AI Credits for each image it returns, refused with a 403 while the balance is empty, and not available during a free trial. Required: sourceId. Optional: model, prompt. Returns the new DecomposeImageResponse.",
+        "params_schema": {
+          "model": "string?",
+          "prompt": "string?",
+          "sourceId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "library",
+          "decompose-image"
         ]
       },
       {
@@ -442464,7 +442478,7 @@
       },
       {
         "tool": "motion.get-schema",
-        "summary": "Returns the JSON schema of a document (`schema=document`), of every edit a commands batch takes (`schema=edits`), or of one op or command (`schema=edits&type=node.patch`). Required: schema. Optional: type.",
+        "summary": "Returns the JSX document format index (`schema=jsx`) or one node, effect, audio effect or shared type (`schema=jsx&type=compressor`), the JSON schema of a document (`schema=document`), of every edit a commands batch takes (`schema=edits`), of one op or command (`schema=edits&type=node.patch`), or the expression language reference (`schema=expressions`). Required: schema. Optional: type.",
         "params_schema": {
           "schema": "string?",
           "type": "string?"
@@ -442538,6 +442552,32 @@
         "argv_path": [
           "motion",
           "list-media"
+        ]
+      },
+      {
+        "tool": "motion.convert-clip-to",
+        "summary": "Turns a clip into a Tella Motion clip that plays a new document of what it showed: its layouts and the transitions between them, cuts, zooms, speed sections, captions and overlays. Edit it with `POST /v1/motion/documents/{id}/commands`. The clip's recording, layouts and cuts are kept aside, and `POST /v1/motion/clips/revert` plays them again. Answers 409 when the clip is a Tella Motion clip already, and 400 `clip.unsupported` when it plays what a document can't hold yet: an image from a site other than Tella's, Uploadcare's or Unsplash's. A clip keeps its eye contact, the picked object a video overlay shows in place of its background, and the Studio Sound track it plays when converted, which its exports keep when Studio Sound is rerun later; a clip converted while Studio Sound is still being made plays the recorded sound. Required: clipId, videoId. Returns the new ConvertedMotionClipResponse.",
+        "params_schema": {
+          "clipId": "string?",
+          "videoId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "motion",
+          "convert-clip-to"
+        ]
+      },
+      {
+        "tool": "motion.revert-clip",
+        "summary": "Plays a clip converted to Tella Motion as the Tella clip it was when it was converted: its recording, layouts, cuts, zooms and overlays come back. Its document stays in the video's documents but no longer plays there. Answers 409 for a clip that isn't a Tella Motion clip, or was made as one rather than converted. Required: clipId, videoId. Returns the new RevertedMotionClipResponse.",
+        "params_schema": {
+          "clipId": "string?",
+          "videoId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "motion",
+          "revert-clip"
         ]
       },
       {
@@ -442708,6 +442748,42 @@
         ]
       },
       {
+        "tool": "playlists.videos_update-playlist-access",
+        "summary": "Sets the same access level on every video in the playlist, as PATCH /v1/videos/{id} would one at a time. `org` means your workspace. Videos you can't edit are skipped and listed in the response. Needs permission to add videos to the playlist, and works on playlists of up to 300 videos. The playlist's own access is not changed. Required: id, linkScope. Optional: listedInWorkspace, password, workspaceRole. Returns the updated UpdatePlaylistVideosAccessResponse.",
+        "params_schema": {
+          "id": "string",
+          "linkScope": "string?",
+          "listedInWorkspace": "bool?",
+          "password": "string?",
+          "workspaceRole": "string?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "playlists",
+          "videos_update-playlist-access"
+        ]
+      },
+      {
+        "tool": "playlists.views_list-playlist",
+        "summary": "Who watched the playlist's videos, newest first, with the same fields as a video's views plus which video each play was of. Only for people who can add videos to the playlist; anyone else gets 404. Counts views of the playlist's videos wherever they were watched, not only on the playlist page. A signed-in viewer's account email is included only when they are in your workspace; an email given to an email gate is always included. Dates are whole UTC days; omit both for all time. Required: id. Optional: startDate, endDate, limit (plus 1 more). Returns the ViewListResponse.",
+        "params_schema": {
+          "id": "string",
+          "startDate": "string?",
+          "endDate": "string?",
+          "limit": "int?",
+          "cursor": "string?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "playlists",
+          "views_list-playlist"
+        ]
+      },
+      {
         "tool": "social-accounts.list",
         "summary": "Lists the social accounts you have connected in Tella that POST /v1/videos/{id}/publish can post with: each one's `id` (pass it as `accountId`), its name, and the destinations it posts to. Accounts are connected in Tella (Settings \u2192 Connections); this API can't connect one. Returns array of SocialAccount.",
         "params_schema": {},
@@ -442718,8 +442794,9 @@
       },
       {
         "tool": "sources.create",
-        "summary": "Returns a `sourceId` and a pre-signed S3 URL. PUT the file bytes to `uploadUrl`, then reference `sourceId` from clips, layouts (b-roll media), overlays, or backgrounds. For a 3D .cube LUT use `kind: 'lut'`, omit dimensions and duration, upload unchanged, then save it with `POST /v1/library` and apply the returned item id with `PATCH /v1/videos/{id}/clips/{clipId}/filters`. Use `kind: 'image'` for images (no `duration`); Tella hosts the bytes for rendering, so you never deal with raw image URLs. To reuse an uploaded source in other videos, save it to the workspace library with `POST /v1/library` (`scope: 'workspace'`); `GET /v1/library` then finds it from any video. Optional: duration, height, kind (plus 1 more).",
+        "summary": "Returns a `sourceId` and a pre-signed S3 URL. PUT the file bytes to `uploadUrl`, then reference `sourceId` from clips, layouts (b-roll media), overlays, or backgrounds. For a 3D .cube LUT use `kind: 'lut'`, omit dimensions and duration, upload unchanged, then save it with `POST /v1/library` and apply the returned item id with `PATCH /v1/videos/{id}/clips/{clipId}/filters`. Use `kind: 'image'` for images (no `duration`); Tella hosts the bytes for rendering, so you never deal with raw image URLs. To reuse an uploaded source in other videos, save it to the workspace library with `POST /v1/library` (`scope: 'workspace'`); `GET /v1/library` then finds it from any video. Optional: byteSize, duration, height (plus 2 more).",
         "params_schema": {
+          "byteSize": "int?",
           "duration": "float?",
           "height": "int?",
           "kind": "string?",
@@ -442829,6 +442906,34 @@
         ]
       },
       {
+        "tool": "sources.complete_source-upload",
+        "summary": "For a file over 5 GB, which `POST /v1/sources` (with `byteSize`) answers with `parts`: once every part is PUT, this joins them and starts the source's conversion, as a single PUT does. A part not uploaded yet is named in the error; upload it and call again. Calling it again after it succeeded returns the source's status. Required: sourceId.",
+        "params_schema": {
+          "sourceId": "string"
+        },
+        "positionals": [
+          "sourceId"
+        ],
+        "argv_path": [
+          "sources",
+          "complete_source-upload"
+        ]
+      },
+      {
+        "tool": "sources.upload-parts_get-source",
+        "summary": "For a file uploaded in parts (`POST /v1/sources` with a `byteSize` over 5 GB): lists the parts S3 doesn't have yet, each with a freshly signed URL. Use it when the part URLs expire (after an hour) or to resume an interrupted upload; parts already uploaded are kept for 14 days. Required: sourceId. Returns the SourceUploadPartsResponse.",
+        "params_schema": {
+          "sourceId": "string"
+        },
+        "positionals": [
+          "sourceId"
+        ],
+        "argv_path": [
+          "sources",
+          "upload-parts_get-source"
+        ]
+      },
+      {
         "tool": "subtitle-presets.list",
         "summary": "Returns Tella's built-in subtitle presets and the authenticated user's saved presets. Each includes a captionStyle preview. Apply by presetId to restore the full preset, including typography and saved layout settings.",
         "params_schema": {},
@@ -442932,6 +443037,22 @@
         ]
       },
       {
+        "tool": "tella-public-analytics.list-workspace-views",
+        "summary": "Who watched across videos, newest first: by default every video shared with the workspace, or with scope=mine only the videos you created, the same videos workspace analytics covers. Each play has the same fields as a video's views plus which video it was of. A signed-in viewer's account email is included only when they are in your workspace; an email given to an email gate is always included. Dates are whole UTC days; omit both for all time. Optional: startDate, endDate, limit (plus 2 more). Returns the ViewListResponse.",
+        "params_schema": {
+          "startDate": "string?",
+          "endDate": "string?",
+          "limit": "int?",
+          "cursor": "string?",
+          "scope": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tella-public-analytics",
+          "list-workspace-views"
+        ]
+      },
+      {
         "tool": "text-presets.delete",
         "summary": "Deletes one of the authenticated user's saved text presets. Built-in `default:` presets can't be deleted. Text overlays already styled with the preset keep their look. Required: presetId. Returns the SuccessResponse. Destructive.",
         "params_schema": {
@@ -442956,18 +443077,20 @@
       },
       {
         "tool": "text-presets.save",
-        "summary": "Saves a personal text preset, like the editor's 'Save style' on a text overlay. The style starts from an existing text overlay when `videoId` and `textOverlayId` are given (keeping a custom font and reading the size relative to that video's canvas), else from the editor's default text look; every style field sent alongside overrides it. The preset then appears in GET /v1/text-presets and in the editor's Text panel. Required: name. Optional: background, backgroundPadding, backgroundShape (plus 10 more). Returns the new TextPresetsSaveResponse.",
+        "summary": "Saves a personal text preset, like the editor's 'Save style' on a text overlay. The style starts from an existing text overlay when `videoId` and `textOverlayId` are given (keeping a custom font and reading the size relative to that video's canvas), else from the editor's default text look; every style field sent alongside overrides it. The preset then appears in GET /v1/text-presets and in the editor's Text panel. Required: name. Optional: background, backgroundPadding, backgroundShape (plus 12 more). Returns the new TextPresetsSaveResponse.",
         "params_schema": {
           "background-color": "string?",
           "background-type": "string?",
           "backgroundPadding": "float?",
           "backgroundShape": "string?",
           "color": "string?",
+          "cornerRadius": "float?",
           "fontFamily": "string?",
           "fontSizeScale": "float?",
           "fontWeight": "float?",
           "fontWidth": "float?",
           "letterSpacing": "float?",
+          "lineHeight": "float?",
           "name": "string?",
           "outline": "string?",
           "textAlign": "string?",
@@ -442982,10 +443105,11 @@
       },
       {
         "tool": "videos.create",
-        "summary": "Create a new video. From an uploaded source: create a source (POST /v1/sources), PUT the video bytes to its uploadUrl, then call this endpoint with the sourceId, which becomes the new video's first clip. Without a sourceId the video is empty, as the editor's New video makes; add clips with POST /v1/videos/{id}/clips (an uploaded source) or POST /v1/motion/clips (Tella Motion). Optional: allowedEmbedDomains, autoRatio, captionFontFamily (plus 39 more). Returns the new VideosCreateResponse.",
+        "summary": "Create a new video. From an uploaded source: create a source (POST /v1/sources), PUT the video bytes to its uploadUrl, then call this endpoint with the sourceId, which becomes the new video's first clip. Without a sourceId the video is empty, as the editor's New video makes; add clips with POST /v1/videos/{id}/clips (an uploaded source) or POST /v1/motion/clips (Tella Motion). Optional: allowedEmbedDomains, autoRatio, autoplayEnabled (plus 41 more). Returns the new VideosCreateResponse.",
         "params_schema": {
           "allowedEmbedDomains": "string_csv_array?",
           "autoRatio": "bool?",
+          "autoplayEnabled": "bool?",
           "captionFontFamily": "string?",
           "captionFontSize": "float?",
           "captionFontWeight": "float?",
@@ -443013,6 +443137,7 @@
           "description": "string?",
           "dimensions-height": "float?",
           "dimensions-width": "float?",
+          "documentGenerationEnabled": "bool?",
           "downloadsEnabled": "bool?",
           "eyeContact": "bool?",
           "keystrokes-alignment": "string?",
@@ -443088,12 +443213,13 @@
       },
       {
         "tool": "videos.list",
-        "summary": "Returns a paginated list of all videos for the authenticated user. Use playlistId query parameter to filter videos by playlist. Optional: cursor, limit, playlistId (plus 1 more).",
+        "summary": "Returns a paginated list of the authenticated user's videos (My videos). Use scope=workspace for every video shared with the workspace (Workspace videos), or playlistId to list a playlist's videos. Optional: cursor, limit, playlistId (plus 2 more).",
         "params_schema": {
           "cursor": "string?",
           "limit": "int?",
           "playlistId": "string?",
-          "tagIds": "string?"
+          "tagIds": "string?",
+          "scope": "string?"
         },
         "positionals": [],
         "argv_path": [
@@ -443118,11 +443244,12 @@
       },
       {
         "tool": "videos.update",
-        "summary": "Update a video's settings including viewer options, download permissions, access controls, and metadata. Some features require Premium plan. Required: id. Optional: allowedEmbedDomains, autoRatio, callToAction (plus 41 more). Returns the updated VideosUpdateResponse.",
+        "summary": "Update a video's settings including viewer options, download permissions, access controls, and metadata. Some features require Premium plan. Required: id. Optional: allowedEmbedDomains, autoRatio, autoplayEnabled (plus 45 more). Returns the updated VideosUpdateResponse.",
         "params_schema": {
           "id": "string",
           "allowedEmbedDomains": "string_csv_array?",
           "autoRatio": "bool?",
+          "autoplayEnabled": "bool?",
           "call-to-action-label": "string?",
           "call-to-action-url": "string?",
           "callToActionsHidden": "bool?",
@@ -443153,6 +443280,7 @@
           "description": "string?",
           "dimensions-height": "float?",
           "dimensions-width": "float?",
+          "documentGenerationEnabled": "bool?",
           "downloadsEnabled": "bool?",
           "eyeContact": "bool?",
           "keystrokes-alignment": "string?",
@@ -443175,6 +443303,7 @@
           "keystrokes-typing": "string?",
           "layoutAnimationStyle": "string?",
           "linkScope": "string?",
+          "listedInWorkspace": "bool?",
           "microphoneVolume": "float?",
           "motionBlur": "bool?",
           "motionBlurAmount": "float?",
@@ -443192,6 +443321,7 @@
           "systemAudioVolume": "float?",
           "transcriptsEnabled": "bool?",
           "viewCountEnabled": "bool?",
+          "workspaceRole": "string?",
           "zoomAnimationStyle": "string?"
         },
         "positionals": [
@@ -443249,9 +443379,10 @@
       },
       {
         "tool": "videos.background-music_set",
-        "summary": "Sets the video's background music track. It loops over the whole video and is included in exports. Volume is 0-1 and defaults to 0.2. Omit `sourceId` and `presetId` to change only the current track's volume or name. Required: id. Optional: name, presetId, sourceId (plus 1 more). Returns the updated BackgroundMusicSetResponse.",
+        "summary": "Sets the video's background music track. It loops over the whole video and is included in exports. Volume is 0-1 and defaults to 0.2. Omit `sourceId`, `presetId` and `libraryItemId` to change only the current track's volume or name. Required: id. Optional: libraryItemId, name, presetId (plus 2 more). Returns the updated BackgroundMusicSetResponse.",
         "params_schema": {
           "id": "string",
+          "libraryItemId": "string?",
           "name": "string?",
           "presetId": "string?",
           "sourceId": "string?",
@@ -443352,10 +443483,12 @@
       },
       {
         "tool": "videos.clips_add-highlight",
-        "summary": "Adds a highlight mask to a clip. Targets the footage in the clip's Screen slot at startTimeMs: the screen recording, or b-roll media a layout puts there. Required: id, clipId, dimensions, durationMs, point, startTimeMs. Optional: intensity, transition. Returns the new ClipMaskResponse.",
+        "summary": "Adds a highlight mask to a clip. Targets the footage in the clip's Screen slot at startTimeMs: the screen recording, or b-roll media a layout puts there. Required: id, clipId, dimensions, durationMs, point, startTimeMs. Optional: cornerRadius, corners, intensity (plus 1 more). Returns the new ClipMaskResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
+          "cornerRadius": "float?",
+          "corners": "string?",
           "dimensions-height-pct": "float?",
           "dimensions-width-pct": "float?",
           "durationMs": "int?",
@@ -443480,7 +443613,7 @@
       },
       {
         "tool": "videos.clips_add-shape-overlay",
-        "summary": "Adds a square, circle, triangle, diamond, star, hexagon or arrow on top of a clip, filled with any clip background and with an optional border and shadow. Required: id, clipId, durationMs, startTimeMs. Optional: animation, border, corners (plus 10 more). Returns the new ClipShapeOverlayResponse.",
+        "summary": "Adds a square, circle, triangle, diamond, star, hexagon or arrow on top of a clip, filled with any clip background and with an optional border and shadow. Required: id, clipId, durationMs, startTimeMs. Optional: animation, border, cornerRadius (plus 11 more). Returns the new ClipShapeOverlayResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -443531,6 +443664,7 @@
           "animation-text-outro-text": "object?",
           "border-color": "string?",
           "border-width": "float?",
+          "cornerRadius": "float?",
           "corners": "string?",
           "depth": "string?",
           "depthChanges": "array?",
@@ -443589,7 +443723,7 @@
       },
       {
         "tool": "videos.clips_add-text-overlay",
-        "summary": "Adds a text overlay to a clip. Nothing needs uploading \u2014 pass the copy directly. Font, color, position and size all fall back to the editor's defaults. Required: id, clipId, durationMs, startTimeMs, text. Optional: animation, background, backgroundPadding (plus 17 more). Returns the new ClipTextOverlayResponse.",
+        "summary": "Adds a text overlay to a clip. Nothing needs uploading \u2014 pass the copy directly. Font, color, position and size all fall back to the editor's defaults. Required: id, clipId, durationMs, startTimeMs, text. Optional: animation, background, backgroundPadding (plus 19 more). Returns the new ClipTextOverlayResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -443643,6 +443777,7 @@
           "backgroundPadding": "float?",
           "backgroundShape": "string?",
           "color": "string?",
+          "cornerRadius": "float?",
           "depth": "string?",
           "depthChanges": "array?",
           "dimensions-height": "float?",
@@ -443654,6 +443789,7 @@
           "fontWeight": "float?",
           "fontWidth": "float?",
           "letterSpacing": "float?",
+          "lineHeight": "float?",
           "outline": "string?",
           "point-x-pct": "float?",
           "point-y-pct": "float?",
@@ -443716,7 +443852,7 @@
       },
       {
         "tool": "videos.clips_cut",
-        "summary": "Cut one or more time ranges from a clip in a single request. Pass `cuts: [{fromMs, toMs}, ...]` for multiple ranges or the legacy `fromMs`/`toMs` pair for a single range. Overlapping or adjacent ranges are merged into the clip's existing cuts. Zooms, blurs, highlights and overlays (text, images, media, sound effects) placed entirely on footage the cut removes are deleted with it; clearing the cuts later does not bring them back. To clear all cuts, call updateClip with cuts: []. Required: id, clipId. Optional: cuts, fromMs, toMs. Returns the new GetClipResponse.",
+        "summary": "Cut one or more time ranges from a clip in a single request. Pass `cuts: [{fromMs, toMs}, ...]` for multiple ranges or the legacy `fromMs`/`toMs` pair for a single range. Overlapping or adjacent ranges are merged into the clip's existing cuts. Zooms, blurs, highlights and overlays (text, images, media, sound effects) placed entirely on footage the cut removes are deleted with it; clearing the cuts later does not bring them back. To clear all cuts, call updateClip with cuts: []. Required: id, clipId. Optional: cuts, fromMs, toMs. Returns the new CutClipResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -443735,7 +443871,7 @@
       },
       {
         "tool": "videos.clips_cut-by-transcript",
-        "summary": "Cut one or more ranges from a clip by referencing word indices in the transcript. The server reads each word's exact `startTimeMs` / `endTimeMs` and merges the resulting cuts \u2014 no padding is applied to word boundaries. Zooms, blurs, highlights and overlays (text, images, media, sound effects) placed entirely on footage the cut removes are deleted with it; clearing the cuts later does not bring them back. Required: id, clipId, wordRanges. Returns the new GetClipResponse.",
+        "summary": "Cut one or more ranges from a clip by referencing word indices in the transcript. The server reads each word's exact `startTimeMs` / `endTimeMs` and merges the resulting cuts \u2014 no padding is applied to word boundaries. Zooms, blurs, highlights and overlays (text, images, media, sound effects) placed entirely on footage the cut removes are deleted with it; clearing the cuts later does not bring them back. Required: id, clipId, wordRanges. Returns the new CutClipResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -443960,14 +444096,15 @@
       },
       {
         "tool": "videos.clips_get-transcript",
-        "summary": "Returns the words spoken in a clip with cuts applied \u2014 what viewers actually hear. Times are in ms relative to the clip's playback start. Word indices are stable identifiers for cut-by-transcript; they don't shift when cuts change. Pass `startTimeMs`/`endTimeMs` to read a long clip in windows; a word belongs to the window its start time falls in. Pass `view=text` for every word with its index as plain text, one sentence per line, about a seventh of the size: read a whole long clip that way (to find retakes, repeats or where something is said), then the words view for a stretch where you need exact times. `view=sentences` gives one row per sentence instead. Pass `includeCut=true` to also get the words cuts removed, with their times in the source recording. Answers 503 while a clip that was just recorded is still being transcribed; retry after about 30 seconds. Required: id, clipId. Optional: startTimeMs, endTimeMs, view (plus 1 more).",
+        "summary": "Returns the words spoken in a clip with cuts applied \u2014 what viewers actually hear. Times are in ms relative to the clip's playback start. Word indices are stable identifiers for cut-by-transcript; they don't shift when cuts change. Pass `startTimeMs`/`endTimeMs` to read a long clip in windows; a word belongs to the window its start time falls in. Pass `view=text` for every word with its index as plain text, one sentence per line, about a seventh of the size: read a whole long clip that way (to find retakes, repeats or where something is said), then the words view for a stretch where you need exact times. `view=sentences` gives one row per sentence instead. Pass `includeCut=true` to also get the words cuts removed, with their times in the source recording. Answers 503 while a clip that was just recorded is still being transcribed; retry after about 30 seconds. Pass `languageCode` to read a translated subtitle track instead; its words have their own indices. Required: id, clipId. Optional: startTimeMs, endTimeMs, view (plus 2 more).",
         "params_schema": {
           "id": "string",
           "clipId": "string",
           "startTimeMs": "int?",
           "endTimeMs": "int?",
           "view": "string?",
-          "includeCut": "string?"
+          "includeCut": "string?",
+          "languageCode": "string?"
         },
         "positionals": [
           "id",
@@ -444212,7 +444349,7 @@
       },
       {
         "tool": "videos.clips_remove-fillers",
-        "summary": "Detects filler words ('um', 'uh', 'hmm', etc.) and adds cuts that bracket each filler. New cuts are merged with any existing cuts. Returns the updated clip. Required: id, clipId.",
+        "summary": "Detects filler words ('um', 'uh', 'hmm', etc.) and adds cuts that bracket each filler. A filler said straight into the words beside it, with no pause on one side, is left in, because cutting it would join those words mid-voice. New cuts are merged with any existing cuts. Returns the updated clip. Required: id, clipId.",
         "params_schema": {
           "id": "string",
           "clipId": "string"
@@ -444437,7 +444574,7 @@
       },
       {
         "tool": "videos.clips_update",
-        "summary": "Update a clip's name, ordering, cuts, background, transition, audio, or frame styling (corner rounding and border style). At least one field must be provided. Required: id, clipId. Optional: animatedCursor, background, borderStyle (plus 12 more). Returns the updated GetClipResponse.",
+        "summary": "Update a clip's name, ordering, cuts, background, transition, audio, or frame styling (corner rounding and border style). At least one field must be provided. Required: id, clipId. Optional: animatedCursor, background, borderStyle (plus 13 more). Returns the updated GetClipResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -444466,6 +444603,7 @@
           "mirrorCamera": "bool?",
           "name": "string?",
           "order": "int?",
+          "removeScreenBackgroundColor": "string?",
           "studioSound": "bool?",
           "systemAudioVolume": "float?",
           "transition": "string?"
@@ -444507,11 +444645,13 @@
       },
       {
         "tool": "videos.clips_update-highlight",
-        "summary": "Update a highlight mask's timing, position, or size. Only the fields you send are changed. Required: id, clipId, maskId. Optional: dimensions, durationMs, intensity (plus 3 more). Returns the updated ClipMaskResponse.",
+        "summary": "Update a highlight mask's timing, position, or size. Only the fields you send are changed. Required: id, clipId, maskId. Optional: cornerRadius, corners, dimensions (plus 5 more). Returns the updated ClipMaskResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
           "maskId": "string",
+          "cornerRadius": "float?",
+          "corners": "string?",
           "dimensions-height-pct": "float?",
           "dimensions-width-pct": "float?",
           "durationMs": "int?",
@@ -444640,7 +444780,7 @@
       },
       {
         "tool": "videos.clips_update-shape-overlay",
-        "summary": "Update a shape overlay's outline, fill, corners, border, shadow, timing, position, size, animation, depth or stacking order. Only the fields you send are changed. Required: id, clipId, shapeOverlayId. Optional: animation, border, corners (plus 12 more). Returns the updated ClipShapeOverlayResponse.",
+        "summary": "Update a shape overlay's outline, fill, corners, border, shadow, timing, position, size, animation, depth or stacking order. Only the fields you send are changed. Required: id, clipId, shapeOverlayId. Optional: animation, border, cornerRadius (plus 13 more). Returns the updated ClipShapeOverlayResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -444692,6 +444832,7 @@
           "animation-text-outro-text": "object?",
           "border-color": "string?",
           "border-width": "float?",
+          "cornerRadius": "float?",
           "corners": "string?",
           "depth": "string?",
           "depthChanges": "array?",
@@ -444751,7 +444892,7 @@
       },
       {
         "tool": "videos.clips_update-text-overlay",
-        "summary": "Update a text overlay's copy, font, color, timing, position, or dimensions. Only the fields you send are changed. Required: id, clipId, textOverlayId. Optional: animation, background, backgroundPadding (plus 21 more). Returns the updated ClipTextOverlayResponse.",
+        "summary": "Update a text overlay's copy, font, color, timing, position, or dimensions. Only the fields you send are changed. Required: id, clipId, textOverlayId. Optional: animation, background, backgroundPadding (plus 23 more). Returns the updated ClipTextOverlayResponse.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
@@ -444806,6 +444947,7 @@
           "backgroundPadding": "float?",
           "backgroundShape": "string?",
           "color": "string?",
+          "cornerRadius": "float?",
           "depth": "string?",
           "depthChanges": "array?",
           "dimensions-height": "float?",
@@ -444817,6 +444959,7 @@
           "fontWeight": "float?",
           "fontWidth": "float?",
           "letterSpacing": "float?",
+          "lineHeight": "float?",
           "outline": "string?",
           "point-x-pct": "float?",
           "point-y-pct": "float?",
@@ -444840,10 +444983,12 @@
       },
       {
         "tool": "videos.clips_update-transcript-words",
-        "summary": "Correct what a clip's transcript says, one or more words at a time (at most 100 per request). Each edit addresses a word by its transcript `index` and sets either `text` (the corrected wording, which also unhides the word) or `hidden` (whether the word appears in captions and subtitles). Edits change the transcript, captions and subtitles only \u2014 never the audio or the clip's timing; use cut-by-transcript to remove spoken words from the video. Visibility and wording are independent: hiding a word preserves any correction made to it. The whole batch is applied atomically as a single transaction, so a request never changes only some of its words. A `500` does not by itself mean nothing changed \u2014 the words can land and a later step of the commit still fail \u2014 so treat the outcome as either fully applied or not applied at all. Every edit assigns a word outright, so re-sending the identical request is safe and settles it. Required: id, clipId, words. Returns array of TranscriptWord.",
+        "summary": "Correct what a clip's transcript says, one or more words at a time (at most 100 per request). Each edit addresses a word by its transcript `index` and sets either `text` (the corrected wording, which also unhides the word) or `hidden` (whether the word appears in captions and subtitles). Edits change the transcript, captions and subtitles only \u2014 never the audio or the clip's timing; use cut-by-transcript to remove spoken words from the video. Visibility and wording are independent: hiding a word preserves any correction made to it. Pass `languageCode` to correct a translated subtitle track instead, with indices from the transcript read with the same `languageCode`. The whole batch is applied atomically as a single transaction, so a request never changes only some of its words. A `500` does not by itself mean nothing changed \u2014 the words can land and a later step of the commit still fail \u2014 so treat the outcome as either fully applied or not applied at all. Every edit assigns a word outright, so re-sending the identical request is safe and settles it. Required: id, clipId, words. Optional: languageCode, translationVersion. Returns array of TranscriptWord.",
         "params_schema": {
           "id": "string",
           "clipId": "string",
+          "languageCode": "string?",
+          "translationVersion": "string?",
           "words": "array?"
         },
         "positionals": [
@@ -444962,13 +445107,14 @@
       },
       {
         "tool": "videos.exports_video",
-        "summary": "Starts an export of the specified video. Export processing is asynchronous: poll GET /v1/videos/{id}/exports/{exportId} for status and a download URL, or listen for the export.ready webhook. Creators and editors can always export. Viewers can only start an export if the video's download settings allow it: `video` and `clips` granularity require downloads to be enabled; `tracks` and `raw` require both downloads and raw downloads to be enabled. Required: id. Optional: fps, granularity, resolution (plus 2 more). Returns the new ExportVideoResponse.",
+        "summary": "Starts an export of the specified video. Export processing is asynchronous: poll GET /v1/videos/{id}/exports/{exportId} for status and a download URL, or listen for the export.ready webhook. Creators and editors can always export. Viewers can only start an export if the video's download settings allow it: `video` and `clips` granularity require downloads to be enabled; `tracks` and `raw` require both downloads and raw downloads to be enabled. While a recording in the video is still uploading or converting, the export can't start and returns `503` saying so: wait about a minute and try again. A video that can't be exported at all, such as one with no clips, returns `400` with the reason. Required: id. Optional: fps, granularity, resolution (plus 3 more).",
         "params_schema": {
           "id": "string",
           "fps": "string?",
           "granularity": "string?",
           "resolution": "string?",
           "speed": "string?",
+          "speedUpMusic": "bool?",
           "subtitles": "bool?"
         },
         "positionals": [
@@ -445025,7 +445171,7 @@
       },
       {
         "tool": "videos.publish_video",
-        "summary": "Posts the video to one of your connected social accounts: YouTube, YouTube Shorts, LinkedIn, X, Instagram (post, reel or story) or Facebook (post or story). This posts under your own account, so check the destination, text and privacy before calling it. It uploads an export with the `export` settings, reusing a finished or running one or starting one, so there is no need to export first. The account must already be connected in Tella (Settings \u2192 Connections, or Share \u2192 Publish in the editor); a 403 means it isn't, or that the plan doesn't include the export's resolution or frame rate. With several accounts connected for a destination, pass `accountId` from GET /v1/social-accounts; without it the oldest connected one posts. To post to several accounts, call once per account. TikTok can only be published from the Tella app, because TikTok requires its consent form. Returns 202 with a `queued` publication, which stays `queued` while the export renders; poll GET /v1/videos/{id}/publish for the result. To post later, pass `scheduledAt`: the publication stays `queued` with that `scheduledAt` until then, and DELETE /v1/videos/{id}/publish cancels it before it goes out. One publish per destination and account runs at a time. Requires edit access to the video. Required: id, destination, title. Optional: accountId, description, export (plus 3 more).",
+        "summary": "Posts the video to one of your connected social accounts: YouTube, YouTube Shorts, LinkedIn, X, Instagram (post, reel or story) or Facebook (post or story). This posts under your own account, so check the destination, text and privacy before calling it. It uploads an export with the `export` settings, reusing a finished or running one or starting one, so there is no need to export first. The account must already be connected in Tella (Settings \u2192 Connections, or Share \u2192 Publish in the editor); a 403 means it isn't, or that the plan doesn't include the export's resolution or frame rate. With several accounts connected for a destination, pass `accountId` from GET /v1/social-accounts; without it the oldest connected one posts. To post to several accounts, call once per account. TikTok can only be published from the Tella app, because TikTok requires its consent form. Returns 202 with a `queued` publication, which stays `queued` while the export renders; poll GET /v1/videos/{id}/publish for the result. To post later, pass `scheduledAt`: the publication stays `queued` with that `scheduledAt` until then, and DELETE /v1/videos/{id}/publish cancels it before it goes out. One publish per destination and account runs at a time. Requires edit access to the video. Required: id, destination, title. Optional: accountId, description, export (plus 6 more).",
         "params_schema": {
           "id": "string",
           "accountId": "string?",
@@ -445034,10 +445180,14 @@
           "export-fps": "string?",
           "export-resolution": "string?",
           "export-speed": "string?",
+          "export-speed-up-music": "bool?",
           "export-subtitles": "bool?",
+          "facebookPageId": "string?",
+          "instagramAccountId": "string?",
           "privacy": "string?",
           "scheduledAt": "string?",
           "title": "string?",
+          "trialReel": "string?",
           "uploadCaptions": "bool?"
         },
         "positionals": [
@@ -445050,9 +445200,10 @@
       },
       {
         "tool": "videos.recording-link_get",
-        "summary": "A link the user opens to record a new clip, added at the end of the video. It opens the user's own recorder: the browser, or the Tella Mac or Windows app when they record there. A browser recording ends on a page that sends them back to the agent. The user must be signed in to Tella. To record into a new video, create an empty one first. Requires edit access. Required: id. Returns the new RecordingLink.",
+        "summary": "A link the user opens to record a new clip, added at the end of the video. It opens the user's own recorder: the browser, or the Tella Mac or Windows app when they record there. A browser recording ends on a page that sends them back to the agent. The user must be signed in to Tella. To record into a new video, create an empty one first. Requires edit access. Required: id. Optional: destination. Returns the new RecordingLink.",
         "params_schema": {
-          "id": "string"
+          "id": "string",
+          "destination": "string?"
         },
         "positionals": [
           "id"
@@ -445242,6 +445393,199 @@
         ]
       },
       {
+        "tool": "videos.clips_place-library",
+        "summary": "Adds a clip from the video's media library (a `clip` item of `GET /v1/library?scope=video`) to its timeline, at the end or at `order`, and returns it as a clip of the video. It then leaves the library. Requires edit access. Required: id, clipId. Optional: order.",
+        "params_schema": {
+          "id": "string",
+          "clipId": "string",
+          "order": "int?"
+        },
+        "positionals": [
+          "id",
+          "clipId"
+        ],
+        "argv_path": [
+          "videos",
+          "clips_place-library"
+        ]
+      },
+      {
+        "tool": "videos.documents_generate",
+        "summary": "Starts writing a document from the video's transcript, the same way the Ask tab on the video's share page does, and returns it right away with `status: pending`. Poll GET /v1/videos/{id}/documents/{documentId} until `status` is `completed` (then `content` holds the Markdown) or `failed`, or subscribe to the `document.generated` webhook. Most documents finish within a minute. The document uses only what was said in the video and follows the transcript's language unless the prompt asks for another. Returns 403 when document generation is turned off in the video's settings (`documentGenerationEnabled`) and 429 past 20 documents per minute per workspace; a video without a transcript fails the document. Documents are kept for 7 days. Required: id, prompt.",
+        "params_schema": {
+          "id": "string",
+          "prompt": "string?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "videos",
+          "documents_generate"
+        ]
+      },
+      {
+        "tool": "videos.documents_get",
+        "summary": "Returns a document started with POST /v1/videos/{id}/documents: its `status`, and its Markdown `content` once `completed`. Only the API user who started it can read it, for 7 days. Required: id, documentId.",
+        "params_schema": {
+          "id": "string",
+          "documentId": "string"
+        },
+        "positionals": [
+          "id",
+          "documentId"
+        ],
+        "argv_path": [
+          "videos",
+          "documents_get"
+        ]
+      },
+      {
+        "tool": "videos.views_list-video",
+        "summary": "Who watched one video, newest first: one row per play with the viewer (when they were signed in or gave an email), when they started, how far they got, their device, location and referrer. Available to the same people as the video's analytics. A signed-in viewer's account email is included only when they are in your workspace; an email given to an email gate is always included. Dates are whole UTC days; omit both for all time. Required: id. Optional: startDate, endDate, limit (plus 1 more). Returns the ViewListResponse.",
+        "params_schema": {
+          "id": "string",
+          "startDate": "string?",
+          "endDate": "string?",
+          "limit": "int?",
+          "cursor": "string?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "videos",
+          "views_list-video"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_add-segment",
+        "summary": "Adds one segment from `atMs` of the finished video: an AI line (`text` in `language`, read in the language's standard `voice` or a Voice Library `voiceId`), or an uploaded narration (`sourceId`), whose words reach captions once it is transcribed. Write `text` as a native speaker of `language` would say it: ElevenLabs takes no accent setting, so a line's accent comes from its voice and its words. To place several lines, add them in order, one request at a time, each at or after the previous one's `endMs`: each line is read with the text of the lines around it. Each AI line uses AI credits by the characters it reads, and answers 403 `forbidden` when the workspace has none left. Segments sit on the video's timeline like background music: cutting, trimming or reordering clips doesn't move them, and a speed section keeps a line with the footage around it. A voiceover plays over the clips' own sound and never mutes it, and its words appear in captions, subtitle files and the watch page's transcript. Returns the whole voiceover. Required: id.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_add-segment"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_get",
+        "summary": "Returns each segment of the video's voiceover with where it plays in the finished video, its text, language and voice, and the pairs of segments that overlap. Segments sit on the video's timeline like background music: cutting, trimming or reordering clips doesn't move them, and a speed section keeps a line with the footage around it. A voiceover plays over the clips' own sound and never mutes it, and its words appear in captions, subtitle files and the watch page's transcript. Required: id.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_get"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_regenerate-segment",
+        "summary": "Reads an AI line again, as the editor's Regenerate line does: as new `text`, or as it is for a new take. It is read in the voice, language, stability and pronunciations it was read with, and with the lines around it. The new line replaces every part of the old one (a split or trimmed line plays again whole) from where its first part starts, keeping its volume and linked clip; its captions are its new text, without earlier word corrections. Uses AI credits by the characters it reads, and answers 403 `forbidden` when the workspace has none left. An uploaded narration can't be read again (400). Returns the whole voiceover. Required: id, segmentId. Optional: text.",
+        "params_schema": {
+          "id": "string",
+          "segmentId": "string",
+          "text": "string?"
+        },
+        "positionals": [
+          "id",
+          "segmentId"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_regenerate-segment"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_remove-segment",
+        "summary": "Removes one segment. Returns the whole voiceover. Required: id, segmentId. Destructive.",
+        "params_schema": {
+          "id": "string",
+          "segmentId": "string"
+        },
+        "positionals": [
+          "id",
+          "segmentId"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_remove-segment"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_remove-segments",
+        "summary": "Removes the segments in `segmentIds`, or the whole voiceover with `all: true`, in one step. Returns the voiceover as it now is. Required: id. Optional: all, segmentIds. Destructive.",
+        "params_schema": {
+          "id": "string",
+          "all": "bool?",
+          "segmentIds": "string_csv_array?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_remove-segments"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_update",
+        "summary": "Switches the voiceover in or out of the video's transcript as a speaker, like a clip's voice: with `inTranscript: false` its words leave the transcript, captions, subtitle files and the watch page's transcript, but it still plays. Every segment switches together, and segments added later follow. Returns the whole voiceover. Required: id, inTranscript.",
+        "params_schema": {
+          "id": "string",
+          "inTranscript": "bool?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_update"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_update-segment",
+        "summary": "Moves one segment to `startMs` of the finished video. To reword an AI line, read it again with `POST /v1/videos/{id}/voiceover/segments/{segmentId}/regenerate`. Returns the whole voiceover. Required: id, segmentId. Optional: linkedClipId, startMs.",
+        "params_schema": {
+          "id": "string",
+          "segmentId": "string",
+          "linkedClipId": "string?",
+          "startMs": "float?"
+        },
+        "positionals": [
+          "id",
+          "segmentId"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_update-segment"
+        ]
+      },
+      {
+        "tool": "videos.voiceover_update-words",
+        "summary": "Corrects the captions of a voiceover segment, an uploaded narration or an AI line, as the editor's Subtitles panel does, one or more words at a time (at most 100 per request). Each edit addresses a word by its index in the segment's source transcript (`GET /v1/sources/{sourceId}/transcript`) and sets one of `text`, `hidden`, `breakAfter` or `keepWithNext`, as for a clip's transcript words. It never changes the audio, nor an AI line's text: reading the line again (`regenerate`) drops these corrections. The batch is applied atomically. Required: id, segmentId, words. Returns array of TranscriptWord.",
+        "params_schema": {
+          "id": "string",
+          "segmentId": "string",
+          "words": "array?"
+        },
+        "positionals": [
+          "id",
+          "segmentId"
+        ],
+        "argv_path": [
+          "videos",
+          "voiceover_update-words"
+        ]
+      },
+      {
         "tool": "webhooks.create-endpoint",
         "summary": "Creates a new webhook endpoint owned by the authenticated API key's user. Events are routed to the user context that emits them; playlist.video_added is delivered to the user who adds the video, who may be a playlist editor rather than its owner. Returns the endpoint ID and signing secret. Required: filterTypes, url.",
         "params_schema": {
@@ -445337,6 +445681,168 @@
         "argv_path": [
           "webhooks",
           "update-endpoint"
+        ]
+      },
+      {
+        "tool": "transcription-settings.get",
+        "summary": "The signed-in user's transcription language, their own transcription dictionary in this workspace and the workspace's, as Settings, Language shows them, and whether they can change the workspace's. Returns the TranscriptionSettings.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "transcription-settings"
+        ]
+      },
+      {
+        "tool": "transcription-settings.add-dictionary-words",
+        "summary": "Adds words to the signed-in user's transcription dictionary in this workspace, or with `scope: 'workspace'` to the workspace's, which only its Owners and Members can change (403 otherwise). Words already in it are left as they are. Applies to recordings transcribed after the change; existing transcripts stay as they are. Required: words. Optional: scope. Returns the new TranscriptionSettings.",
+        "params_schema": {
+          "scope": "string?",
+          "words": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "transcription-settings",
+          "add-dictionary-words"
+        ]
+      },
+      {
+        "tool": "transcription-settings.remove-dictionary-words",
+        "summary": "Removes words from the signed-in user's transcription dictionary in this workspace, or with `scope: 'workspace'` from the workspace's, which only its Owners and Members can change (403 otherwise), matching exact spelling and capitalization. Words not in it are ignored. Applies to recordings transcribed after the change; existing transcripts stay as they are. Required: words. Optional: scope. Returns the new TranscriptionSettings.",
+        "params_schema": {
+          "scope": "string?",
+          "words": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "transcription-settings",
+          "remove-dictionary-words"
+        ]
+      },
+      {
+        "tool": "transcription-settings.update-transcription-language",
+        "summary": "Sets the signed-in user's transcription language: `auto` or one of the language codes Settings, Language offers. Applies to recordings transcribed after the change; existing transcripts stay as they are. Required: language. Returns the updated TranscriptionSettings.",
+        "params_schema": {
+          "language": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "transcription-settings",
+          "update-transcription-language"
+        ]
+      },
+      {
+        "tool": "voices.add-pronunciations",
+        "summary": "Saves up to 50 pronunciations at a time, 500 in all; an entry for a word and language already saved replaces it. Every line read from then on, in every video of the workspace, says each word as its `say` (plain words the voice reads instead) or its `ipa`, one of which each entry has. Lines already read keep their audio until they are read again. Owners and Members only: a Viewer gets 403. Returns the entries as saved. Required: entries.",
+        "params_schema": {
+          "entries": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "voices",
+          "add-pronunciations"
+        ]
+      },
+      {
+        "tool": "voices.list-pronunciations",
+        "summary": "How the workspace's AI voiceover lines say words. Every line is read with them automatically, and its captions keep each word as written. Optional: language. Returns array of Pronunciation.",
+        "params_schema": {
+          "language": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "voices",
+          "list-pronunciations"
+        ]
+      },
+      {
+        "tool": "voices.list-saved",
+        "summary": "The voices the workspace saved for its AI voiceover lines, with their labels and stability. When a workspace has any for a line's language, read its lines in one of them. A saved voice replaces only the standard voice of its gender. A community voice its maker withdrew isn't listed. Returns array of SavedVoice.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "voices",
+          "list-saved"
+        ]
+      },
+      {
+        "tool": "voices.remove-pronunciations",
+        "summary": "Removes the entry of each word and language, up to 50 at a time. Lines read from then on use the word's most specific entry that's left for their language (for an `en-GB` line: `en-GB`, then `en`, then `*`), and say it as the voice would only when none is left; lines already read keep their audio. Owners and Members only. Returns the entries it removed. Required: entries. Destructive.",
+        "params_schema": {
+          "entries": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "voices",
+          "remove-pronunciations"
+        ]
+      },
+      {
+        "tool": "voices.search",
+        "summary": "Searches ElevenLabs' Voice Library for a voice to read AI voiceover lines in, for a particular kind of voice or a specific one rather than a language's standard female or male voice. Pass a result's `voiceId` to `POST /v1/videos/{id}/voiceover/segments`. Voices with their own rate are left out. 20 a page, the ones most people added first. Optional: search, language, accent (plus 5 more). Returns array of LibraryVoice.",
+        "params_schema": {
+          "search": "string?",
+          "language": "string?",
+          "accent": "string?",
+          "gender": "string?",
+          "age": "string?",
+          "useCase": "string?",
+          "source": "string?",
+          "page": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "voices",
+          "search"
+        ]
+      },
+      {
+        "tool": "voices.set-saved",
+        "summary": "Replaces the workspace's saved voices, up to 10; an empty list removes them all. Each voice is checked against the standard voices and ElevenLabs' Voice Library. Lines already read keep their voice. Owners and Members only: a Viewer gets 403. Required: voices. Returns array of SavedVoice.",
+        "params_schema": {
+          "voices": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "voices",
+          "set-saved"
+        ]
+      },
+      {
+        "tool": "workspace.invite-members",
+        "summary": "Emails up to 10 people an invitation to join the signed-in user's workspace with the given role, as Settings, Members does. Only workspace owners can invite (others get 403), Education plans can't add members, and every address counts against the hourly invite limit Settings uses (25 per workspace and per inviting user; a 429 carries Retry-After). Each address gets its own status: `invited`, `already_member`, `already_invited`, `invalid_email` or `failed`. Required: emails, role. Returns array of WorkspaceInviteMembersItem.",
+        "params_schema": {
+          "emails": "string_csv_array?",
+          "role": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "workspace",
+          "invite-members"
+        ]
+      },
+      {
+        "tool": "workspace.list-invoices",
+        "summary": "The signed-in user's workspace's invoices, newest first, as the billing portal under Settings, Plans & Billing shows them: number, status, amounts in the currency's smallest unit, the period its line items bill for, and links to Stripe's invoice page and PDF. Only workspace owners can list them (members and viewers get 403). Drafts are left out, so a page can hold fewer than `limit`; pass `nextCursor` as `cursor` for the next page. A workspace on its free trial may have only a $0 invoice for the trial. A cursor that is no longer valid gets 400; list again from the first page. Optional: limit, cursor. Returns array of Invoice.",
+        "params_schema": {
+          "limit": "int?",
+          "cursor": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "workspace",
+          "list-invoices"
+        ]
+      },
+      {
+        "tool": "workspace.list-members",
+        "summary": "The people in the signed-in user's workspace, as Settings, Members shows them: each member's name, email, role (`owner`, `member` or `viewer`) and when they joined, 20 per page. For a workspace owner, the first page also lists the invitations not yet accepted in `pendingInvites`; it is null on later pages and for anyone else. Optional: cursor. Returns the ListWorkspaceMembersResponse.",
+        "params_schema": {
+          "cursor": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "workspace",
+          "list-members"
         ]
       }
     ]
