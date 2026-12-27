@@ -283311,6 +283311,108 @@
     ]
   },
   {
+    "api": "meetup",
+    "description": "Search, sync, and track public Meetup.com events and groups from one Go binary \u2014 no Meetup Pro API key required, with fake-online filtering, local SQLite drift tracking, and iCalendar export.",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/social-and-messaging/meetup/cmd/meetup-pp-cli",
+    "auth_type": "none",
+    "category": "social-and-messaging",
+    "search_terms": [
+      "meetup",
+      "meetup-pp-cli",
+      "Search, sync, and track public Meetup.com events and groups from one Go binary \u2014 no Meetup Pro API key required, with fake-online filtering, local SQLite drift tracking, and iCalendar export.",
+      "Multi-query deduplicated agenda",
+      "agenda",
+      "Fetch, deduplicate, filter (including catching fake-PHYSICAL online/Zoom events), and sort upcoming events across multiple keywords and Meetup groups in one call.",
+      "Local SQLite event mirror",
+      "sync",
+      "Sync upcoming Meetup events for cities, keywords, and groups into a local SQLite database for offline search and historical tracking.",
+      "Drift / new-since-last-sync watcher",
+      "watch",
+      "Compare the latest sync against prior runs to surface newly posted and rescheduled Meetup events.",
+      "Offline local search",
+      "local",
+      "Query synced Meetup events offline from SQLite with substring and in-person filters.",
+      "iCalendar (.ics) export",
+      "ics",
+      "Export live or locally synced Meetup events to a standard RFC 5545 .ics calendar file."
+    ],
+    "endpoints": [
+      {
+        "tool": "gql-ext-event.get-event",
+        "summary": "Get full details for a Meetup event by ID. Required: id. Returns the new GqlExtEventGetEventResponse.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "gql-ext-event",
+          "get-event"
+        ]
+      },
+      {
+        "tool": "gql-ext-event-search.search-events",
+        "summary": "Search upcoming public Meetup events. Required: query. Optional: city, lat, lon (plus 3 more). Returns the new GqlExtEventSearchSearchEventsResponse.",
+        "params_schema": {
+          "query": "string?",
+          "city": "string?",
+          "lat": "float?",
+          "lon": "float?",
+          "radius": "int?",
+          "eventType": "string?",
+          "limit": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "gql-ext-event-search",
+          "search-events"
+        ]
+      },
+      {
+        "tool": "gql-ext-group-by-urlname.get-group",
+        "summary": "Get a Meetup group profile by urlname. Required: urlname. Returns the new GqlExtGroupByUrlnameGetGroupResponse.",
+        "params_schema": {
+          "urlname": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "gql-ext-group-by-urlname",
+          "get-group"
+        ]
+      },
+      {
+        "tool": "gql-ext-group-events.list-group-events",
+        "summary": "List upcoming or past events for a Meetup group. Required: urlname. Optional: status (default: ACTIVE), limit (default: 20). Returns the new GqlExtGroupEventsListGroupEventsResponse.",
+        "params_schema": {
+          "urlname": "string?",
+          "status": "string?",
+          "limit": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "gql-ext-group-events",
+          "list-group-events"
+        ]
+      },
+      {
+        "tool": "gql-ext-group-search.search-groups",
+        "summary": "Search public Meetup groups. Required: query. Optional: city, lat, lon (plus 2 more). Returns the new GqlExtGroupSearchSearchGroupsResponse.",
+        "params_schema": {
+          "query": "string?",
+          "city": "string?",
+          "lat": "float?",
+          "lon": "float?",
+          "radius": "int?",
+          "limit": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "gql-ext-group-search",
+          "search-groups"
+        ]
+      }
+    ]
+  },
+  {
     "api": "mercury",
     "description": "Inspect Mercury business banking data and build safer payment plans across accounts, transactions, recipients, cards, invoices, and treasury.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/payments/mercury/cmd/mercury-pp-cli",
@@ -495228,16 +495330,25 @@
     "search_terms": [
       "ynab",
       "ynab-pp-cli",
-      "Every YNAB feature, plus a local mirror that makes reconciliation, payee trend analysis, and a ready-made ProjectionLab export instant instead of manual.",
+      "Every YNAB endpoint, plus split-aware category spending, transaction triage, and an MCP server that works out of the box.",
+      "Category spending report",
+      "categories spending",
+      "Split-aware spending totals by category over a date range, with an optional monthly trend or payee grouping.",
       "Export balances (ProjectionLab-shaped)",
       "export balances",
-      "One-shot export of current account balances reshaped into ProjectionLab's expected schema, ready to sync into a net-worth projection tool.",
+      "One-shot export of current account balances reshaped into ProjectionLab's import schema.",
       "Reconciliation helper",
       "accounts reconcile",
-      "Diff the local cleared-transaction total against a bank statement balance and surface the transaction(s) most likely responsible for the gap.",
+      "Diff the cleared-transaction total against a bank statement balance and surface the likely culprits.",
       "Payee spend profile",
       "payees profile",
-      "Aggregated monthly spend stats, average transaction size, and typical categories for a single payee."
+      "Monthly spend, average transaction size and typical categories for one payee.",
+      "Default plan setting",
+      "plans use",
+      "Store a validated default plan so commands stop guessing with last-used when you have several plans.",
+      "Transaction triage queue",
+      "transactions triage",
+      "Unapproved and uncategorized transactions grouped by account, each with the payee's most frequent prior category."
     ],
     "endpoints": [
       {
@@ -495273,7 +495384,7 @@
       },
       {
         "tool": "accounts.get-by-id",
-        "summary": "Get a single account by id. Required: plan_id, account_id. Returns the account's name, type, on_budget/closed flags, and cleared/uncleared/available balances (both raw milliunits and currency-formatted). Use this when you already have the account id; use accounts_get to list all accounts and find the id first.",
+        "summary": "Returns a single account. Required: plan_id, account_id.",
         "params_schema": {
           "plan_id": "string",
           "account_id": "string"
@@ -495434,7 +495545,7 @@
       },
       {
         "tool": "money-movement-groups.get",
-        "summary": "List money movement groups for a plan. Required: plan_id. Returns each group's id, month, group_created_at, optional note, and performed_by_user_id, plus server_knowledge for delta sync. Each group aggregates one or more individual money movements (see money-movements_get) that share a money_movement_group_id \u2014 use this to see movements batched by the action that created them.",
+        "summary": "Returns all money movement groups. Required: plan_id.",
         "params_schema": {
           "plan_id": "string"
         },
@@ -495447,7 +495558,7 @@
       },
       {
         "tool": "money-movements.get",
-        "summary": "List money movements for a plan. Required: plan_id. A money movement is a record of funds reassigned between budget categories (not a transaction). Returns each movement's id, month, amount (milliunits and currency-formatted), from_category_id, to_category_id, optional note, moved_at timestamp, and money_movement_group_id, plus server_knowledge for delta sync.",
+        "summary": "Returns all money movements. Required: plan_id.",
         "params_schema": {
           "plan_id": "string"
         },
@@ -495580,7 +495691,7 @@
       },
       {
         "tool": "payee-locations.get",
-        "summary": "List payee locations for a plan. Required: plan_id. Returns each location's id, payee_id, latitude, longitude, and deleted flag \u2014 the geo-coordinates YNAB's mobile apps record when a transaction's payee is entered near a physical location. Use to correlate transactions with where they were made.",
+        "summary": "Returns all payee locations. Required: plan_id.",
         "params_schema": {
           "plan_id": "string"
         },
@@ -495622,6 +495733,23 @@
         ]
       },
       {
+        "tool": "payees.delete",
+        "summary": "Deletes a payee. Its transactions, scheduled transactions, rename rules and locations move to the replacement payee, or, without one, are left with no payee and its rename rules and locations are deleted. Transfer payees and the Starting Balance and balance adjustment payees cannot be deleted. Required: plan_id, payee_id. Optional: replacement_payee_id. Returns the SavePayeeResponse. Destructive.",
+        "params_schema": {
+          "plan_id": "string",
+          "payee_id": "string",
+          "replacement_payee_id": "string?"
+        },
+        "positionals": [
+          "plan_id",
+          "payee_id"
+        ],
+        "argv_path": [
+          "payees",
+          "delete"
+        ]
+      },
+      {
         "tool": "payees.get",
         "summary": "Returns all payees. Required: plan_id. Optional: last_knowledge_of_server.",
         "params_schema": {
@@ -495638,7 +495766,7 @@
       },
       {
         "tool": "payees.get-by-id",
-        "summary": "Get a single payee by id. Required: plan_id, payee_id. Returns the payee's name, transfer_account_id (set only if this is a transfer payee), and deleted flag. Use this when you already have the payee id; use payees_get to list all payees and find the id first.",
+        "summary": "Returns a single payee. Required: plan_id, payee_id.",
         "params_schema": {
           "plan_id": "string",
           "payee_id": "string"
@@ -495658,6 +495786,9 @@
         "params_schema": {
           "plan_id": "string",
           "payee_id": "string",
+          "payee-categorization": "string?",
+          "payee-default-category-id": "string?",
+          "payee-hidden": "bool?",
           "payee-name": "string?"
         },
         "positionals": [
@@ -495827,7 +495958,7 @@
       },
       {
         "tool": "settings.get-plan-by-id",
-        "summary": "Get a plan's display settings. Required: plan_id. Returns date_format and currency_format (symbol, decimal digits/separator, group separator, ISO code, example format) \u2014 the formatting rules YNAB's web and mobile apps use to render dates and amounts for this plan. Use before formatting raw amounts/dates yourself so output matches the user's plan configuration.",
+        "summary": "Returns settings for a plan. Required: plan_id.",
         "params_schema": {
           "plan_id": "string"
         },
@@ -495917,7 +496048,7 @@
       },
       {
         "tool": "transactions.import",
-        "summary": "Imports available transactions on all linked accounts for the given plan. Linked accounts allow transactions to be imported directly from a specified financial institution and this endpoint initiates that import. Sending a request to this endpoint is the equivalent of clicking 'Import' on each account in the web application or tapping the 'New Transactions' banner in the mobile applications. The response for this endpoint contains the transaction ids that have been imported. Required: plan_id. Returns the new TransactionsImportResponse.",
+        "summary": "DEPRECATED: This endpoint is no longer needed because YNAB now automatically imports transactions on linked accounts. Requests are still accepted for backwards compatibility but no import is performed and the response will always contain an empty list of transaction ids. Required: plan_id. Returns the new TransactionsImportResponse.",
         "params_schema": {
           "plan_id": "string"
         },
@@ -495973,7 +496104,7 @@
       },
       {
         "tool": "user.get",
-        "summary": "Get the authenticated user's id. No parameters. Returns a single uuid identifying the YNAB account the configured token belongs to. Use to confirm which user/token is active, e.g. before an operation whose scope depends on the caller's identity.",
+        "summary": "Returns authenticated user information.",
         "params_schema": {},
         "positionals": [],
         "argv_path": [
