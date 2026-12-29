@@ -283154,6 +283154,4432 @@
     ]
   },
   {
+    "api": "mealie",
+    "description": "Manage a Mealie library from a terminal or an agent: recipes, meal plans, shopping lists and administration",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/food-and-dining/mealie/cmd/mealie-pp-cli",
+    "auth_type": "bearer_token",
+    "category": "food-and-dining",
+    "search_terms": [
+      "mealie",
+      "mealie-pp-cli",
+      "Manage a Mealie library from a terminal or an agent: recipes, meal plans, shopping lists and administration",
+      "Import and tidy",
+      "recipes ingest",
+      "Import a recipe from a URL once, with ingredients parsed and tags applied.",
+      "Tonight card",
+      "tonight",
+      "See what is planned today with ingredients and steps in one view.",
+      "Duplicate finder",
+      "dupes",
+      "Find foods, units, tags, categories, kitchen tools and recipes that look like duplicates.",
+      "Recipe scaling",
+      "scale",
+      "Scale a recipe to any number of servings; use --factor when it records none. Lines without quantities stay unchanged.",
+      "Cooked it",
+      "made",
+      "Record that a recipe was cooked, by name, with an optional note.",
+      "Rediscover",
+      "Surface good recipes you have not planned or cooked lately.",
+      "Unparsed queue",
+      "unparsed",
+      "List recipes whose ingredients are not linked to foods yet.",
+      "Backup and fetch",
+      "backup",
+      "Create a server backup, download it and prune old local copies. Requires an admin token."
+    ],
+    "endpoints": [
+      {
+        "tool": "admin.ai_create-provider",
+        "summary": "Add an AI provider to a group. Required: group_id, model, name. Optional: apiKey, baseUrl, requestHeaders (default: map[]) (plus 2 more). Returns the new AiproviderOut.",
+        "params_schema": {
+          "group_id": "string",
+          "apiKey": "string?",
+          "baseUrl": "string?",
+          "model": "string?",
+          "name": "string?",
+          "requestHeaders": "object?",
+          "requestParams": "object?",
+          "timeout": "int?"
+        },
+        "positionals": [
+          "group_id"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_create-provider"
+        ]
+      },
+      {
+        "tool": "admin.ai_delete-provider",
+        "summary": "Delete a group's AI provider. Required: group_id, provider_id. Returns the AiproviderOut. Destructive.",
+        "params_schema": {
+          "group_id": "string",
+          "provider_id": "string"
+        },
+        "positionals": [
+          "group_id",
+          "provider_id"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_delete-provider"
+        ]
+      },
+      {
+        "tool": "admin.ai_get-provider",
+        "summary": "Get a group's AI provider. Required: group_id, provider_id. Returns the AiproviderOut.",
+        "params_schema": {
+          "group_id": "string",
+          "provider_id": "string"
+        },
+        "positionals": [
+          "group_id",
+          "provider_id"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_get-provider"
+        ]
+      },
+      {
+        "tool": "admin.ai_prompts",
+        "summary": "List a group's AI prompts. Required: group_id. Returns the AipromptsOut.",
+        "params_schema": {
+          "group_id": "string"
+        },
+        "positionals": [
+          "group_id"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_prompts"
+        ]
+      },
+      {
+        "tool": "admin.ai_reset-prompt",
+        "summary": "Reset a prompt to the default. Required: group_id, prompt_name. Returns the AipromptsOut. Destructive.",
+        "params_schema": {
+          "group_id": "string",
+          "prompt_name": "string"
+        },
+        "positionals": [
+          "group_id",
+          "prompt_name"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_reset-prompt"
+        ]
+      },
+      {
+        "tool": "admin.ai_update-prompt",
+        "summary": "Append to or override a prompt. The group-wide instructions (`global`) can only be appended. Required: group_id, prompt_name, content, mode. Returns the updated AipromptsOut.",
+        "params_schema": {
+          "group_id": "string",
+          "prompt_name": "string",
+          "content": "string?",
+          "mode": "string?"
+        },
+        "positionals": [
+          "group_id",
+          "prompt_name"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_update-prompt"
+        ]
+      },
+      {
+        "tool": "admin.ai_update-provider",
+        "summary": "Update a group's AI provider. Required: group_id, provider_id, model, name. Optional: apiKey, baseUrl, requestHeaders (default: map[]) (plus 2 more). Returns the updated AiproviderOut.",
+        "params_schema": {
+          "group_id": "string",
+          "provider_id": "string",
+          "apiKey": "string?",
+          "baseUrl": "string?",
+          "model": "string?",
+          "name": "string?",
+          "requestHeaders": "object?",
+          "requestParams": "object?",
+          "timeout": "int?"
+        },
+        "positionals": [
+          "group_id",
+          "provider_id"
+        ],
+        "argv_path": [
+          "admin",
+          "ai_update-provider"
+        ]
+      },
+      {
+        "tool": "admin.backups_create",
+        "summary": "Create a backup. Returns the new SuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "backups_create"
+        ]
+      },
+      {
+        "tool": "admin.backups_delete",
+        "summary": "Delete a backup. Required: file_name. Returns the SuccessResponse. Destructive.",
+        "params_schema": {
+          "file_name": "string"
+        },
+        "positionals": [
+          "file_name"
+        ],
+        "argv_path": [
+          "admin",
+          "backups_delete"
+        ]
+      },
+      {
+        "tool": "admin.backups_get",
+        "summary": "Returns a token to download a file. Required: file_name.",
+        "params_schema": {
+          "file_name": "string"
+        },
+        "positionals": [
+          "file_name"
+        ],
+        "argv_path": [
+          "admin",
+          "backups_get"
+        ]
+      },
+      {
+        "tool": "admin.backups_list",
+        "summary": "List backups. Returns the AllBackups.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "backups_list"
+        ]
+      },
+      {
+        "tool": "admin.backups_restore",
+        "summary": "Restore the server from a backup. Required: file_name. Returns the new SuccessResponse.",
+        "params_schema": {
+          "file_name": "string"
+        },
+        "positionals": [
+          "file_name"
+        ],
+        "argv_path": [
+          "admin",
+          "backups_restore"
+        ]
+      },
+      {
+        "tool": "admin.backups_upload",
+        "summary": "Upload a .zip File to later be imported into Mealie. Required: archive. Returns the new SuccessResponse.",
+        "params_schema": {
+          "archive": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "backups_upload"
+        ]
+      },
+      {
+        "tool": "admin.groups_create",
+        "summary": "Create a group (admin). Required: name. Returns the new GroupOut.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "groups_create"
+        ]
+      },
+      {
+        "tool": "admin.groups_delete",
+        "summary": "Delete a group (admin). Required: item_id. Returns the GroupOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "groups_delete"
+        ]
+      },
+      {
+        "tool": "admin.groups_get",
+        "summary": "Get a group (admin). Required: item_id. Returns the GroupOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "groups_get"
+        ]
+      },
+      {
+        "tool": "admin.groups_list",
+        "summary": "List groups (admin). Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of GroupOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "groups_list"
+        ]
+      },
+      {
+        "tool": "admin.groups_update",
+        "summary": "Update a group (admin). Required: item_id, id, name. Optional: aiProviderSettings, preferences. Returns the updated GroupOut.",
+        "params_schema": {
+          "item_id": "string",
+          "aiProviderSettings": "string?",
+          "id": "string?",
+          "name": "string?",
+          "preferences": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "groups_update"
+        ]
+      },
+      {
+        "tool": "admin.households_create",
+        "summary": "Create a household (admin). Required: name. Optional: groupId. Returns the new HouseholdOut.",
+        "params_schema": {
+          "groupId": "string?",
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "households_create"
+        ]
+      },
+      {
+        "tool": "admin.households_delete",
+        "summary": "Delete a household (admin). Required: item_id. Returns the HouseholdOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "households_delete"
+        ]
+      },
+      {
+        "tool": "admin.households_get",
+        "summary": "Get a household (admin). Required: item_id. Returns the HouseholdOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "households_get"
+        ]
+      },
+      {
+        "tool": "admin.households_list",
+        "summary": "List households (admin). Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of HouseholdOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "households_list"
+        ]
+      },
+      {
+        "tool": "admin.households_update",
+        "summary": "Update a household (admin). Required: item_id, groupId, id, name. Optional: preferences. Returns the updated HouseholdOut.",
+        "params_schema": {
+          "item_id": "string",
+          "groupId": "string?",
+          "id": "string?",
+          "name": "string?",
+          "preferences": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "households_update"
+        ]
+      },
+      {
+        "tool": "admin.maintenance_clean-images",
+        "summary": "Purges all the images from the filesystem that aren't .webp. Returns the new SuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "maintenance_clean-images"
+        ]
+      },
+      {
+        "tool": "admin.maintenance_clean-recipe-folders",
+        "summary": "Deletes all the recipe folders that don't have names that are valid UUIDs. Returns the new SuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "maintenance_clean-recipe-folders"
+        ]
+      },
+      {
+        "tool": "admin.maintenance_clean-temp",
+        "summary": "Delete temporary files. Returns the new SuccessResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "maintenance_clean-temp"
+        ]
+      },
+      {
+        "tool": "admin.maintenance_storage",
+        "summary": "Show storage details. Returns the MaintenanceStorageDetails.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "maintenance_storage"
+        ]
+      },
+      {
+        "tool": "admin.maintenance_summary",
+        "summary": "Get the maintenance summary. Returns the MaintenanceSummary.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "maintenance_summary"
+        ]
+      },
+      {
+        "tool": "admin.system_about",
+        "summary": "Get general application information. Returns the AdminAboutInfo.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "system_about"
+        ]
+      },
+      {
+        "tool": "admin.system_check",
+        "summary": "Check server configuration. Returns the CheckAppConfig.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "system_check"
+        ]
+      },
+      {
+        "tool": "admin.system_debug-ai",
+        "summary": "Debug an AI provider. Required: provider_id. Optional: image. Returns the new DebugResponse.",
+        "params_schema": {
+          "provider_id": "string",
+          "image": "string?"
+        },
+        "positionals": [
+          "provider_id"
+        ],
+        "argv_path": [
+          "admin",
+          "system_debug-ai"
+        ]
+      },
+      {
+        "tool": "admin.system_email-check",
+        "summary": "Get general application information. Returns the EmailReady.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "system_email-check"
+        ]
+      },
+      {
+        "tool": "admin.system_email-test",
+        "summary": "Send a test email. Required: email. Returns the new EmailSuccess.",
+        "params_schema": {
+          "email": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "system_email-test"
+        ]
+      },
+      {
+        "tool": "admin.system_statistics",
+        "summary": "Show server statistics. Returns the AppStatistics.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "system_statistics"
+        ]
+      },
+      {
+        "tool": "admin.users_create",
+        "summary": "Create an user (admin). Required: email, fullName, password, username. Optional: admin (default: false), advanced (default: false), authMethod (default: Mealie) (plus 9 more). Returns the new UserOutOutput.",
+        "params_schema": {
+          "admin": "bool?",
+          "advanced": "bool?",
+          "authMethod": "string?",
+          "canInvite": "bool?",
+          "canManage": "bool?",
+          "canManageHousehold": "bool?",
+          "canOrganize": "bool?",
+          "email": "string?",
+          "fullName": "string?",
+          "group": "string?",
+          "household": "string?",
+          "id": "string?",
+          "lastReadAnnouncement": "string?",
+          "password": "string?",
+          "showAnnouncements": "bool?",
+          "username": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "users_create"
+        ]
+      },
+      {
+        "tool": "admin.users_delete",
+        "summary": "Delete an user (admin). Required: item_id. Returns the UserOutOutput. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "users_delete"
+        ]
+      },
+      {
+        "tool": "admin.users_get",
+        "summary": "Get an user (admin). Required: item_id. Returns the UserOutOutput.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "users_get"
+        ]
+      },
+      {
+        "tool": "admin.users_list",
+        "summary": "List users (admin). Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of UserOutOutput.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "users_list"
+        ]
+      },
+      {
+        "tool": "admin.users_reset-token",
+        "summary": "Generates a reset token and returns it. This is an authenticated endpoint. Required: email.",
+        "params_schema": {
+          "email": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "users_reset-token"
+        ]
+      },
+      {
+        "tool": "admin.users_unlock",
+        "summary": "Unlock locked users. Optional: force (default: false). Returns the new UnlockResults.",
+        "params_schema": {
+          "force": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "admin",
+          "users_unlock"
+        ]
+      },
+      {
+        "tool": "admin.users_update",
+        "summary": "Update an user (admin). Required: item_id, cacheKey, email, group, groupId, groupSlug, household, householdId, householdSlug, id. Optional: admin (default: false), advanced (default: false), authMethod (default: Mealie) (plus 9 more). Returns the updated UserOutOutput.",
+        "params_schema": {
+          "item_id": "string",
+          "admin": "bool?",
+          "advanced": "bool?",
+          "authMethod": "string?",
+          "cacheKey": "string?",
+          "canInvite": "bool?",
+          "canManage": "bool?",
+          "canManageHousehold": "bool?",
+          "canOrganize": "bool?",
+          "email": "string?",
+          "fullName": "string?",
+          "group": "string?",
+          "groupId": "string?",
+          "groupSlug": "string?",
+          "household": "string?",
+          "householdId": "string?",
+          "householdSlug": "string?",
+          "id": "string?",
+          "lastReadAnnouncement": "string?",
+          "showAnnouncements": "bool?",
+          "tokens": "string?",
+          "username": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "admin",
+          "users_update"
+        ]
+      },
+      {
+        "tool": "ai.prompts_list",
+        "summary": "List AI prompts. Returns the AipromptsOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "ai",
+          "prompts_list"
+        ]
+      },
+      {
+        "tool": "ai.prompts_reset",
+        "summary": "Reset an AI prompt to its default. Required: prompt_name. Returns the AipromptsOut. Destructive.",
+        "params_schema": {
+          "prompt_name": "string"
+        },
+        "positionals": [
+          "prompt_name"
+        ],
+        "argv_path": [
+          "ai",
+          "prompts_reset"
+        ]
+      },
+      {
+        "tool": "ai.prompts_update",
+        "summary": "Append to or override a prompt. The group-wide instructions (`global`) can only be appended. Required: prompt_name, content, mode. Returns the updated AipromptsOut.",
+        "params_schema": {
+          "prompt_name": "string",
+          "content": "string?",
+          "mode": "string?"
+        },
+        "positionals": [
+          "prompt_name"
+        ],
+        "argv_path": [
+          "ai",
+          "prompts_update"
+        ]
+      },
+      {
+        "tool": "ai.providers_create",
+        "summary": "Add an AI provider. Required: model, name. Optional: apiKey, baseUrl, requestHeaders (default: map[]) (plus 2 more). Returns the new AiproviderOut.",
+        "params_schema": {
+          "apiKey": "string?",
+          "baseUrl": "string?",
+          "model": "string?",
+          "name": "string?",
+          "requestHeaders": "object?",
+          "requestParams": "object?",
+          "timeout": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ai",
+          "providers_create"
+        ]
+      },
+      {
+        "tool": "ai.providers_delete",
+        "summary": "Delete an AI provider. Required: provider_id. Returns the AiproviderOut. Destructive.",
+        "params_schema": {
+          "provider_id": "string"
+        },
+        "positionals": [
+          "provider_id"
+        ],
+        "argv_path": [
+          "ai",
+          "providers_delete"
+        ]
+      },
+      {
+        "tool": "ai.providers_get",
+        "summary": "Get an AI provider. Required: provider_id. Returns the AiproviderOut.",
+        "params_schema": {
+          "provider_id": "string"
+        },
+        "positionals": [
+          "provider_id"
+        ],
+        "argv_path": [
+          "ai",
+          "providers_get"
+        ]
+      },
+      {
+        "tool": "ai.providers_set-settings",
+        "summary": "Update AI provider settings. Required: audioProviderId, defaultProviderId, imageProviderId. Optional: enrichNonAiImports (default: false). Returns the updated AiproviderSettingsOut.",
+        "params_schema": {
+          "audioProviderId": "string?",
+          "defaultProviderId": "string?",
+          "enrichNonAiImports": "bool?",
+          "imageProviderId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ai",
+          "providers_set-settings"
+        ]
+      },
+      {
+        "tool": "ai.providers_settings",
+        "summary": "Show AI provider settings. Returns the AiproviderSettingsOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "ai",
+          "providers_settings"
+        ]
+      },
+      {
+        "tool": "ai.providers_test",
+        "summary": "Test connectivity for a provider configuration before it has been saved. Required: model, name. Optional: apiKey, baseUrl, requestHeaders (default: map[]) (plus 2 more). Returns the new AiproviderTestResult.",
+        "params_schema": {
+          "apiKey": "string?",
+          "baseUrl": "string?",
+          "model": "string?",
+          "name": "string?",
+          "requestHeaders": "object?",
+          "requestParams": "object?",
+          "timeout": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "ai",
+          "providers_test"
+        ]
+      },
+      {
+        "tool": "ai.providers_test-saved",
+        "summary": "Test connectivity for an already-saved provider. Accepts optional unsaved edits to test against instead of what's in the database - e.g. while editing a provider, the caller may have changed the model/base_url but left the API key blank (meaning 'keep the existing one'), so a plain 'unsaved' test can't be used since it has no way to supply that key. The saved key and header/param values are only used while the base URL is unchanged; otherwise the caller must supply new ones. Required: provider_id. Returns the new AiproviderTestResult.",
+        "params_schema": {
+          "provider_id": "string"
+        },
+        "positionals": [
+          "provider_id"
+        ],
+        "argv_path": [
+          "ai",
+          "providers_test-saved"
+        ]
+      },
+      {
+        "tool": "ai.providers_update",
+        "summary": "Update an AI provider. Required: provider_id, model, name. Optional: apiKey, baseUrl, requestHeaders (default: map[]) (plus 2 more). Returns the updated AiproviderOut.",
+        "params_schema": {
+          "provider_id": "string",
+          "apiKey": "string?",
+          "baseUrl": "string?",
+          "model": "string?",
+          "name": "string?",
+          "requestHeaders": "object?",
+          "requestParams": "object?",
+          "timeout": "int?"
+        },
+        "positionals": [
+          "provider_id"
+        ],
+        "argv_path": [
+          "ai",
+          "providers_update"
+        ]
+      },
+      {
+        "tool": "api.tokens_tokens-create",
+        "summary": "Create api_token in the Database. Required: name. Optional: integrationId (default: generic). Returns the new LongLiveTokenCreateResponse.",
+        "params_schema": {
+          "integrationId": "string?",
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "api",
+          "tokens_tokens-create"
+        ]
+      },
+      {
+        "tool": "api.tokens_tokens-delete",
+        "summary": "Delete api_token from the Database. Required: token_id. Returns the DeleteTokenResponse. Destructive.",
+        "params_schema": {
+          "token_id": "string"
+        },
+        "positionals": [
+          "token_id"
+        ],
+        "argv_path": [
+          "api",
+          "tokens_tokens-delete"
+        ]
+      },
+      {
+        "tool": "app.get",
+        "summary": "Get general application information. Returns the AppInfo. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "app"
+        ]
+      },
+      {
+        "tool": "app.logo",
+        "summary": "Get's the custom branding logo, if configured. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "app",
+          "logo"
+        ]
+      },
+      {
+        "tool": "app.startup-info",
+        "summary": "returns helpful startup information. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "app",
+          "startup-info"
+        ]
+      },
+      {
+        "tool": "app.theme",
+        "summary": "Get's the current theme settings. Returns the AppTheme. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "app",
+          "theme"
+        ]
+      },
+      {
+        "tool": "categories.create",
+        "summary": "Creates a Category in the database. Required: name. Returns the new CategoryOut.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "categories"
+        ]
+      },
+      {
+        "tool": "categories.by-slug",
+        "summary": "Returns a category object with the associated recieps relating to the category. Required: category_slug.",
+        "params_schema": {
+          "category_slug": "string"
+        },
+        "positionals": [
+          "category_slug"
+        ],
+        "argv_path": [
+          "categories",
+          "by-slug"
+        ]
+      },
+      {
+        "tool": "categories.delete",
+        "summary": "Removes a recipe category from the database. Deleting a category does not impact a recipe. The category will be removed from any recipes that contain it. Required: item_id. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "categories",
+          "delete"
+        ]
+      },
+      {
+        "tool": "categories.empty",
+        "summary": "Returns a list of categories that do not contain any recipes.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "categories",
+          "empty"
+        ]
+      },
+      {
+        "tool": "categories.get",
+        "summary": "Get a category. Required: item_id. Returns the CategoryOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "categories",
+          "get"
+        ]
+      },
+      {
+        "tool": "categories.list",
+        "summary": "Returns a list of available categories in the database. Optional: search, orderBy, orderByNullPosition (plus 5 more).",
+        "params_schema": {
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "categories",
+          "list"
+        ]
+      },
+      {
+        "tool": "categories.merge",
+        "summary": "Merges the from_id category into the to_id category, then deletes from_id. Required: fromId, toId. Returns the new CategoryOut.",
+        "params_schema": {
+          "fromId": "string?",
+          "toId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "categories",
+          "merge"
+        ]
+      },
+      {
+        "tool": "categories.update",
+        "summary": "Updates an existing Category in the database. Required: item_id, name. Returns the updated CategoryOut.",
+        "params_schema": {
+          "item_id": "string",
+          "name": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "categories",
+          "update"
+        ]
+      },
+      {
+        "tool": "comments.create",
+        "summary": "Create a comment. Required: recipeId, text. Returns the new RecipeCommentOutOutput.",
+        "params_schema": {
+          "recipeId": "string?",
+          "text": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "comments"
+        ]
+      },
+      {
+        "tool": "comments.delete",
+        "summary": "Delete a comment. Required: item_id. Returns the SuccessResponse. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "comments",
+          "delete"
+        ]
+      },
+      {
+        "tool": "comments.get",
+        "summary": "Get a comment. Required: item_id. Returns the RecipeCommentOutOutput.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "comments",
+          "get"
+        ]
+      },
+      {
+        "tool": "comments.list",
+        "summary": "List comments. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of RecipeCommentOutOutput.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "comments",
+          "list"
+        ]
+      },
+      {
+        "tool": "comments.update",
+        "summary": "Update a comment. Required: item_id, id, text. Returns the updated RecipeCommentOutOutput.",
+        "params_schema": {
+          "item_id": "string",
+          "id": "string?",
+          "text": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "comments",
+          "update"
+        ]
+      },
+      {
+        "tool": "cookbooks.create",
+        "summary": "Create a cookbook. Required: name. Optional: description, position (default: 1), public (default: false) (plus 2 more). Returns the new CookBookOut.",
+        "params_schema": {
+          "description": "string?",
+          "name": "string?",
+          "position": "int?",
+          "public": "bool?",
+          "queryFilterString": "string?",
+          "slug": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "cookbooks"
+        ]
+      },
+      {
+        "tool": "cookbooks.delete",
+        "summary": "Delete a cookbook. Required: item_id. Returns the CookBookOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "cookbooks",
+          "delete"
+        ]
+      },
+      {
+        "tool": "cookbooks.get",
+        "summary": "Get a cookbook. Required: item_id. Returns the CookBookOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "cookbooks",
+          "get"
+        ]
+      },
+      {
+        "tool": "cookbooks.list",
+        "summary": "List cookbooks. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of CookBookOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "cookbooks",
+          "list"
+        ]
+      },
+      {
+        "tool": "cookbooks.pdf",
+        "summary": "Download a cookbook as PDF. Required: item_id. Optional: include_images (default: true).",
+        "params_schema": {
+          "item_id": "string",
+          "include_images": "bool?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "cookbooks",
+          "pdf"
+        ]
+      },
+      {
+        "tool": "cookbooks.update",
+        "summary": "Update a cookbook. Required: item_id, name. Optional: description, position (default: 1), public (default: false) (plus 2 more). Returns the updated CookBookOut.",
+        "params_schema": {
+          "item_id": "string",
+          "description": "string?",
+          "name": "string?",
+          "position": "int?",
+          "public": "bool?",
+          "queryFilterString": "string?",
+          "slug": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "cookbooks",
+          "update"
+        ]
+      },
+      {
+        "tool": "cookbooks.update-many",
+        "summary": "Update several cookbooks. Returns array of CookBookOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "cookbooks",
+          "update-many"
+        ]
+      },
+      {
+        "tool": "explore.categories",
+        "summary": "List a public group's categories. Required: group_slug. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of CategoryOut. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "categories"
+        ]
+      },
+      {
+        "tool": "explore.category",
+        "summary": "Get a public category. Required: item_id, group_slug. Returns the CategoryOut. (public)",
+        "params_schema": {
+          "item_id": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "item_id",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "category"
+        ]
+      },
+      {
+        "tool": "explore.cookbook",
+        "summary": "Get a public cookbook. Required: item_id, group_slug. Returns the CookBookOut. (public)",
+        "params_schema": {
+          "item_id": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "item_id",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "cookbook"
+        ]
+      },
+      {
+        "tool": "explore.cookbooks",
+        "summary": "List a public group's cookbooks. Required: group_slug. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of CookBookOut. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "cookbooks"
+        ]
+      },
+      {
+        "tool": "explore.food",
+        "summary": "Get a public food. Required: item_id, group_slug. Returns the IngredientFoodOutOutput. (public)",
+        "params_schema": {
+          "item_id": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "item_id",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "food"
+        ]
+      },
+      {
+        "tool": "explore.foods",
+        "summary": "List a public group's foods. Required: group_slug. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of IngredientFoodOutOutput. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "foods"
+        ]
+      },
+      {
+        "tool": "explore.household",
+        "summary": "Get a public household. Required: household_slug, group_slug. Returns the HouseholdSummary. (public)",
+        "params_schema": {
+          "household_slug": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "household_slug",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "household"
+        ]
+      },
+      {
+        "tool": "explore.households",
+        "summary": "List a public group's households. Required: group_slug. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of HouseholdSummary. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "households"
+        ]
+      },
+      {
+        "tool": "explore.label",
+        "summary": "Get a public label. Required: item_id, group_slug. Returns the MultiPurposeLabelOut. (public)",
+        "params_schema": {
+          "item_id": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "item_id",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "label"
+        ]
+      },
+      {
+        "tool": "explore.labels",
+        "summary": "List a public group's labels. Required: group_slug. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of MultiPurposeLabelSummaryOutput. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "labels"
+        ]
+      },
+      {
+        "tool": "explore.recipe",
+        "summary": "Get a public recipe. Required: recipe_slug, group_slug. Returns the RecipeOut. (public)",
+        "params_schema": {
+          "recipe_slug": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "recipe_slug",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "recipe"
+        ]
+      },
+      {
+        "tool": "explore.recipes",
+        "summary": "List a public group's recipes. Required: group_slug. Optional: categories, tags, tools (plus 15 more). Returns array of RecipeSummary. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "categories": "string?",
+          "tags": "string?",
+          "tools": "string?",
+          "foods": "string?",
+          "households": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?",
+          "cookbook": "string?",
+          "requireAllCategories": "bool?",
+          "requireAllTags": "bool?",
+          "requireAllTools": "bool?",
+          "requireAllFoods": "bool?",
+          "search": "string?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "recipes"
+        ]
+      },
+      {
+        "tool": "explore.suggest",
+        "summary": "Suggest public recipes. Required: group_slug. Optional: foods, tools, orderBy (plus 10 more). Returns array of RecipeSuggestionResponseItem. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "foods": "string?",
+          "tools": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "limit": "int?",
+          "maxMissingFoods": "int?",
+          "maxMissingTools": "int?",
+          "includeFoodsOnHand": "bool?",
+          "includeToolsOnHand": "bool?",
+          "includeSubstitutions": "bool?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "suggest"
+        ]
+      },
+      {
+        "tool": "explore.tag",
+        "summary": "Get a public tag. Required: item_id, group_slug. Returns the TagOut. (public)",
+        "params_schema": {
+          "item_id": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "item_id",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "tag"
+        ]
+      },
+      {
+        "tool": "explore.tags",
+        "summary": "List a public group's tags. Required: group_slug. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of TagOut. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "tags"
+        ]
+      },
+      {
+        "tool": "explore.tool",
+        "summary": "Get a public kitchen tool. Required: item_id, group_slug. Returns the ToolOut. (public)",
+        "params_schema": {
+          "item_id": "string",
+          "group_slug": "string"
+        },
+        "positionals": [
+          "item_id",
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "tool"
+        ]
+      },
+      {
+        "tool": "explore.tools",
+        "summary": "List a public group's kitchen tools. Required: group_slug. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of ToolOut. (public)",
+        "params_schema": {
+          "group_slug": "string",
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [
+          "group_slug"
+        ],
+        "argv_path": [
+          "explore",
+          "tools"
+        ]
+      },
+      {
+        "tool": "foods.create",
+        "summary": "Create a food. Required: name. Optional: aliases (default: []), description, extras (default: map[]) (plus 5 more). Returns the new IngredientFoodOutOutput.",
+        "params_schema": {
+          "aliases": "array?",
+          "description": "string?",
+          "extras": "string?",
+          "householdsWithIngredientFood": "string_csv_array?",
+          "id": "string?",
+          "labelId": "string?",
+          "name": "string?",
+          "pluralName": "string?",
+          "substitutions": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "foods"
+        ]
+      },
+      {
+        "tool": "foods.delete",
+        "summary": "Delete a food. Required: item_id. Returns the IngredientFoodOutOutput. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "foods",
+          "delete"
+        ]
+      },
+      {
+        "tool": "foods.empty",
+        "summary": "Returns a list of foods that are not used by any recipe.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "foods",
+          "empty"
+        ]
+      },
+      {
+        "tool": "foods.get",
+        "summary": "Get a food. Required: item_id. Returns the IngredientFoodOutOutput.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "foods",
+          "get"
+        ]
+      },
+      {
+        "tool": "foods.list",
+        "summary": "List foods. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of IngredientFoodOutOutput.",
+        "params_schema": {
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "foods",
+          "list"
+        ]
+      },
+      {
+        "tool": "foods.merge",
+        "summary": "Merge one food into another. Required: fromFood, toFood. Returns the updated SuccessResponse.",
+        "params_schema": {
+          "fromFood": "string?",
+          "toFood": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "foods",
+          "merge"
+        ]
+      },
+      {
+        "tool": "foods.update",
+        "summary": "Update a food. Required: item_id, name. Optional: aliases (default: []), description, extras (default: map[]) (plus 5 more). Returns the updated IngredientFoodOutOutput.",
+        "params_schema": {
+          "item_id": "string",
+          "aliases": "array?",
+          "description": "string?",
+          "extras": "string?",
+          "householdsWithIngredientFood": "string_csv_array?",
+          "id": "string?",
+          "labelId": "string?",
+          "name": "string?",
+          "pluralName": "string?",
+          "substitutions": "array?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "foods",
+          "update"
+        ]
+      },
+      {
+        "tool": "groups.household",
+        "summary": "Get a household in your group. Required: household_slug. Returns the HouseholdSummary.",
+        "params_schema": {
+          "household_slug": "string"
+        },
+        "positionals": [
+          "household_slug"
+        ],
+        "argv_path": [
+          "groups",
+          "household"
+        ]
+      },
+      {
+        "tool": "groups.households",
+        "summary": "List households in your group. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of HouseholdSummary.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "households"
+        ]
+      },
+      {
+        "tool": "groups.member",
+        "summary": "Returns a single user belonging to the current group. Required: username_or_id.",
+        "params_schema": {
+          "username_or_id": "string"
+        },
+        "positionals": [
+          "username_or_id"
+        ],
+        "argv_path": [
+          "groups",
+          "member"
+        ]
+      },
+      {
+        "tool": "groups.members",
+        "summary": "Returns all users belonging to the current group. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more).",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "members"
+        ]
+      },
+      {
+        "tool": "groups.mine",
+        "summary": "Returns the Group Data for the Current User.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "mine"
+        ]
+      },
+      {
+        "tool": "groups.preferences",
+        "summary": "Show group preferences. Returns the GroupPreferencesOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "preferences"
+        ]
+      },
+      {
+        "tool": "groups.seed-foods",
+        "summary": "Seed the standard food list. Required: locale. Returns the new SuccessResponse.",
+        "params_schema": {
+          "locale": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "seed-foods"
+        ]
+      },
+      {
+        "tool": "groups.seed-units",
+        "summary": "Seed the standard unit list. Required: locale. Returns the new SuccessResponse.",
+        "params_schema": {
+          "locale": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "seed-units"
+        ]
+      },
+      {
+        "tool": "groups.set-preferences",
+        "summary": "Update group preferences. Optional: privateGroup (default: true), showAnnouncements (default: true). Returns the updated GroupPreferencesOut.",
+        "params_schema": {
+          "privateGroup": "bool?",
+          "showAnnouncements": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "set-preferences"
+        ]
+      },
+      {
+        "tool": "groups.storage",
+        "summary": "Show group storage use. Returns the GroupStorage.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "storage"
+        ]
+      },
+      {
+        "tool": "households.members",
+        "summary": "Returns all users belonging to the current household. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more).",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "households",
+          "members"
+        ]
+      },
+      {
+        "tool": "households.mine",
+        "summary": "Returns the Household Data for the Current User.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "households",
+          "mine"
+        ]
+      },
+      {
+        "tool": "households.preferences",
+        "summary": "Show household preferences. Returns the HouseholdPreferencesOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "households",
+          "preferences"
+        ]
+      },
+      {
+        "tool": "households.recipe",
+        "summary": "Returns recipe data for the current household. Required: recipe_slug.",
+        "params_schema": {
+          "recipe_slug": "string"
+        },
+        "positionals": [
+          "recipe_slug"
+        ],
+        "argv_path": [
+          "households",
+          "recipe"
+        ]
+      },
+      {
+        "tool": "households.set-permissions",
+        "summary": "Set a member's permissions. Required: userId. Optional: canInvite (default: false), canManage (default: false), canManageHousehold (default: false) (plus 1 more). Returns the updated UserOutOutput.",
+        "params_schema": {
+          "canInvite": "bool?",
+          "canManage": "bool?",
+          "canManageHousehold": "bool?",
+          "canOrganize": "bool?",
+          "userId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "households",
+          "set-permissions"
+        ]
+      },
+      {
+        "tool": "households.set-preferences",
+        "summary": "Update household preferences. Optional: firstDayOfWeek (default: 0), lockRecipeEditsFromOtherHouseholds (default: true), privateHousehold (default: true) (plus 6 more). Returns the updated HouseholdPreferencesOut.",
+        "params_schema": {
+          "firstDayOfWeek": "int?",
+          "lockRecipeEditsFromOtherHouseholds": "bool?",
+          "privateHousehold": "bool?",
+          "recipeDisableComments": "bool?",
+          "recipeLandscapeView": "bool?",
+          "recipePublic": "bool?",
+          "recipeShowAssets": "bool?",
+          "recipeShowNutrition": "bool?",
+          "showAnnouncements": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "households",
+          "set-preferences"
+        ]
+      },
+      {
+        "tool": "households.statistics",
+        "summary": "Show household statistics. Returns the HouseholdStatistics.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "households",
+          "statistics"
+        ]
+      },
+      {
+        "tool": "invitations.create",
+        "summary": "Create a household invitation. Required: uses. Optional: groupId, householdId. Returns the new InviteTokenOut.",
+        "params_schema": {
+          "groupId": "string?",
+          "householdId": "string?",
+          "uses": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "invitations"
+        ]
+      },
+      {
+        "tool": "invitations.email",
+        "summary": "Email a household invitation. Required: email, token. Returns the new EmailInvitationResponse.",
+        "params_schema": {
+          "email": "string?",
+          "token": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "invitations",
+          "email"
+        ]
+      },
+      {
+        "tool": "invitations.list",
+        "summary": "List household invitations. Returns array of InviteTokenOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "invitations",
+          "list"
+        ]
+      },
+      {
+        "tool": "labels.create",
+        "summary": "Create a label. Required: name. Optional: color (default: #959595). Returns the new MultiPurposeLabelOut.",
+        "params_schema": {
+          "color": "string?",
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "labels"
+        ]
+      },
+      {
+        "tool": "labels.delete",
+        "summary": "Delete a label. Required: item_id. Returns the MultiPurposeLabelOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "labels",
+          "delete"
+        ]
+      },
+      {
+        "tool": "labels.empty",
+        "summary": "Returns a list of labels that are not used by any food or shopping list item.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "labels",
+          "empty"
+        ]
+      },
+      {
+        "tool": "labels.get",
+        "summary": "Get a label. Required: item_id. Returns the MultiPurposeLabelOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "labels",
+          "get"
+        ]
+      },
+      {
+        "tool": "labels.list",
+        "summary": "List labels. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of MultiPurposeLabelSummaryOutput.",
+        "params_schema": {
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "labels",
+          "list"
+        ]
+      },
+      {
+        "tool": "labels.merge",
+        "summary": "Merges the from_id label into the to_id label, then deletes from_id. Required: fromId, toId. Returns the new MultiPurposeLabelOut.",
+        "params_schema": {
+          "fromId": "string?",
+          "toId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "labels",
+          "merge"
+        ]
+      },
+      {
+        "tool": "labels.update",
+        "summary": "Update a label. Required: item_id, groupId, id, name. Optional: color (default: #959595). Returns the updated MultiPurposeLabelOut.",
+        "params_schema": {
+          "item_id": "string",
+          "color": "string?",
+          "groupId": "string?",
+          "id": "string?",
+          "name": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "labels",
+          "update"
+        ]
+      },
+      {
+        "tool": "meal.plan_ical_create",
+        "summary": "Enables the meal plan iCal feed, replacing any existing token so old feed URLs stop working. Returns the new MealPlanIcalTokenOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plan_ical_create"
+        ]
+      },
+      {
+        "tool": "meal.plan_ical_delete",
+        "summary": "Delete the meal plan calendar feed token. Returns the MealPlanIcalTokenOut. Destructive.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plan_ical_delete"
+        ]
+      },
+      {
+        "tool": "meal.plan_ical_feed",
+        "summary": "Public iCal feed of the household's meal plan. No authentication is required; access is controlled by the secret token in the URL. Required: token. Optional: types, includeNotes (default: true), tz (plus 11 more). (public)",
+        "params_schema": {
+          "token": "string",
+          "types": "string?",
+          "includeNotes": "bool?",
+          "tz": "string?",
+          "lang": "string?",
+          "duration": "int?",
+          "summary": "string?",
+          "description": "string?",
+          "breakfast": "string?",
+          "lunch": "string?",
+          "dinner": "string?",
+          "side": "string?",
+          "snack": "string?",
+          "drink": "string?",
+          "dessert": "string?"
+        },
+        "positionals": [
+          "token"
+        ],
+        "argv_path": [
+          "meal",
+          "plan_ical_feed"
+        ]
+      },
+      {
+        "tool": "meal.plan_ical_token",
+        "summary": "Returns the token for the household's meal plan iCal feed, or null if the feed is disabled.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plan_ical_token"
+        ]
+      },
+      {
+        "tool": "meal.plan_rules_create",
+        "summary": "Create a meal plan rule. Optional: day (default: unset), entryType (default: unset), queryFilterString. Returns the new PlanRulesOut.",
+        "params_schema": {
+          "day": "string?",
+          "entryType": "string?",
+          "queryFilterString": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plan_rules_create"
+        ]
+      },
+      {
+        "tool": "meal.plan_rules_delete",
+        "summary": "Delete a meal plan rule. Required: item_id. Returns the PlanRulesOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "meal",
+          "plan_rules_delete"
+        ]
+      },
+      {
+        "tool": "meal.plan_rules_get",
+        "summary": "Get a meal plan rule. Required: item_id. Returns the PlanRulesOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "meal",
+          "plan_rules_get"
+        ]
+      },
+      {
+        "tool": "meal.plan_rules_list",
+        "summary": "List meal plan rules. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of PlanRulesOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plan_rules_list"
+        ]
+      },
+      {
+        "tool": "meal.plan_rules_update",
+        "summary": "Update a meal plan rule. Required: item_id. Optional: day (default: unset), entryType (default: unset), queryFilterString. Returns the updated PlanRulesOut.",
+        "params_schema": {
+          "item_id": "string",
+          "day": "string?",
+          "entryType": "string?",
+          "queryFilterString": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "meal",
+          "plan_rules_update"
+        ]
+      },
+      {
+        "tool": "meal.plans_create",
+        "summary": "Create a meal plan entry. Required: date. Optional: endDate, entryType (default: breakfast), recipeId (plus 3 more). Returns the new PlanEntryOut.",
+        "params_schema": {
+          "date": "string?",
+          "endDate": "string?",
+          "entryType": "string?",
+          "recipeId": "string?",
+          "recipeScale": "float?",
+          "text": "string?",
+          "title": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plans_create"
+        ]
+      },
+      {
+        "tool": "meal.plans_delete",
+        "summary": "Delete a meal plan entry. Required: item_id. Returns the PlanEntryOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "meal",
+          "plans_delete"
+        ]
+      },
+      {
+        "tool": "meal.plans_get",
+        "summary": "Get a meal plan entry. Required: item_id. Returns the PlanEntryOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "meal",
+          "plans_get"
+        ]
+      },
+      {
+        "tool": "meal.plans_list",
+        "summary": "List meal plan entries. Optional: start_date, end_date, include_week_entries (default: false) (plus 7 more). Returns array of PlanEntryOut.",
+        "params_schema": {
+          "start_date": "string?",
+          "end_date": "string?",
+          "include_week_entries": "bool?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plans_list"
+        ]
+      },
+      {
+        "tool": "meal.plans_random",
+        "summary": "`create_random_meal` is a route that provides the randomized functionality for meal planners. It operates by following the rules set out in the household's meal plan settings. If no settings are set, it will return any random meal. Refer to the meal plan settings routes for more information on how rules can be applied to the random meal selector. Required: date. Optional: endDate, entryType (default: dinner). Returns the new PlanEntryOut.",
+        "params_schema": {
+          "date": "string?",
+          "endDate": "string?",
+          "entryType": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plans_random"
+        ]
+      },
+      {
+        "tool": "meal.plans_reorder",
+        "summary": "Reorder meal plan entries.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plans_reorder"
+        ]
+      },
+      {
+        "tool": "meal.plans_today",
+        "summary": "List today's planned meals.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "meal",
+          "plans_today"
+        ]
+      },
+      {
+        "tool": "meal.plans_update",
+        "summary": "Update a meal plan entry. Required: item_id, date, groupId, id, userId. Optional: endDate, entryType (default: breakfast), recipeId (plus 3 more). Returns the updated PlanEntryOut.",
+        "params_schema": {
+          "item_id": "string",
+          "date": "string?",
+          "endDate": "string?",
+          "entryType": "string?",
+          "groupId": "string?",
+          "id": "int?",
+          "recipeId": "string?",
+          "recipeScale": "float?",
+          "text": "string?",
+          "title": "string?",
+          "userId": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "meal",
+          "plans_update"
+        ]
+      },
+      {
+        "tool": "mealie.auth_logout",
+        "summary": "Log out the current session.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_logout"
+        ]
+      },
+      {
+        "tool": "mealie.auth_oauth-callback",
+        "summary": "Handle the OIDC callback. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_oauth-callback"
+        ]
+      },
+      {
+        "tool": "mealie.auth_oauth-login",
+        "summary": "Start an OIDC login. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_oauth-login"
+        ]
+      },
+      {
+        "tool": "mealie.auth_oauth-native-config",
+        "summary": "Return the parameters a native client needs to build its own OIDC authorization request. Returns the OidcnativeConfig. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_oauth-native-config"
+        ]
+      },
+      {
+        "tool": "mealie.auth_oauth-native-token",
+        "summary": "Exchange a native client's authorization code for a Mealie token. The native client owns PKCE and state, so the exchange happens server-side without a browser session cookie. This lets passkey-capable system-browser logins (e.g. Pocket ID) work, which the cookie-coupled web callback cannot support. Required: code, code_verifier, redirect_uri. Optional: nonce. (public)",
+        "params_schema": {
+          "code": "string?",
+          "code_verifier": "string?",
+          "nonce": "string?",
+          "redirect_uri": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_oauth-native-token"
+        ]
+      },
+      {
+        "tool": "mealie.auth_refresh",
+        "summary": "Exchange a valid session token for a fresh one. The new token carries over the remember-me choice recorded on the old one, so refreshing doesn't downgrade a remembered session to one that dies with the browser.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_refresh"
+        ]
+      },
+      {
+        "tool": "mealie.auth_reverse-proxy",
+        "summary": "Authenticate a user using a username forwarded by a trusted reverse proxy header. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_reverse-proxy"
+        ]
+      },
+      {
+        "tool": "mealie.auth_token",
+        "summary": "Exchange a username and password for an access token. Optional: password, remember_me (default: false), username. (public)",
+        "params_schema": {
+          "password": "string?",
+          "remember_me": "bool?",
+          "username": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "mealie",
+          "auth_token"
+        ]
+      },
+      {
+        "tool": "media.recipe-asset",
+        "summary": "Download a recipe asset. Required: recipe_id, file_name. (public)",
+        "params_schema": {
+          "recipe_id": "string",
+          "file_name": "string"
+        },
+        "positionals": [
+          "recipe_id",
+          "file_name"
+        ],
+        "argv_path": [
+          "media",
+          "recipe-asset"
+        ]
+      },
+      {
+        "tool": "media.recipe-image",
+        "summary": "Takes in a recipe id, returns the static image. This route is proxied in the docker image and should not hit the API in production. Required: recipe_id, file_name (default: original.webp). (public)",
+        "params_schema": {
+          "recipe_id": "string",
+          "file_name": "string"
+        },
+        "positionals": [
+          "recipe_id",
+          "file_name"
+        ],
+        "argv_path": [
+          "media",
+          "recipe-image"
+        ]
+      },
+      {
+        "tool": "media.timeline-image",
+        "summary": "Takes in a recipe id and event timeline id, returns the static image. This route is proxied in the docker image and should not hit the API in production. Required: recipe_id, timeline_event_id, file_name (default: original.webp). (public)",
+        "params_schema": {
+          "recipe_id": "string",
+          "timeline_event_id": "string",
+          "file_name": "string"
+        },
+        "positionals": [
+          "recipe_id",
+          "timeline_event_id",
+          "file_name"
+        ],
+        "argv_path": [
+          "media",
+          "timeline-image"
+        ]
+      },
+      {
+        "tool": "media.user-image",
+        "summary": "Takes in a recipe slug, returns the static image. This route is proxied in the docker image and should not hit the API in production. Required: user_id, file_name. (public)",
+        "params_schema": {
+          "user_id": "string",
+          "file_name": "string"
+        },
+        "positionals": [
+          "user_id",
+          "file_name"
+        ],
+        "argv_path": [
+          "media",
+          "user-image"
+        ]
+      },
+      {
+        "tool": "media.validation-text",
+        "summary": "Fetch the media validation file. (public)",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "media",
+          "validation-text"
+        ]
+      },
+      {
+        "tool": "migrations.start",
+        "summary": "Import recipes from another app. Required: archive, migration_type. Optional: add_migration_tag (default: false). Returns the new ReportSummary.",
+        "params_schema": {
+          "add_migration_tag": "bool?",
+          "archive": "string?",
+          "migration_type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "migrations",
+          "start"
+        ]
+      },
+      {
+        "tool": "notifications.create",
+        "summary": "Create an event notification. Required: name. Optional: appriseUrl. Returns the new GroupEventNotifierOut.",
+        "params_schema": {
+          "appriseUrl": "string?",
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "notifications"
+        ]
+      },
+      {
+        "tool": "notifications.delete",
+        "summary": "Delete an event notification. Required: item_id. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "notifications",
+          "delete"
+        ]
+      },
+      {
+        "tool": "notifications.get",
+        "summary": "Get an event notification. Required: item_id. Returns the GroupEventNotifierOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "notifications",
+          "get"
+        ]
+      },
+      {
+        "tool": "notifications.list",
+        "summary": "List event notifications. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of GroupEventNotifierOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "notifications",
+          "list"
+        ]
+      },
+      {
+        "tool": "notifications.test",
+        "summary": "Send a test event notification. Required: item_id.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "notifications",
+          "test"
+        ]
+      },
+      {
+        "tool": "notifications.update",
+        "summary": "Update an event notification. Required: item_id, groupId, householdId, id, name. Optional: appriseUrl, enabled (default: true), options. Returns the updated GroupEventNotifierOut.",
+        "params_schema": {
+          "item_id": "string",
+          "appriseUrl": "string?",
+          "enabled": "bool?",
+          "groupId": "string?",
+          "householdId": "string?",
+          "id": "string?",
+          "name": "string?",
+          "options-category-created": "bool?",
+          "options-category-deleted": "bool?",
+          "options-category-updated": "bool?",
+          "options-cookbook-created": "bool?",
+          "options-cookbook-deleted": "bool?",
+          "options-cookbook-updated": "bool?",
+          "options-data-export": "bool?",
+          "options-data-import": "bool?",
+          "options-data-migrations": "bool?",
+          "options-label-created": "bool?",
+          "options-label-deleted": "bool?",
+          "options-label-updated": "bool?",
+          "options-mealplan-entry-created": "bool?",
+          "options-mealplan-entry-deleted": "bool?",
+          "options-mealplan-entry-updated": "bool?",
+          "options-recipe-created": "bool?",
+          "options-recipe-deleted": "bool?",
+          "options-recipe-updated": "bool?",
+          "options-shopping-list-created": "bool?",
+          "options-shopping-list-deleted": "bool?",
+          "options-shopping-list-updated": "bool?",
+          "options-tag-created": "bool?",
+          "options-tag-deleted": "bool?",
+          "options-tag-updated": "bool?",
+          "options-test-message": "bool?",
+          "options-user-signup": "bool?",
+          "options-webhook-task": "bool?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "notifications",
+          "update"
+        ]
+      },
+      {
+        "tool": "parser.ingredient",
+        "summary": "Parse one ingredient line. Required: ingredient. Optional: parser (default: nlp). Returns the new ParsedIngredient.",
+        "params_schema": {
+          "ingredient": "string?",
+          "parser": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "parser",
+          "ingredient"
+        ]
+      },
+      {
+        "tool": "parser.ingredients",
+        "summary": "Parse several ingredient lines. Required: ingredients. Optional: parser (default: nlp). Returns array of ParsedIngredient.",
+        "params_schema": {
+          "ingredients": "string_csv_array?",
+          "parser": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "parser",
+          "ingredients"
+        ]
+      },
+      {
+        "tool": "recipe.actions_create",
+        "summary": "Create a recipe action. Required: actionType, title, url. Returns the new GroupRecipeActionOut.",
+        "params_schema": {
+          "actionType": "string?",
+          "title": "string?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "actions_create"
+        ]
+      },
+      {
+        "tool": "recipe.actions_delete",
+        "summary": "Delete a recipe action. Required: item_id. Returns the GroupRecipeActionOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "recipe",
+          "actions_delete"
+        ]
+      },
+      {
+        "tool": "recipe.actions_get",
+        "summary": "Get a recipe action. Required: item_id. Returns the GroupRecipeActionOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "recipe",
+          "actions_get"
+        ]
+      },
+      {
+        "tool": "recipe.actions_list",
+        "summary": "List recipe actions. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of GroupRecipeActionOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "actions_list"
+        ]
+      },
+      {
+        "tool": "recipe.actions_trigger",
+        "summary": "Trigger a recipe action for a recipe. Required: item_id, recipe_slug. Optional: recipe_scale (default: 1).",
+        "params_schema": {
+          "item_id": "string",
+          "recipe_slug": "string",
+          "recipe_scale": "float?"
+        },
+        "positionals": [
+          "item_id",
+          "recipe_slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "actions_trigger"
+        ]
+      },
+      {
+        "tool": "recipe.actions_update",
+        "summary": "Update a recipe action. Required: item_id, actionType, groupId, householdId, title, url. Returns the updated GroupRecipeActionOut.",
+        "params_schema": {
+          "item_id": "string",
+          "actionType": "string?",
+          "groupId": "string?",
+          "householdId": "string?",
+          "title": "string?",
+          "url": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "recipe",
+          "actions_update"
+        ]
+      },
+      {
+        "tool": "recipe.assets_fetch",
+        "summary": "Download an image from a URL and store it as a recipe asset. Required: slug, url. Optional: includeCategories (default: false), includeTags (default: false). Returns the new RecipeAsset.",
+        "params_schema": {
+          "slug": "string",
+          "includeCategories": "bool?",
+          "includeTags": "bool?",
+          "url": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "assets_fetch"
+        ]
+      },
+      {
+        "tool": "recipe.assets_upload",
+        "summary": "Upload a file to store as a recipe asset. Required: slug, extension, file, icon, name. Returns the new RecipeAsset.",
+        "params_schema": {
+          "slug": "string",
+          "extension": "string?",
+          "file": "string?",
+          "icon": "string?",
+          "name": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "assets_upload"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_categorize",
+        "summary": "Categorize many recipes. Required: categories, recipes.",
+        "params_schema": {
+          "categories": "array?",
+          "recipes": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_categorize"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_delete",
+        "summary": "Delete many recipes. Required: recipes.",
+        "params_schema": {
+          "recipes": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_delete"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_download",
+        "summary": "Returns a token to download a file. Required: export_id.",
+        "params_schema": {
+          "export_id": "string"
+        },
+        "positionals": [
+          "export_id"
+        ],
+        "argv_path": [
+          "recipe",
+          "bulk_download"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_export",
+        "summary": "Export many recipes. Required: recipes. Optional: exportType (default: json).",
+        "params_schema": {
+          "exportType": "string?",
+          "recipes": "string_csv_array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_export"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_exports",
+        "summary": "List bulk exports. Returns array of GroupDataExport.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_exports"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_purge-exports",
+        "summary": "Remove all exports data, including items on disk without database entry. Returns the SuccessResponse. Destructive.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_purge-exports"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_settings",
+        "summary": "Change settings on many recipes. Required: recipes, settings.",
+        "params_schema": {
+          "recipes": "string_csv_array?",
+          "settings-disable-comments": "bool?",
+          "settings-landscape-view": "bool?",
+          "settings-locked": "bool?",
+          "settings-public": "bool?",
+          "settings-show-assets": "bool?",
+          "settings-show-nutrition": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_settings"
+        ]
+      },
+      {
+        "tool": "recipe.bulk_tag",
+        "summary": "Tag many recipes. Required: recipes, tags.",
+        "params_schema": {
+          "recipes": "string_csv_array?",
+          "tags": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "bulk_tag"
+        ]
+      },
+      {
+        "tool": "recipe.exports_formats",
+        "summary": "List recipe export formats. Returns the FormatResponse.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "recipe",
+          "exports_formats"
+        ]
+      },
+      {
+        "tool": "recipe.exports_get",
+        "summary": "`template_name`: The name of the template to use to use in the exports listed. Template type will automatically be set on the backend. Because of this, it's important that your templates have unique names. See available names and formats in the /api/recipes/exports endpoint. Required: slug, template_name.",
+        "params_schema": {
+          "slug": "string",
+          "template_name": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "exports_get"
+        ]
+      },
+      {
+        "tool": "recipe.exports_pdf",
+        "summary": "Export one recipe as PDF. Required: slug. Optional: include_images (default: true).",
+        "params_schema": {
+          "slug": "string",
+          "include_images": "bool?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "exports_pdf"
+        ]
+      },
+      {
+        "tool": "recipe.images_delete",
+        "summary": "Delete a recipe image. Required: slug. Destructive.",
+        "params_schema": {
+          "slug": "string"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "images_delete"
+        ]
+      },
+      {
+        "tool": "recipe.images_fetch",
+        "summary": "Set a recipe image from a URL. Required: slug, url. Optional: includeCategories (default: false), includeTags (default: false). Returns the new UpdateImageResponse.",
+        "params_schema": {
+          "slug": "string",
+          "includeCategories": "bool?",
+          "includeTags": "bool?",
+          "url": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "images_fetch"
+        ]
+      },
+      {
+        "tool": "recipe.images_upload",
+        "summary": "Upload a recipe image. Required: slug, extension, image. Returns the updated UpdateImageResponse.",
+        "params_schema": {
+          "slug": "string",
+          "extension": "string?",
+          "image": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipe",
+          "images_upload"
+        ]
+      },
+      {
+        "tool": "recipes.create",
+        "summary": "Takes in a JSON string and loads data into the database as a new entry. Required: name.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes"
+        ]
+      },
+      {
+        "tool": "recipes.comments",
+        "summary": "Get all comments for a recipe. Required: slug. Returns array of RecipeCommentOutOutput.",
+        "params_schema": {
+          "slug": "string"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "comments"
+        ]
+      },
+      {
+        "tool": "recipes.delete",
+        "summary": "Deletes a recipe by slug. Required: slug. Returns the RecipeOut. Destructive.",
+        "params_schema": {
+          "slug": "string"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "delete"
+        ]
+      },
+      {
+        "tool": "recipes.duplicate",
+        "summary": "Duplicates a recipe with a new custom name if given. Required: slug. Optional: name. Returns the new RecipeOut.",
+        "params_schema": {
+          "slug": "string",
+          "name": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "duplicate"
+        ]
+      },
+      {
+        "tool": "recipes.get",
+        "summary": "Takes in a recipe's slug or id and returns all data for a recipe. Required: slug.",
+        "params_schema": {
+          "slug": "string"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "get"
+        ]
+      },
+      {
+        "tool": "recipes.import-ai",
+        "summary": "Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and uploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI. Optionally specify a language for it to translate the recipe to. Optional: content, createNewOrganizers (default: false), documents (plus 3 more).",
+        "params_schema": {
+          "content": "string?",
+          "createNewOrganizers": "bool?",
+          "documents": "array?",
+          "images": "array?",
+          "translateLanguage": "string?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-ai"
+        ]
+      },
+      {
+        "tool": "recipes.import-ai-stream",
+        "summary": "Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and uploaded documents, using AI, streaming progress via SSE. Optional: content, createNewOrganizers (default: false), documents (plus 3 more).",
+        "params_schema": {
+          "content": "string?",
+          "createNewOrganizers": "bool?",
+          "documents": "array?",
+          "images": "array?",
+          "translateLanguage": "string?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-ai-stream"
+        ]
+      },
+      {
+        "tool": "recipes.import-data",
+        "summary": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL. A complete recipe exported from Mealie (the JSON from an export zip, or the recipe as returned by the API) is imported with its full structure instead of being parsed as schema.org. Required: data. Optional: includeCategories (default: false), includeTags (default: false), url.",
+        "params_schema": {
+          "data": "string?",
+          "includeCategories": "bool?",
+          "includeTags": "bool?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-data"
+        ]
+      },
+      {
+        "tool": "recipes.import-data-stream",
+        "summary": "Takes in raw HTML or a https://schema.org/Recipe object as a JSON string and parses it like a URL, streaming progress via SSE. A complete recipe exported from Mealie (the JSON from an export zip, or the recipe as returned by the API) is imported with its full structure instead of being parsed as schema.org. Required: data. Optional: includeCategories (default: false), includeTags (default: false), url.",
+        "params_schema": {
+          "data": "string?",
+          "includeCategories": "bool?",
+          "includeTags": "bool?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-data-stream"
+        ]
+      },
+      {
+        "tool": "recipes.import-url",
+        "summary": "Takes in a URL and attempts to scrape data and load it into the database. Required: url. Optional: includeCategories (default: false), includeTags (default: false).",
+        "params_schema": {
+          "includeCategories": "bool?",
+          "includeTags": "bool?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-url"
+        ]
+      },
+      {
+        "tool": "recipes.import-url-stream",
+        "summary": "Takes in a URL and attempts to scrape data and load it into the database, streaming progress via SSE. Required: url. Optional: includeCategories (default: false), includeTags (default: false).",
+        "params_schema": {
+          "includeCategories": "bool?",
+          "includeTags": "bool?",
+          "url": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-url-stream"
+        ]
+      },
+      {
+        "tool": "recipes.import-urls",
+        "summary": "Takes in a URL and attempts to scrape data and load it into the database. Required: imports.",
+        "params_schema": {
+          "imports": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-urls"
+        ]
+      },
+      {
+        "tool": "recipes.import-zip",
+        "summary": "Import a recipe from a zip archive. Required: archive.",
+        "params_schema": {
+          "archive": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "import-zip"
+        ]
+      },
+      {
+        "tool": "recipes.last-made",
+        "summary": "Update a recipe's last made timestamp. Required: slug, timestamp. Returns the updated RecipeOut.",
+        "params_schema": {
+          "slug": "string",
+          "timestamp": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "last-made"
+        ]
+      },
+      {
+        "tool": "recipes.list",
+        "summary": "List recipes. Optional: categories, tags, tools (plus 15 more). Returns array of RecipeSummary.",
+        "params_schema": {
+          "categories": "string?",
+          "tags": "string?",
+          "tools": "string?",
+          "foods": "string?",
+          "households": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?",
+          "cookbook": "string?",
+          "requireAllCategories": "bool?",
+          "requireAllTags": "bool?",
+          "requireAllTools": "bool?",
+          "requireAllFoods": "bool?",
+          "search": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "list"
+        ]
+      },
+      {
+        "tool": "recipes.patch",
+        "summary": "Updates a recipe by existing slug and data. Required: slug. Optional: assets (default: []), comments (default: []), createdAt (plus 31 more). Returns the updated RecipeOut.",
+        "params_schema": {
+          "slug": "string",
+          "assets": "array?",
+          "comments": "array?",
+          "createdAt": "string?",
+          "dateAdded": "string?",
+          "dateUpdated": "string?",
+          "description": "string?",
+          "extras": "object?",
+          "groupId": "string?",
+          "householdId": "string?",
+          "id": "string?",
+          "image": "string?",
+          "name": "string?",
+          "notes": "array?",
+          "nutrition": "string?",
+          "orgURL": "string?",
+          "performTime": "string?",
+          "performTimeSeconds": "int?",
+          "prepTime": "string?",
+          "prepTimeSeconds": "int?",
+          "rating": "float?",
+          "recipeCategory": "array?",
+          "recipeIngredient": "array?",
+          "recipeInstructions": "array?",
+          "recipeServings": "float?",
+          "recipeYield": "string?",
+          "recipeYieldQuantity": "float?",
+          "settings": "string?",
+          "slug-2": "string?",
+          "tags": "array?",
+          "tools": "array?",
+          "totalTime": "string?",
+          "totalTimeSeconds": "int?",
+          "update_at": "string?",
+          "userId": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "patch"
+        ]
+      },
+      {
+        "tool": "recipes.patch-many",
+        "summary": "Patch several recipes. Returns array of RecipeOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "patch-many"
+        ]
+      },
+      {
+        "tool": "recipes.suggest",
+        "summary": "Suggest recipes from foods and tools on hand. Optional: foods, tools, orderBy (plus 10 more). Returns array of RecipeSuggestionResponseItem.",
+        "params_schema": {
+          "foods": "string?",
+          "tools": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "limit": "int?",
+          "maxMissingFoods": "int?",
+          "maxMissingTools": "int?",
+          "includeFoodsOnHand": "bool?",
+          "includeToolsOnHand": "bool?",
+          "includeSubstitutions": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "suggest"
+        ]
+      },
+      {
+        "tool": "recipes.test-scrape",
+        "summary": "Test what the scraper reads from a URL. Required: url. Optional: useOpenAI (default: false).",
+        "params_schema": {
+          "url": "string?",
+          "useOpenAI": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "test-scrape"
+        ]
+      },
+      {
+        "tool": "recipes.update",
+        "summary": "Updates a recipe by existing slug and data. Required: slug. Optional: assets (default: []), comments (default: []), createdAt (plus 31 more). Returns the updated RecipeOut.",
+        "params_schema": {
+          "slug": "string",
+          "assets": "array?",
+          "comments": "array?",
+          "createdAt": "string?",
+          "dateAdded": "string?",
+          "dateUpdated": "string?",
+          "description": "string?",
+          "extras": "object?",
+          "groupId": "string?",
+          "householdId": "string?",
+          "id": "string?",
+          "image": "string?",
+          "name": "string?",
+          "notes": "array?",
+          "nutrition": "string?",
+          "orgURL": "string?",
+          "performTime": "string?",
+          "performTimeSeconds": "int?",
+          "prepTime": "string?",
+          "prepTimeSeconds": "int?",
+          "rating": "float?",
+          "recipeCategory": "array?",
+          "recipeIngredient": "array?",
+          "recipeInstructions": "array?",
+          "recipeServings": "float?",
+          "recipeYield": "string?",
+          "recipeYieldQuantity": "float?",
+          "settings": "string?",
+          "slug-2": "string?",
+          "tags": "array?",
+          "tools": "array?",
+          "totalTime": "string?",
+          "totalTimeSeconds": "int?",
+          "update_at": "string?",
+          "userId": "string?"
+        },
+        "positionals": [
+          "slug"
+        ],
+        "argv_path": [
+          "recipes",
+          "update"
+        ]
+      },
+      {
+        "tool": "recipes.update-many",
+        "summary": "Replace several recipes. Returns array of RecipeOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "recipes",
+          "update-many"
+        ]
+      },
+      {
+        "tool": "reports.delete",
+        "summary": "Delete a report. Required: item_id. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "reports"
+        ]
+      },
+      {
+        "tool": "reports.get",
+        "summary": "Get a report. Required: item_id. Returns the ReportOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "reports",
+          "get"
+        ]
+      },
+      {
+        "tool": "reports.list",
+        "summary": "List reports. Optional: report_type. Returns array of ReportSummary.",
+        "params_schema": {
+          "report_type": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "reports",
+          "list"
+        ]
+      },
+      {
+        "tool": "shared.links_create",
+        "summary": "Create a recipe share link. Required: recipeId. Optional: expiresAt. Returns the new RecipeShareTokenOut.",
+        "params_schema": {
+          "expiresAt": "string?",
+          "recipeId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shared",
+          "links_create"
+        ]
+      },
+      {
+        "tool": "shared.links_delete",
+        "summary": "Delete a recipe share link. Required: item_id. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shared",
+          "links_delete"
+        ]
+      },
+      {
+        "tool": "shared.links_get",
+        "summary": "Get a recipe share link. Required: item_id. Returns the RecipeShareTokenOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shared",
+          "links_get"
+        ]
+      },
+      {
+        "tool": "shared.links_list",
+        "summary": "List recipe share links. Optional: recipe_id. Returns array of RecipeShareTokenSummary.",
+        "params_schema": {
+          "recipe_id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shared",
+          "links_list"
+        ]
+      },
+      {
+        "tool": "shared.links_view",
+        "summary": "View a shared recipe. Required: token_id. Returns the RecipeOut. (public)",
+        "params_schema": {
+          "token_id": "string"
+        },
+        "positionals": [
+          "token_id"
+        ],
+        "argv_path": [
+          "shared",
+          "links_view"
+        ]
+      },
+      {
+        "tool": "shared.links_view-zip",
+        "summary": "Get a recipe and its original image as a Zip file. Required: token_id. (public)",
+        "params_schema": {
+          "token_id": "string"
+        },
+        "positionals": [
+          "token_id"
+        ],
+        "argv_path": [
+          "shared",
+          "links_view-zip"
+        ]
+      },
+      {
+        "tool": "shopping.items_create",
+        "summary": "Create a shopping list item. Required: shoppingListId. Optional: checked (default: false), display, extras (default: map[]) (plus 11 more). Returns the new ShoppingListItemsCollectionOut.",
+        "params_schema": {
+          "checked": "bool?",
+          "display": "string?",
+          "extras": "string?",
+          "food": "string?",
+          "foodId": "string?",
+          "id": "string?",
+          "labelId": "string?",
+          "note": "string?",
+          "position": "int?",
+          "quantity": "float?",
+          "recipeReferences": "array?",
+          "referencedRecipe": "string?",
+          "shoppingListId": "string?",
+          "unit": "string?",
+          "unitId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "items_create"
+        ]
+      },
+      {
+        "tool": "shopping.items_create-many",
+        "summary": "Create several shopping list items. Returns the new ShoppingListItemsCollectionOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "items_create-many"
+        ]
+      },
+      {
+        "tool": "shopping.items_delete",
+        "summary": "Delete a shopping list item. Required: item_id. Returns the SuccessResponse. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "items_delete"
+        ]
+      },
+      {
+        "tool": "shopping.items_delete-many",
+        "summary": "Delete several shopping list items. Optional: ids. Returns the SuccessResponse. Destructive.",
+        "params_schema": {
+          "ids": "array?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "items_delete-many"
+        ]
+      },
+      {
+        "tool": "shopping.items_get",
+        "summary": "Get a shopping list item. Required: item_id. Returns the ShoppingListItemOutOutput.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "items_get"
+        ]
+      },
+      {
+        "tool": "shopping.items_list",
+        "summary": "List shopping list items. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of ShoppingListItemOutOutput.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "items_list"
+        ]
+      },
+      {
+        "tool": "shopping.items_update",
+        "summary": "Update a shopping list item. Required: item_id, shoppingListId. Optional: checked (default: false), display, extras (default: map[]) (plus 10 more). Returns the updated ShoppingListItemsCollectionOut.",
+        "params_schema": {
+          "item_id": "string",
+          "checked": "bool?",
+          "display": "string?",
+          "extras": "string?",
+          "food": "string?",
+          "foodId": "string?",
+          "labelId": "string?",
+          "note": "string?",
+          "position": "int?",
+          "quantity": "float?",
+          "recipeReferences": "array?",
+          "referencedRecipe": "string?",
+          "shoppingListId": "string?",
+          "unit": "string?",
+          "unitId": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "items_update"
+        ]
+      },
+      {
+        "tool": "shopping.items_update-many",
+        "summary": "Update several shopping list items. Returns the updated ShoppingListItemsCollectionOut.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "items_update-many"
+        ]
+      },
+      {
+        "tool": "shopping.lists_add-recipe",
+        "summary": "Add one recipe's ingredients to a list. Required: item_id, recipe_id. Returns the new ShoppingListOut. Deprecated.",
+        "params_schema": {
+          "item_id": "string",
+          "recipe_id": "string"
+        },
+        "positionals": [
+          "item_id",
+          "recipe_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_add-recipe"
+        ]
+      },
+      {
+        "tool": "shopping.lists_add-recipes",
+        "summary": "Add ingredients of several recipes to a list. Required: item_id. Returns the new ShoppingListOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_add-recipes"
+        ]
+      },
+      {
+        "tool": "shopping.lists_create",
+        "summary": "Create a shopping list. Optional: createdAt, extras (default: map[]), name (plus 1 more). Returns the new ShoppingListOut.",
+        "params_schema": {
+          "createdAt": "string?",
+          "extras": "string?",
+          "name": "string?",
+          "update_at": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "lists_create"
+        ]
+      },
+      {
+        "tool": "shopping.lists_delete",
+        "summary": "Delete a shopping list. Required: item_id. Returns the ShoppingListOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_delete"
+        ]
+      },
+      {
+        "tool": "shopping.lists_get",
+        "summary": "Get a shopping list. Required: item_id. Returns the ShoppingListOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_get"
+        ]
+      },
+      {
+        "tool": "shopping.lists_list",
+        "summary": "List shopping lists. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of ShoppingListSummary.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "shopping",
+          "lists_list"
+        ]
+      },
+      {
+        "tool": "shopping.lists_remove-recipe",
+        "summary": "Remove a recipe's ingredients from a list. Required: item_id, recipe_id. Returns the new ShoppingListOut.",
+        "params_schema": {
+          "item_id": "string",
+          "recipe_id": "string"
+        },
+        "positionals": [
+          "item_id",
+          "recipe_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_remove-recipe"
+        ]
+      },
+      {
+        "tool": "shopping.lists_set-label-order",
+        "summary": "Set the label order of a shopping list. Required: item_id. Returns the updated ShoppingListOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_set-label-order"
+        ]
+      },
+      {
+        "tool": "shopping.lists_update",
+        "summary": "Update a shopping list. Required: item_id, groupId, id, userId. Optional: createdAt, extras (default: map[]), listItems (default: []) (plus 2 more). Returns the updated ShoppingListOut.",
+        "params_schema": {
+          "item_id": "string",
+          "createdAt": "string?",
+          "extras": "string?",
+          "groupId": "string?",
+          "id": "string?",
+          "listItems": "array?",
+          "name": "string?",
+          "update_at": "string?",
+          "userId": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "shopping",
+          "lists_update"
+        ]
+      },
+      {
+        "tool": "tags.create",
+        "summary": "Creates a Tag in the database. Required: name. Returns the new TagOut.",
+        "params_schema": {
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags"
+        ]
+      },
+      {
+        "tool": "tags.by-slug",
+        "summary": "Get a tag by slug. Required: tag_slug. Returns the TagWithRecipes.",
+        "params_schema": {
+          "tag_slug": "string"
+        },
+        "positionals": [
+          "tag_slug"
+        ],
+        "argv_path": [
+          "tags",
+          "by-slug"
+        ]
+      },
+      {
+        "tool": "tags.delete",
+        "summary": "Removes a recipe tag from the database. Deleting a tag does not impact a recipe. The tag will be removed from any recipes that contain it. Required: item_id. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "tags",
+          "delete"
+        ]
+      },
+      {
+        "tool": "tags.empty",
+        "summary": "Returns a list of tags that do not contain any recipes.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "tags",
+          "empty"
+        ]
+      },
+      {
+        "tool": "tags.get",
+        "summary": "Returns a list of recipes associated with the provided tag. Required: item_id.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "tags",
+          "get"
+        ]
+      },
+      {
+        "tool": "tags.list",
+        "summary": "Returns a list of available tags in the database. Optional: search, orderBy, orderByNullPosition (plus 5 more).",
+        "params_schema": {
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags",
+          "list"
+        ]
+      },
+      {
+        "tool": "tags.merge",
+        "summary": "Merges the from_id tag into the to_id tag, then deletes from_id. Required: fromId, toId. Returns the new TagOut.",
+        "params_schema": {
+          "fromId": "string?",
+          "toId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tags",
+          "merge"
+        ]
+      },
+      {
+        "tool": "tags.update",
+        "summary": "Updates an existing Tag in the database. Required: item_id, name. Returns the updated TagWithRecipes.",
+        "params_schema": {
+          "item_id": "string",
+          "name": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "tags",
+          "update"
+        ]
+      },
+      {
+        "tool": "timeline.create",
+        "summary": "Create a timeline event. Required: eventType, recipeId, subject. Optional: eventMessage, image (default: does not have image), timestamp (plus 1 more). Returns the new RecipeTimelineEventOut.",
+        "params_schema": {
+          "eventMessage": "string?",
+          "eventType": "string?",
+          "image": "string?",
+          "recipeId": "string?",
+          "subject": "string?",
+          "timestamp": "string?",
+          "userId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "timeline"
+        ]
+      },
+      {
+        "tool": "timeline.delete",
+        "summary": "Delete a timeline event. Required: item_id. Returns the RecipeTimelineEventOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "timeline",
+          "delete"
+        ]
+      },
+      {
+        "tool": "timeline.get",
+        "summary": "Get a timeline event. Required: item_id. Returns the RecipeTimelineEventOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "timeline",
+          "get"
+        ]
+      },
+      {
+        "tool": "timeline.list",
+        "summary": "List timeline events. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of RecipeTimelineEventOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "timeline",
+          "list"
+        ]
+      },
+      {
+        "tool": "timeline.set-image",
+        "summary": "Set a timeline event image. Required: item_id, extension, image. Returns the updated UpdateImageResponse.",
+        "params_schema": {
+          "item_id": "string",
+          "extension": "string?",
+          "image": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "timeline",
+          "set-image"
+        ]
+      },
+      {
+        "tool": "timeline.update",
+        "summary": "Update a timeline event. Required: item_id, subject. Optional: eventMessage, image. Returns the updated RecipeTimelineEventOut.",
+        "params_schema": {
+          "item_id": "string",
+          "eventMessage": "string?",
+          "image": "string?",
+          "subject": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "timeline",
+          "update"
+        ]
+      },
+      {
+        "tool": "tools.create",
+        "summary": "Create a kitchen tool. Required: name. Optional: householdsWithTool (default: []). Returns the new ToolOut.",
+        "params_schema": {
+          "householdsWithTool": "string_csv_array?",
+          "name": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tools"
+        ]
+      },
+      {
+        "tool": "tools.by-slug",
+        "summary": "Get a kitchen tool by slug. Required: tool_slug. Returns the ToolWithRecipes.",
+        "params_schema": {
+          "tool_slug": "string"
+        },
+        "positionals": [
+          "tool_slug"
+        ],
+        "argv_path": [
+          "tools",
+          "by-slug"
+        ]
+      },
+      {
+        "tool": "tools.delete",
+        "summary": "Delete a kitchen tool. Required: item_id. Returns the ToolOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "tools",
+          "delete"
+        ]
+      },
+      {
+        "tool": "tools.empty",
+        "summary": "Returns a list of tools that are not used by any recipe.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "tools",
+          "empty"
+        ]
+      },
+      {
+        "tool": "tools.get",
+        "summary": "Get a kitchen tool. Required: item_id. Returns the ToolOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "tools",
+          "get"
+        ]
+      },
+      {
+        "tool": "tools.list",
+        "summary": "List kitchen tools. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of ToolOut.",
+        "params_schema": {
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tools",
+          "list"
+        ]
+      },
+      {
+        "tool": "tools.merge",
+        "summary": "Merges the from_id tool into the to_id tool, then deletes from_id. Required: fromId, toId. Returns the new ToolOut.",
+        "params_schema": {
+          "fromId": "string?",
+          "toId": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "tools",
+          "merge"
+        ]
+      },
+      {
+        "tool": "tools.update",
+        "summary": "Update a kitchen tool. Required: item_id, name. Optional: householdsWithTool (default: []). Returns the updated ToolOut.",
+        "params_schema": {
+          "item_id": "string",
+          "householdsWithTool": "string_csv_array?",
+          "name": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "tools",
+          "update"
+        ]
+      },
+      {
+        "tool": "units.create",
+        "summary": "Create an unit. Required: name. Optional: abbreviation, aliases (default: []), description (plus 8 more). Returns the new IngredientUnitOutOutput.",
+        "params_schema": {
+          "abbreviation": "string?",
+          "aliases": "array?",
+          "description": "string?",
+          "extras": "string?",
+          "fraction": "bool?",
+          "id": "string?",
+          "name": "string?",
+          "pluralAbbreviation": "string?",
+          "pluralName": "string?",
+          "standardQuantity": "float?",
+          "standardUnit": "string?",
+          "useAbbreviation": "bool?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "units"
+        ]
+      },
+      {
+        "tool": "units.delete",
+        "summary": "Delete an unit. Required: item_id. Returns the IngredientUnitOutOutput. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "units",
+          "delete"
+        ]
+      },
+      {
+        "tool": "units.get",
+        "summary": "Get an unit. Required: item_id. Returns the IngredientUnitOutOutput.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "units",
+          "get"
+        ]
+      },
+      {
+        "tool": "units.list",
+        "summary": "List units. Optional: search, orderBy, orderByNullPosition (plus 5 more). Returns array of IngredientUnitOutOutput.",
+        "params_schema": {
+          "search": "string?",
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "units",
+          "list"
+        ]
+      },
+      {
+        "tool": "units.merge",
+        "summary": "Merge one unit into another. Required: fromUnit, toUnit. Returns the updated SuccessResponse.",
+        "params_schema": {
+          "fromUnit": "string?",
+          "toUnit": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "units",
+          "merge"
+        ]
+      },
+      {
+        "tool": "units.update",
+        "summary": "Update an unit. Required: item_id, name. Optional: abbreviation, aliases (default: []), description (plus 8 more). Returns the updated IngredientUnitOutOutput.",
+        "params_schema": {
+          "item_id": "string",
+          "abbreviation": "string?",
+          "aliases": "array?",
+          "description": "string?",
+          "extras": "string?",
+          "fraction": "bool?",
+          "id": "string?",
+          "name": "string?",
+          "pluralAbbreviation": "string?",
+          "pluralName": "string?",
+          "standardQuantity": "float?",
+          "standardUnit": "string?",
+          "useAbbreviation": "bool?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "units",
+          "update"
+        ]
+      },
+      {
+        "tool": "users.update",
+        "summary": "Update a user profile. Required: item_id, email. Optional: admin (default: false), advanced (default: false), authMethod (default: Mealie) (plus 11 more).",
+        "params_schema": {
+          "item_id": "string",
+          "admin": "bool?",
+          "advanced": "bool?",
+          "authMethod": "string?",
+          "canInvite": "bool?",
+          "canManage": "bool?",
+          "canManageHousehold": "bool?",
+          "canOrganize": "bool?",
+          "email": "string?",
+          "fullName": "string?",
+          "group": "string?",
+          "household": "string?",
+          "id": "string?",
+          "lastReadAnnouncement": "string?",
+          "showAnnouncements": "bool?",
+          "username": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "users"
+        ]
+      },
+      {
+        "tool": "users.add-favorite",
+        "summary": "Adds a recipe to the user's favorites. Required: id, slug.",
+        "params_schema": {
+          "id": "string",
+          "slug": "string"
+        },
+        "positionals": [
+          "id",
+          "slug"
+        ],
+        "argv_path": [
+          "users",
+          "add-favorite"
+        ]
+      },
+      {
+        "tool": "users.favorites",
+        "summary": "List a user's favorite recipes. Required: id. Returns array of UserRatingOut.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "users",
+          "favorites"
+        ]
+      },
+      {
+        "tool": "users.forgot-password",
+        "summary": "Sends an email with a reset link to the user. Required: email. (public)",
+        "params_schema": {
+          "email": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "forgot-password"
+        ]
+      },
+      {
+        "tool": "users.me",
+        "summary": "Show the current user. Returns the UserOutOutput.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "me"
+        ]
+      },
+      {
+        "tool": "users.my-favorites",
+        "summary": "List your favorite recipes. Returns array of UserRatingSummary.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "my-favorites"
+        ]
+      },
+      {
+        "tool": "users.my-rating",
+        "summary": "Show your rating for one recipe. Required: recipe_id. Returns the UserRatingSummary.",
+        "params_schema": {
+          "recipe_id": "string"
+        },
+        "positionals": [
+          "recipe_id"
+        ],
+        "argv_path": [
+          "users",
+          "my-rating"
+        ]
+      },
+      {
+        "tool": "users.my-ratings",
+        "summary": "List your recipe ratings. Returns array of UserRatingSummary.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "my-ratings"
+        ]
+      },
+      {
+        "tool": "users.rate",
+        "summary": "Sets the user's rating for a recipe. Required: id, slug. Optional: isFavorite, rating.",
+        "params_schema": {
+          "id": "string",
+          "slug": "string",
+          "isFavorite": "bool?",
+          "rating": "float?"
+        },
+        "positionals": [
+          "id",
+          "slug"
+        ],
+        "argv_path": [
+          "users",
+          "rate"
+        ]
+      },
+      {
+        "tool": "users.ratings",
+        "summary": "List a user's recipe ratings. Required: id. Returns array of UserRatingOut.",
+        "params_schema": {
+          "id": "string"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "users",
+          "ratings"
+        ]
+      },
+      {
+        "tool": "users.register",
+        "summary": "Register a new user. Required: email, fullName, password, passwordConfirm, username. Optional: advanced (default: false), group, groupToken (plus 4 more). Returns the new UserOutOutput. (public)",
+        "params_schema": {
+          "advanced": "bool?",
+          "email": "string?",
+          "fullName": "string?",
+          "group": "string?",
+          "groupToken": "string?",
+          "household": "string?",
+          "locale": "string?",
+          "password": "string?",
+          "passwordConfirm": "string?",
+          "private": "bool?",
+          "seedData": "bool?",
+          "username": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "register"
+        ]
+      },
+      {
+        "tool": "users.remove-favorite",
+        "summary": "Removes a recipe from the user's favorites. Required: id, slug. Destructive.",
+        "params_schema": {
+          "id": "string",
+          "slug": "string"
+        },
+        "positionals": [
+          "id",
+          "slug"
+        ],
+        "argv_path": [
+          "users",
+          "remove-favorite"
+        ]
+      },
+      {
+        "tool": "users.reset-password",
+        "summary": "Reset a password with a reset token. Required: email, password, passwordConfirm, token. (public)",
+        "params_schema": {
+          "email": "string?",
+          "password": "string?",
+          "passwordConfirm": "string?",
+          "token": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "reset-password"
+        ]
+      },
+      {
+        "tool": "users.set-password",
+        "summary": "Resets the User Password. Required: newPassword. Optional: currentPassword.",
+        "params_schema": {
+          "currentPassword": "string?",
+          "newPassword": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "users",
+          "set-password"
+        ]
+      },
+      {
+        "tool": "users.upload-avatar",
+        "summary": "Updates a User Image. Required: id, profile.",
+        "params_schema": {
+          "id": "string",
+          "profile": "string?"
+        },
+        "positionals": [
+          "id"
+        ],
+        "argv_path": [
+          "users",
+          "upload-avatar"
+        ]
+      },
+      {
+        "tool": "utils.download",
+        "summary": "Uses a file token obtained by an active user to retrieve a file from the operating system. Optional: token. (public)",
+        "params_schema": {
+          "token": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "utils",
+          "download"
+        ]
+      },
+      {
+        "tool": "webhooks.create",
+        "summary": "Create a webhook. Required: scheduledTime. Optional: enabled (default: true), name, url (plus 1 more). Returns the new WebhookOut.",
+        "params_schema": {
+          "enabled": "bool?",
+          "name": "string?",
+          "scheduledTime": "string?",
+          "url": "string?",
+          "webhookType": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "webhooks"
+        ]
+      },
+      {
+        "tool": "webhooks.delete",
+        "summary": "Delete a webhook. Required: item_id. Returns the WebhookOut. Destructive.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "webhooks",
+          "delete"
+        ]
+      },
+      {
+        "tool": "webhooks.get",
+        "summary": "Get a webhook. Required: item_id. Returns the WebhookOut.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "webhooks",
+          "get"
+        ]
+      },
+      {
+        "tool": "webhooks.list",
+        "summary": "List webhooks. Optional: orderBy, orderByNullPosition, orderDirection (default: desc) (plus 4 more). Returns array of WebhookOut.",
+        "params_schema": {
+          "orderBy": "string?",
+          "orderByNullPosition": "string?",
+          "orderDirection": "string?",
+          "queryFilter": "string?",
+          "paginationSeed": "string?",
+          "page": "int?",
+          "perPage": "int?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "webhooks",
+          "list"
+        ]
+      },
+      {
+        "tool": "webhooks.rerun",
+        "summary": "Manually re-fires all previously scheduled webhooks for today.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "webhooks",
+          "rerun"
+        ]
+      },
+      {
+        "tool": "webhooks.test",
+        "summary": "Fire a webhook test. Required: item_id.",
+        "params_schema": {
+          "item_id": "string"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "webhooks",
+          "test"
+        ]
+      },
+      {
+        "tool": "webhooks.update",
+        "summary": "Update a webhook. Required: item_id, scheduledTime. Optional: enabled (default: true), name, url (plus 1 more). Returns the updated WebhookOut.",
+        "params_schema": {
+          "item_id": "string",
+          "enabled": "bool?",
+          "name": "string?",
+          "scheduledTime": "string?",
+          "url": "string?",
+          "webhookType": "string?"
+        },
+        "positionals": [
+          "item_id"
+        ],
+        "argv_path": [
+          "webhooks",
+          "update"
+        ]
+      }
+    ]
+  },
+  {
     "api": "medium-reader",
     "description": "Read any Medium author, publication, or tag as a local, full-text-searchable corpus.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/media-and-entertainment/medium-reader/cmd/medium-reader-pp-cli",
