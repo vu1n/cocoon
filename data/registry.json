@@ -31526,7 +31526,7 @@
   },
   {
     "api": "ars-sicilia",
-    "description": "L'unica CLI per il portale dell'Assemblea Regionale Siciliana: cerca",
+    "description": "Cerca e leggi gli atti dell'Assemblea Regionale Siciliana: disegni di legge, leggi, interrogazioni, mozioni, resoconti e lavori delle commissioni.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/other/ars-sicilia/cmd/ars-sicilia-pp-cli",
     "auth_type": "none",
     "category": "other",
@@ -31577,7 +31577,7 @@
       },
       {
         "tool": "biblioteca.multimediali",
-        "summary": "Cerca nelle opere multimediali. Optional: titolo, autore, limit (default: 50). Returns array of VoceCatalogo.",
+        "summary": "Cerca nelle opere multimediali della biblioteca: CD, DVD, video, floppy, audio. Optional: titolo, autore, limit (default: 50). Returns array of VoceCatalogo.",
         "params_schema": {
           "titolo": "string?",
           "autore": "string?",
