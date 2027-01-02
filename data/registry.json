@@ -201502,6 +201502,101 @@
     ]
   },
   {
+    "api": "facebook",
+    "description": "Review group rules, posts and visible discussions",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/social-and-messaging/facebook/cmd/facebook-pp-cli",
+    "auth_type": "none",
+    "category": "social-and-messaging",
+    "search_terms": [
+      "facebook",
+      "facebook-pp-cli",
+      "Review group rules, posts and visible discussions",
+      "Digest",
+      "Separate linked posts from cards without a permalink and deduplicate links for follow-up",
+      "Questions",
+      "Separate visible questions from other comments and preserve reply labels",
+      "Restrictions",
+      "Highlight promotion and contact restrictions alongside the full visible rules",
+      "Requests",
+      "Find requests for help and label the matching words",
+      "Audience",
+      "Compare public and private group discovery results and unknown visibility",
+      "Recurring",
+      "Count recurring support topics across distinct linked posts"
+    ],
+    "endpoints": [
+      {
+        "tool": "groups.feed",
+        "summary": "Read recent group posts with available links. Required: group.",
+        "params_schema": {
+          "group": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "feed"
+        ]
+      },
+      {
+        "tool": "groups.find",
+        "summary": "Find groups matching a topic and return their names and group links. Required: query.",
+        "params_schema": {
+          "query": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "find"
+        ]
+      },
+      {
+        "tool": "groups.info",
+        "summary": "Read the group description and visible rules. Required: group.",
+        "params_schema": {
+          "group": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "groups",
+          "info"
+        ]
+      },
+      {
+        "tool": "posts.find",
+        "summary": "Search recent posts by topic and preserve cards without a direct link. Required: query.",
+        "params_schema": {
+          "query": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "find"
+        ]
+      },
+      {
+        "tool": "posts.thread",
+        "summary": "Read a post and its visible comments, including replies Facebook has expanded. Required: post.",
+        "params_schema": {
+          "post": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "posts",
+          "thread"
+        ]
+      },
+      {
+        "tool": "watchlist.list",
+        "summary": "List WordPress search titles and links for local indexing.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "watchlist"
+        ]
+      }
+    ]
+  },
+  {
     "api": "facebook-marketplace",
     "description": "Search, draft, publish, mirror, and monitor Facebook Marketplace listings with seller helpers and explicit write checkpoints.",
     "install_module": "github.com/mvanhorn/printing-press-library/library/commerce/facebook-marketplace/cmd/facebook-marketplace-pp-cli",
@@ -332159,7 +332254,7 @@
     "search_terms": [
       "peloton",
       "peloton-pp-cli",
-      "Read-only Peloton workout, class, and structural-provider facts in a private local store.",
+      "Peloton workout, class, and structural-provider facts in a private local store, plus the live class calendar. Read-only unless calendar writes are turned on.",
       "Automatic Peloton login",
       "auth setup",
       "Shows how to supply PELOTON_OAUTH_USERNAME/PELOTON_OAUTH_PASSWORD; the CLI logs in and persists credentials automatically, no external provisioning service involved."
@@ -472175,6 +472270,75 @@
         "argv_path": [
           "webhooks",
           "list"
+        ]
+      }
+    ]
+  },
+  {
+    "api": "upwork",
+    "description": "Compare new jobs, proposal activity, Connects and invitations",
+    "install_module": "github.com/mvanhorn/printing-press-library/library/developer-tools/upwork/cmd/upwork-pp-cli",
+    "auth_type": "none",
+    "category": "developer-tools",
+    "search_terms": [
+      "upwork",
+      "upwork-pp-cli",
+      "Compare new jobs, proposal activity, Connects and invitations",
+      "Shortlist",
+      "Rank jobs by the upper end of their proposal range and separate unknown competition",
+      "Verification",
+      "Separate verified payments, unverified buyers and missing evidence",
+      "Contracts",
+      "Split hourly and fixed price jobs without mixing their budgets",
+      "Competition",
+      "Compare proposal bands and report the median bounded ceiling",
+      "Repairs",
+      "Identify maintenance work and show the exact signals in each listing",
+      "Connects",
+      "Calculate the Connects shortfall for a job without applying"
+    ],
+    "endpoints": [
+      {
+        "tool": "invitations.feed",
+        "summary": "Read pending job invitations for the signed-in freelancer, including an explicit empty inbox.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "invitations",
+          "feed"
+        ]
+      },
+      {
+        "tool": "listings.detail",
+        "summary": "Inspect one job, its buyer, activity and proposal cost. Required: id.",
+        "params_schema": {
+          "id": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "listings",
+          "detail"
+        ]
+      },
+      {
+        "tool": "listings.find",
+        "summary": "Search recent jobs with buyer and proposal details. Required: query.",
+        "params_schema": {
+          "query": "string?"
+        },
+        "positionals": [],
+        "argv_path": [
+          "listings",
+          "find"
+        ]
+      },
+      {
+        "tool": "watchlist.list",
+        "summary": "List WordPress search titles and links for local indexing.",
+        "params_schema": {},
+        "positionals": [],
+        "argv_path": [
+          "watchlist"
         ]
       }
     ]
